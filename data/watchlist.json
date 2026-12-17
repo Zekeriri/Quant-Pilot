@@ -1,10 +1,16 @@
 {
-  "comment": "自选基金配置，按平台分组。shares=持有份额，cost=持仓成本价(单位净值)。当前 shares/cost 为演示用样例，明天替换为真实数据。",
+  "comment": "自选基金配置，按平台分组。cash.balance=平台现金余额（余额宝/理财通余额），targetInvestPct=目标投资比例(%)，用于计算建议投入金额。当前全部为演示样例，明天替换为真实数据。",
+  "reminder": {
+    "day": 15,
+    "text": "每月 15 日检查一次：先看两个平台的现金余额，再按下方「建议投入」把闲置现金转入基金。"
+  },
   "platforms": [
     {
       "id": "ant",
       "name": "蚂蚁财富",
       "sample": true,
+      "cash": { "label": "余额宝", "balance": 5000 },
+      "targetInvestPct": 80,
       "funds": [
         { "code": "004253", "shares": 3000, "cost": 2.75 },
         { "code": "007531", "shares": 4000, "cost": 1.42 },
@@ -15,6 +21,8 @@
       "id": "tencent",
       "name": "腾讯理财通",
       "sample": true,
+      "cash": { "label": "理财通余额", "balance": 3000 },
+      "targetInvestPct": 80,
       "funds": [
         { "code": "007531", "shares": 5000, "cost": 1.55 },
         { "code": "009860", "shares": 2000, "cost": 1.5 }

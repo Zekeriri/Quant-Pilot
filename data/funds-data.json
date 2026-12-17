@@ -1,11 +1,22 @@
 {
-  "updatedAt": "2026-12-17 16:46:31",
+  "updatedAt": "2026-12-17 16:48:15",
   "source": "天天基金公开净值数据",
+  "reminder": {
+    "day": 15,
+    "text": "每月 15 日检查一次：先看两个平台的现金余额，再按下方「建议投入」把闲置现金转入基金。"
+  },
   "platforms": [
     {
       "id": "ant",
       "name": "蚂蚁财富",
       "sample": true,
+      "cash": {
+        "label": "余额宝",
+        "balance": 5000.0
+      },
+      "totalAssets": 22448.1,
+      "targetInvestPct": 80.0,
+      "suggestedInvest": 500,
       "funds": [
         {
           "code": "004253",
@@ -425,6 +436,13 @@
       "id": "tencent",
       "name": "腾讯理财通",
       "sample": true,
+      "cash": {
+        "label": "理财通余额",
+        "balance": 3000.0
+      },
+      "totalAssets": 13066.1,
+      "targetInvestPct": 80.0,
+      "suggestedInvest": 300,
       "funds": [
         {
           "code": "007531",
@@ -707,6 +725,8 @@
   ],
   "totals": {
     "totalValue": 27514.2,
+    "totalCash": 8000.0,
+    "totalAssets": 35514.2,
     "totalCost": 28120.0,
     "totalProfit": -605.8,
     "profitPct": -2.15

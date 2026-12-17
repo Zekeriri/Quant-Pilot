@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Quant Pilot · 自选基金每日看板</title>
-  <meta name="description" content="Quant Pilot —— 按平台分组管理自选基金，每日更新净值、持仓市值与盈亏。" />
+  <meta name="description" content="Quant Pilot —— 按平台分组管理自选基金，每日更新净值、持仓市值、现金余额与盈亏。" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>" />
   <style>
     :root {
@@ -18,6 +18,7 @@
       --down: #ef4444;
       --accent: #38bdf8;
       --warn: #f59e0b;
+      --cash: #a78bfa;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; }
@@ -56,12 +57,22 @@
       border-radius: 14px;
       padding: 18px;
     }
+    .tile.cash-tile { border-color: rgba(167, 139, 250, 0.35); }
     .label { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
     .value { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
     .small { font-size: 12px; color: var(--muted); margin-top: 6px; }
     .up { color: var(--up); }
     .down { color: var(--down); }
     .flat { color: var(--muted); }
+    .reminder {
+      margin-top: 18px; padding: 16px 18px; border-radius: 14px;
+      border: 1px solid rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.06);
+      display: flex; gap: 14px; align-items: flex-start;
+    }
+    .reminder .bell { font-size: 20px; line-height: 1.2; }
+    .reminder .r-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    .reminder .r-text { font-size: 13px; color: var(--muted); line-height: 1.7; }
+    .reminder .r-text b { color: var(--text); }
     .platform { margin-top: 26px; }
     .platform-head {
       display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: baseline; justify-content: space-between;
@@ -70,10 +81,22 @@
     .platform-name { font-size: 18px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
     .platform-name .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
     .platform-name .dot.tencent { background: #f97316; }
+    .platform.sample .dot { box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18); }
     .platform-stat { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
     .platform-stat b { color: var(--text); font-weight: 600; }
     .platform-stat .up, .platform-stat .down { font-weight: 600; }
-    .platform.sample .dot { box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18); }
+    .platform-money {
+      display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center;
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 16px; margin-bottom: 14px; font-size: 13px; color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .platform-money b { color: var(--text); font-weight: 600; }
+    .platform-money .cash b { color: var(--cash); }
+    .platform-money .suggest b { color: var(--up); }
+    .alloc { flex: 1 1 180px; min-width: 160px; height: 8px; border-radius: 999px; overflow: hidden; background: rgba(255,255,255,0.06); display: flex; }
+    .alloc .bar-fund { background: var(--accent); }
+    .alloc .bar-cash { background: var(--cash); }
     .funds { display: grid; gap: 14px; }
     .fund { display: grid; grid-template-columns: 1fr auto; gap: 14px 20px; align-items: center; }
     .fund-name { font-size: 17px; font-weight: 600; }
@@ -113,23 +136,32 @@
     <header>
       <div class="badges">
         <span class="badge">Quant Pilot · 每日定投看板</span>
-        <span class="badge warn" id="sample-badge" hidden>份额/成本为演示样例，明天替换为真实数据</span>
+        <span class="badge warn" id="sample-badge" hidden>份额/成本/余额为演示样例，明天替换为真实数据</span>
       </div>
-      <h1>自选基金 <span>Quant Pilot</span></h1>
-      <p class="sub">按平台分组（蚂蚁财富 / 腾讯理财通），每个交易日收盘后更新一次净值，适合日频节奏的基金打理。数据来自天天基金公开净值。</p>
+      <h1>我的钱 <span>Quant Pilot</span></h1>
+      <p class="sub">按平台分组（蚂蚁财富 / 腾讯理财通），每个交易日收盘后更新一次净值。同时看清基金市值和平台里的现金余额。</p>
     </header>
 
-    <section class="summary" aria-label="持仓汇总">
-      <div class="tile"><div class="label">自选数量</div><div class="value" id="s-count">—</div><div class="small" id="s-date">—</div></div>
-      <div class="tile"><div class="label">持仓总市值</div><div class="value" id="s-value">—</div><div class="small">按最新单位净值估算</div></div>
-      <div class="tile"><div class="label">持仓总盈亏</div><div class="value" id="s-profit">—</div><div class="small" id="s-profit-pct">—</div></div>
+    <section class="summary" aria-label="资产汇总">
+      <div class="tile"><div class="label">总资产（基金 + 现金）</div><div class="value" id="s-assets">—</div><div class="small" id="s-date">—</div></div>
+      <div class="tile"><div class="label">基金持仓市值</div><div class="value" id="s-value">—</div><div class="small" id="s-count">—</div></div>
+      <div class="tile cash-tile"><div class="label">现金余额（余额宝 + 理财通）</div><div class="value" id="s-cash" style="color: var(--cash)">—</div><div class="small" id="s-cash-sub">—</div></div>
+      <div class="tile"><div class="label">持仓盈亏</div><div class="value" id="s-profit">—</div><div class="small" id="s-profit-pct">—</div></div>
+    </section>
+
+    <section class="reminder" id="reminder" hidden>
+      <div class="bell">🔔</div>
+      <div>
+        <div class="r-title">投资提醒（示例）</div>
+        <div class="r-text" id="reminder-text"></div>
+      </div>
     </section>
 
     <div id="platforms"></div>
 
     <footer>
       <span>数据更新于 <span id="foot-updated">—</span></span>
-      <span>编辑 <code>data/watchlist.json</code> 增删自选 · <a href="https://github.com/Zekeriri/Quant-Pilot">源码仓库</a></span>
+      <span>编辑 <code>data/watchlist.json</code> 修改余额、份额 · <a href="https://github.com/Zekeriri/Quant-Pilot">源码仓库</a></span>
     </footer>
   </div>
 
@@ -195,15 +227,20 @@
       const allFunds = platforms.flatMap(p => p.funds || []);
       const latestDate = allFunds.map(f => f.navDate).filter(Boolean).sort().pop();
       document.getElementById('foot-updated').textContent = data.updatedAt || '—';
-      document.getElementById('s-count').textContent = allFunds.length + ' 只';
+      document.getElementById('s-count').textContent = allFunds.length + ' 只自选' + (latestDate ? ' · 净值日期 ' + latestDate : '');
       document.getElementById('s-date').textContent = latestDate ? '最新净值 ' + latestDate : '暂无数据';
 
-      // 判断是否包含样例数据（配置里带 sample 标记的平台）
       const hasSample = platforms.some(p => p.sample);
       document.getElementById('sample-badge').hidden = !hasSample;
 
       const totals = data.totals || {};
+      document.getElementById('s-assets').textContent = money(totals.totalAssets);
       document.getElementById('s-value').textContent = money(totals.totalValue);
+      document.getElementById('s-cash').textContent = money(totals.totalCash);
+      document.getElementById('s-cash-sub').textContent = platforms
+        .filter(p => p.cash && p.cash.balance !== null && p.cash.balance !== undefined)
+        .map(p => `${p.name} · ${p.cash.label} ${money(p.cash.balance)}`).join(' ｜ ') || '未填现金余额';
+
       const pe = document.getElementById('s-profit');
       if (totals.totalProfit !== null && totals.totalProfit !== undefined) {
         pe.textContent = signMoney(totals.totalProfit);
@@ -217,6 +254,12 @@
         document.getElementById('s-profit-pct').textContent = '在 watchlist.json 填 shares 和 cost 后显示';
       }
 
+      const rem = data.reminder;
+      if (rem && rem.text) {
+        document.getElementById('reminder').hidden = false;
+        document.getElementById('reminder-text').innerHTML = `每月 <b>${rem.day || 1}</b> 日：${rem.text}`;
+      }
+
       const box = document.getElementById('platforms');
       if (!platforms.length) {
         box.innerHTML = `<div class="empty">还没有自选基金。<br/>在仓库的 <code>data/watchlist.json</code> 里加入平台和 6 位基金代码即可。</div>`;
@@ -224,9 +267,28 @@
       }
       box.innerHTML = platforms.map(p => {
         const funds = p.funds || [];
+        const fundValue = p.totalValue || 0;
+        const cash = p.cash && p.cash.balance !== null && p.cash.balance !== undefined ? p.cash.balance : null;
+        const total = p.totalAssets || 0;
+        const fundPct = total > 0 ? Math.round(fundValue / total * 100) : 0;
+        const cashPct = total > 0 ? 100 - fundPct : 0;
+
         const stat = p.totalValue !== null && p.totalValue !== undefined
-          ? `市值 <b>${money(p.totalValue)}</b> · 盈亏 <b class="${signCls(p.totalProfit)}">${signMoney(p.totalProfit)} (${signText(p.profitPct)})</b>`
+          ? `基金市值 <b>${money(p.totalValue)}</b> · 盈亏 <b class="${signCls(p.totalProfit)}">${signMoney(p.totalProfit)} (${signText(p.profitPct)})</b>`
           : `${funds.length} 只自选 · 未填份额成本`;
+
+        const moneyRow = `<div class="platform-money">
+            <span>总资产 <b>${money(total)}</b></span>
+            ${cash !== null ? `<span class="cash">${p.cash.label} <b>${money(cash)}</b></span>` : ''}
+            ${p.targetInvestPct !== null && p.targetInvestPct !== undefined ? `<span>目标投资比例 <b>${p.targetInvestPct}%</b></span>` : ''}
+            ${p.suggestedInvest !== null && p.suggestedInvest !== undefined ? `<span class="suggest">建议投入 <b>${p.suggestedInvest > 0 ? money(p.suggestedInvest) : '暂不投入'}</b></span>` : ''}
+            <span class="alloc" title="基金 ${fundPct}% / 现金 ${cashPct}%">
+              <span class="bar-fund" style="width:${fundPct}%"></span>
+              <span class="bar-cash" style="width:${cashPct}%"></span>
+            </span>
+            <span>基金 ${fundPct}% · 现金 ${cashPct}%</span>
+          </div>`;
+
         const dotCls = p.id === 'tencent' ? 'dot tencent' : 'dot';
         const list = funds.length ? funds.map(fundCard).join('') : `<div class="empty">该平台暂无基金，请在 <code>watchlist.json</code> 中添加。</div>`;
         return `<section class="platform ${p.sample ? 'sample' : ''}">
@@ -234,6 +296,7 @@
             <div class="platform-name"><span class="${dotCls}"></span>${p.name}</div>
             <div class="platform-stat">${stat}</div>
           </div>
+          ${moneyRow}
           <div class="funds">${list}</div>
         </section>`;
       }).join('');

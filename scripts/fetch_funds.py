@@ -157,10 +157,29 @@ def build_platform(platform, cache):
     total_profit = round(total_value - total_cost, 2) if has_positions and total_cost else None
     profit_pct = round(total_profit / total_cost * 100, 2) if total_profit is not None and total_cost else None
 
+    cash_cfg = platform.get("cash") or {}
+    cash_balance = parse_optional_number(cash_cfg.get("balance"))
+    cash_label = cash_cfg.get("label") or "现金"
+    fund_value = round(total_value, 2) if has_positions else 0.0
+    total_assets = round(fund_value + (cash_balance or 0.0), 2)
+
+    target_pct = parse_optional_number(platform.get("targetInvestPct"))
+    suggested_invest = None
+    if target_pct is not None and cash_balance is not None:
+        target_value = total_assets * target_pct / 100
+        gap = target_value - fund_value
+        if gap > 0:
+            gap = min(gap, cash_balance)
+            suggested_invest = int(gap // 100) * 100
+
     return {
         "id": platform.get("id") or platform.get("name") or "default",
         "name": platform.get("name") or "默认平台",
         "sample": bool(platform.get("sample")),
+        "cash": {"label": cash_label, "balance": round(cash_balance, 2) if cash_balance is not None else None},
+        "totalAssets": total_assets,
+        "targetInvestPct": target_pct,
+        "suggestedInvest": suggested_invest,
         "funds": funds,
         "totalValue": round(total_value, 2) if has_positions else None,
         "totalCost": round(total_cost, 2) if total_cost else None,
@@ -172,7 +191,6 @@ def build_platform(platform, cache):
 def main():
     config = json.loads(WATCHLIST.read_text(encoding="utf-8"))
 
-    # 兼容旧格式：没有 platforms 时把 funds 当成单平台
     platform_defs = config.get("platforms")
     if not platform_defs:
         platform_defs = [{"id": "default", "name": "自选基金", "funds": config.get("funds") or []}]
@@ -183,17 +201,23 @@ def main():
     all_values = [p["totalValue"] for p in platforms if p["totalValue"] is not None]
     all_profits = [p["totalProfit"] for p in platforms if p["totalProfit"] is not None]
     all_costs = [p["totalCost"] for p in platforms if p["totalCost"] is not None]
+    all_cash = [p["cash"]["balance"] for p in platforms if p["cash"]["balance"] is not None]
     total_value = round(sum(all_values), 2) if all_values else None
     total_profit = round(sum(all_profits), 2) if all_profits else None
     total_cost = round(sum(all_costs), 2) if all_costs else None
+    total_cash = round(sum(all_cash), 2) if all_cash else None
+    total_assets = round((total_value or 0) + (total_cash or 0), 2)
 
     tz = timezone(timedelta(hours=8))
     output = {
         "updatedAt": datetime.now(tz).strftime("%Y-%m-%d %H:%M:%S"),
         "source": "天天基金公开净值数据",
+        "reminder": config.get("reminder"),
         "platforms": platforms,
         "totals": {
             "totalValue": total_value,
+            "totalCash": total_cash,
+            "totalAssets": total_assets,
             "totalCost": total_cost,
             "totalProfit": total_profit,
             "profitPct": round(total_profit / total_cost * 100, 2) if total_profit is not None and total_cost else None,
