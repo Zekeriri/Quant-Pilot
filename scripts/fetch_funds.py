@@ -114,32 +114,42 @@ def parse_period(period):
     return lo, hi
 
 
-def fetch_redeem_rules(code):
-    """从天天基金费率页抓取赎回费率分档，例如 C 类常见的『小于7天 1.50% / 大于等于7天 0.00%』。"""
+def fetch_fee_info(code):
+    """从天天基金费率页抓取：赎回费率分档 + 销售服务费率(每年)。
+
+    C 类基金典型特征：无申购费、按日计提销售服务费、持有满 7 天免赎回费（以各基金实际公告为准）。
+    """
     url = f"https://fundf10.eastmoney.com/jjfl_{code}.html"
     html = http_get(url)
-    anchor = html.find('name="shfl"')
-    if anchor < 0:
-        return []
-    body_m = re.search(r"<tbody>(.*?)</tbody>", html[anchor : anchor + 3000], re.S)
-    if not body_m:
-        return []
-    rows = re.findall(
-        r"<tr[^>]*>\s*<td[^>]*>(.*?)</td>\s*<td[^>]*>(.*?)</td>\s*</tr>",
-        body_m.group(1),
-        re.S,
-    )
-    rules = []
-    for period_html, rate_html in rows:
-        period = re.sub(r"<[^>]+>", "", period_html).strip()
-        rate_txt = re.sub(r"<[^>]+>", "", rate_html).replace("%", "").strip()
+
+    sales_rate = None
+    m = re.search(r"销售服务费率</td>\s*<td[^>]*>([\d.]+)%", html)
+    if m:
         try:
-            rate = float(rate_txt)
+            sales_rate = float(m.group(1))
         except ValueError:
-            continue
-        lo, hi = parse_period(period)
-        rules.append({"period": period, "rate": rate, "minDays": lo, "maxDays": hi})
-    return rules
+            sales_rate = None
+
+    rules = []
+    anchor = html.find('name="shfl"')
+    if anchor >= 0:
+        body_m = re.search(r"<tbody>(.*?)</tbody>", html[anchor : anchor + 3000], re.S)
+        if body_m:
+            rows = re.findall(
+                r"<tr[^>]*>\s*<td[^>]*>(.*?)</td>\s*<td[^>]*>(.*?)</td>\s*</tr>",
+                body_m.group(1),
+                re.S,
+            )
+            for period_html, rate_html in rows:
+                period = re.sub(r"<[^>]+>", "", period_html).strip()
+                rate_txt = re.sub(r"<[^>]+>", "", rate_html).replace("%", "").strip()
+                try:
+                    rate = float(rate_txt)
+                except ValueError:
+                    continue
+                lo, hi = parse_period(period)
+                rules.append({"period": period, "rate": rate, "minDays": lo, "maxDays": hi})
+    return {"rules": rules, "salesServiceRate": sales_rate}
 
 
 def evaluate_redeem(rules, buy_date):
@@ -204,22 +214,30 @@ def build_fund(entry, cache):
         if change_pct is None and prev and prev["nav"]:
             change_pct = round((latest["nav"] / prev["nav"] - 1) * 100, 2)
         try:
-            redeem_rules = fetch_redeem_rules(code)
+            fee_info = fetch_fee_info(code)
         except Exception as exc:  # noqa: BLE001
-            print(f"[warn] 获取 {code} 赎回费率失败: {exc}", file=sys.stderr)
-            redeem_rules = []
+            print(f"[warn] 获取 {code} 费率失败: {exc}", file=sys.stderr)
+            fee_info = {"rules": [], "salesServiceRate": None}
+        redeem_rules = fee_info["rules"]
+        share_class = str(entry.get("shareClass") or "").strip().upper() or ("C" if name.endswith("C") else "")
         cache[code] = {
             "code": code,
             "name": name,
+            "shareClass": share_class or None,
             "nav": latest["nav"],
             "accNav": latest.get("accNav"),
             "navDate": latest["date"],
             "changePct": change_pct,
             "history": list(reversed(history)),
             "redeemRules": redeem_rules,
+            "salesServiceRate": fee_info.get("salesServiceRate"),
         }
         rule_txt = " / ".join(f"{r['period']} {r['rate']}%" for r in redeem_rules) or "未获取"
-        print(f"[ok] {code} {name} {latest['date']} nav={latest['nav']} change={change_pct} fee={rule_txt}")
+        sales_txt = fee_info.get("salesServiceRate")
+        print(
+            f"[ok] {code} {name} [{share_class or '-'}类] {latest['date']} nav={latest['nav']} "
+            f"change={change_pct} fee={rule_txt} sales={sales_txt}%/年"
+        )
 
     base = cache[code]
     shares = parse_optional_number(entry.get("shares"))

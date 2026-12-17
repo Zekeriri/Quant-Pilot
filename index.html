@@ -101,6 +101,11 @@
     .fund { display: grid; grid-template-columns: 1fr auto; gap: 14px 20px; align-items: center; }
     .fund-name { font-size: 17px; font-weight: 600; }
     .fund-code { color: var(--muted); font-size: 12px; margin-left: 8px; font-variant-numeric: tabular-nums; }
+    .fund-class {
+      display: inline-block; font-size: 11px; font-weight: 600; color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.4); background: rgba(56, 189, 248, 0.1);
+      padding: 1px 7px; border-radius: 999px; margin-left: 8px; vertical-align: 2px;
+    }
     .fund-meta { color: var(--muted); font-size: 12px; margin-top: 6px; line-height: 1.6; }
     .fund-nav { text-align: right; font-variant-numeric: tabular-nums; }
     .fund-nav .nav { font-size: 24px; font-weight: 600; }
@@ -176,9 +181,9 @@
     <section class="rule-box">
       <div class="bell">💡</div>
       <div>
-        <div class="r-title">卖出规则：持有不满 7 天，赎回费 1.50%</div>
+        <div class="r-title">卖出规则（你买的都是 C 类）：持有不满 7 天，赎回费 1.50%</div>
         <div class="r-text" id="rule-text">
-          监管规定持有期少于 7 天的赎回要收不低于 <b>1.50%</b> 的赎回费（全额计入基金财产），满 7 天后 C 类基金大多就是 <b>0 赎回费</b>（个别如 004253 国泰黄金ETF联接C 是 7–30 天收 0.10%、满 30 天才免费）。持有天数按「先进先出」计算；在 <code>watchlist.json</code> 给基金填上 <b>buyDate</b>（最近一次买入日期）后，每只基金下面会显示当前费率和免赎回费倒计时。
+          监管规定持有期少于 7 天的赎回要收不低于 <b>1.50%</b> 的赎回费（全额计入基金财产），满 7 天后 C 类基金大多就是 <b>0 赎回费</b>（个别如 004253 国泰黄金ETF联接C 是 7–30 天收 0.10%、满 30 天才免费）。<b>C 类份额</b>没有申购费，但每天都从净值里计提<b>销售服务费</b>（各基金费率不同，见每只基金下方）；持有天数按「先进先出」计算；在 <code>watchlist.json</code> 给基金填上 <b>buyDate</b>（最近一次买入日期）后，每只基金下面会显示当前费率和免赎回费倒计时。
         </div>
       </div>
     </section>
@@ -228,6 +233,12 @@
         const chips = rules.map(r => `<span class="fee-chip">${r.period} ${fmt(r.rate, 2)}%</span>`).join('');
         parts.push(`<span>赎回费 ${chips}</span>`);
       }
+      if (f.shareClass) {
+        parts.push(`<span class="fee-chip">${f.shareClass} 类 · 无申购费</span>`);
+      }
+      if (typeof f.salesServiceRate === 'number') {
+        parts.push(`<span>销售服务费 ${fmt(f.salesServiceRate, 2)}%/年（每日从净值计提）</span>`);
+      }
       if (f.redeem) {
         const r = f.redeem;
         if (r.feeNow === 0) {
@@ -257,7 +268,7 @@
       }
       return `<article class="fund">
         <div>
-          <div class="fund-name">${f.name}<span class="fund-code">${f.code}</span></div>
+          <div class="fund-name">${f.name}<span class="fund-code">${f.code}</span>${f.shareClass ? `<span class="fund-class">${f.shareClass}类</span>` : ''}</div>
           <div class="fund-meta">单位净值 ${fmt(f.nav, 4)}${f.accNav ? ' · 累计净值 ' + fmt(f.accNav, 4) : ''} · ${f.navDate || '—'}</div>
         </div>
         <div class="fund-nav">

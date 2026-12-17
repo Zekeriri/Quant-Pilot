@@ -12,9 +12,9 @@
       "cash": { "label": "余额宝", "balance": 5000 },
       "targetInvestPct": 80,
       "funds": [
-        { "code": "004253", "shares": 3000, "cost": 2.75, "buyDate": "2026-12-12" },
-        { "code": "007531", "shares": 4000, "cost": 1.42, "buyDate": "2026-12-08" },
-        { "code": "001595", "shares": 2000, "cost": 1.72, "buyDate": "2026-12-15" }
+        { "code": "004253", "shareClass": "C", "shares": 3000, "cost": 2.75, "buyDate": "2026-12-12" },
+        { "code": "007531", "shareClass": "C", "shares": 4000, "cost": 1.42, "buyDate": "2026-12-08" },
+        { "code": "001595", "shareClass": "C", "shares": 2000, "cost": 1.72, "buyDate": "2026-12-15" }
       ]
     },
     {
@@ -24,8 +24,8 @@
       "cash": { "label": "理财通余额", "balance": 3000 },
       "targetInvestPct": 80,
       "funds": [
-        { "code": "007531", "shares": 5000, "cost": 1.55, "buyDate": "2026-12-01" },
-        { "code": "009860", "shares": 2000, "cost": 1.5, "buyDate": "2026-12-11" }
+        { "code": "007531", "shareClass": "C", "shares": 5000, "cost": 1.55, "buyDate": "2026-12-01" },
+        { "code": "009860", "shareClass": "C", "shares": 2000, "cost": 1.5, "buyDate": "2026-12-11" }
       ]
     }
   ]

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 18:21:35",
+  "updatedAt": "2026-12-17 18:23:58",
   "source": "天天基金公开净值数据",
   "reminder": {
     "day": 15,
@@ -21,6 +21,7 @@
         {
           "code": "004253",
           "name": "国泰黄金ETF联接C",
+          "shareClass": "C",
           "nav": 2.7955,
           "accNav": 2.7955,
           "navDate": "2026-12-16",
@@ -167,6 +168,7 @@
               "maxDays": null
             }
           ],
+          "salesServiceRate": 0.35,
           "shares": 3000.0,
           "cost": 2.75,
           "marketValue": 8386.5,
@@ -189,6 +191,7 @@
         {
           "code": "007531",
           "name": "华宝券商ETF联接C",
+          "shareClass": "C",
           "nav": 1.3167,
           "accNav": 1.3167,
           "navDate": "2026-12-16",
@@ -329,6 +332,7 @@
               "maxDays": null
             }
           ],
+          "salesServiceRate": 0.4,
           "shares": 4000.0,
           "cost": 1.42,
           "marketValue": 5266.8,
@@ -347,6 +351,7 @@
         {
           "code": "001595",
           "name": "天弘中证银行ETF联接C",
+          "shareClass": "C",
           "nav": 1.8974,
           "accNav": 1.8974,
           "navDate": "2026-12-16",
@@ -487,6 +492,7 @@
               "maxDays": null
             }
           ],
+          "salesServiceRate": 0.2,
           "shares": 2000.0,
           "cost": 1.72,
           "marketValue": 3794.8,
@@ -527,6 +533,7 @@
         {
           "code": "007531",
           "name": "华宝券商ETF联接C",
+          "shareClass": "C",
           "nav": 1.3167,
           "accNav": 1.3167,
           "navDate": "2026-12-16",
@@ -667,6 +674,7 @@
               "maxDays": null
             }
           ],
+          "salesServiceRate": 0.4,
           "shares": 5000.0,
           "cost": 1.55,
           "marketValue": 6583.5,
@@ -685,6 +693,7 @@
         {
           "code": "009860",
           "name": "易方达中证银行ETF联接(LOF)C",
+          "shareClass": "C",
           "nav": 1.7413,
           "accNav": 1.7413,
           "navDate": "2026-12-16",
@@ -825,6 +834,7 @@
               "maxDays": null
             }
           ],
+          "salesServiceRate": 0.3,
           "shares": 2000.0,
           "cost": 1.5,
           "marketValue": 3482.6,
