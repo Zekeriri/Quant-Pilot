@@ -7,6 +7,7 @@
 只依赖 Python 标准库，便于在 GitHub Actions 中直接运行。
 """
 import json
+import re
 import ssl
 import sys
 import time
@@ -89,6 +90,97 @@ def parse_optional_number(value):
         return None
 
 
+def parse_period(period):
+    """解析赎回费率表里的『适用期限』文本，返回 (minDays, maxDays) 闭区间，maxDays=None 表示不封顶。"""
+    lo, hi = 0, None
+    for part in re.split(r"[，,]", period):
+        part = part.strip()
+        m = re.search(r"小于等于(\d+)天", part)
+        if m:
+            hi = int(m.group(1))
+            continue
+        m = re.search(r"小于(\d+)天", part)
+        if m:
+            hi = int(m.group(1)) - 1
+            continue
+        m = re.search(r"大于等于(\d+)天", part)
+        if m:
+            lo = int(m.group(1))
+            continue
+        m = re.search(r"大于(\d+)天", part)
+        if m:
+            lo = int(m.group(1)) + 1
+            continue
+    return lo, hi
+
+
+def fetch_redeem_rules(code):
+    """从天天基金费率页抓取赎回费率分档，例如 C 类常见的『小于7天 1.50% / 大于等于7天 0.00%』。"""
+    url = f"https://fundf10.eastmoney.com/jjfl_{code}.html"
+    html = http_get(url)
+    anchor = html.find('name="shfl"')
+    if anchor < 0:
+        return []
+    body_m = re.search(r"<tbody>(.*?)</tbody>", html[anchor : anchor + 3000], re.S)
+    if not body_m:
+        return []
+    rows = re.findall(
+        r"<tr[^>]*>\s*<td[^>]*>(.*?)</td>\s*<td[^>]*>(.*?)</td>\s*</tr>",
+        body_m.group(1),
+        re.S,
+    )
+    rules = []
+    for period_html, rate_html in rows:
+        period = re.sub(r"<[^>]+>", "", period_html).strip()
+        rate_txt = re.sub(r"<[^>]+>", "", rate_html).replace("%", "").strip()
+        try:
+            rate = float(rate_txt)
+        except ValueError:
+            continue
+        lo, hi = parse_period(period)
+        rules.append({"period": period, "rate": rate, "minDays": lo, "maxDays": hi})
+    return rules
+
+
+def evaluate_redeem(rules, buy_date):
+    """根据最近一次买入日期和赎回费率分档，判断当前赎回费与免赎回费倒计时。"""
+    if not rules or not buy_date:
+        return None
+    try:
+        buy = datetime.strptime(buy_date, "%Y-%m-%d").date()
+    except ValueError:
+        return None
+    tz = timezone(timedelta(hours=8))
+    days = (datetime.now(tz).date() - buy).days
+    if days < 0:
+        return None
+    current = None
+    for r in rules:
+        if days >= r["minDays"] and (r["maxDays"] is None or days <= r["maxDays"]):
+            current = r
+            break
+    free_at = None
+    for r in rules:
+        if r["rate"] == 0:
+            free_at = r["minDays"] if free_at is None else min(free_at, r["minDays"])
+    next_tier = None
+    if current and free_at is not None and days < free_at:
+        candidates = [
+            r for r in rules if r["minDays"] > days and r["minDays"] <= free_at and r["rate"] < current["rate"]
+        ]
+        if candidates:
+            nt = min(candidates, key=lambda r: r["minDays"])
+            next_tier = {"days": nt["minDays"], "rate": nt["rate"], "inDays": nt["minDays"] - days}
+    return {
+        "buyDate": buy_date,
+        "holdDays": days,
+        "feeNow": current["rate"] if current else None,
+        "freeAtDays": free_at,
+        "freeInDays": (free_at - days) if free_at is not None and days < free_at else 0,
+        "nextTier": next_tier,
+    }
+
+
 def build_fund(entry, cache):
     """根据配置条目和缓存的公开净值，构建单只基金（含持仓计算）。"""
     code = str(entry.get("code", "")).strip()
@@ -111,6 +203,11 @@ def build_fund(entry, cache):
         change_pct = latest.get("changePct")
         if change_pct is None and prev and prev["nav"]:
             change_pct = round((latest["nav"] / prev["nav"] - 1) * 100, 2)
+        try:
+            redeem_rules = fetch_redeem_rules(code)
+        except Exception as exc:  # noqa: BLE001
+            print(f"[warn] 获取 {code} 赎回费率失败: {exc}", file=sys.stderr)
+            redeem_rules = []
         cache[code] = {
             "code": code,
             "name": name,
@@ -119,8 +216,10 @@ def build_fund(entry, cache):
             "navDate": latest["date"],
             "changePct": change_pct,
             "history": list(reversed(history)),
+            "redeemRules": redeem_rules,
         }
-        print(f"[ok] {code} {name} {latest['date']} nav={latest['nav']} change={change_pct}")
+        rule_txt = " / ".join(f"{r['period']} {r['rate']}%" for r in redeem_rules) or "未获取"
+        print(f"[ok] {code} {name} {latest['date']} nav={latest['nav']} change={change_pct} fee={rule_txt}")
 
     base = cache[code]
     shares = parse_optional_number(entry.get("shares"))
@@ -129,6 +228,8 @@ def build_fund(entry, cache):
     cost_value = round(shares * cost, 2) if shares is not None and cost is not None else None
     profit = round(market_value - cost_value, 2) if market_value is not None and cost_value is not None else None
     profit_pct = round((base["nav"] / cost - 1) * 100, 2) if cost else None
+
+    redeem_holding = evaluate_redeem(base.get("redeemRules") or [], entry.get("buyDate"))
 
     fund = dict(base)
     fund.update(
@@ -139,6 +240,7 @@ def build_fund(entry, cache):
             "costValue": cost_value,
             "profit": profit,
             "profitPct": profit_pct,
+            "redeem": redeem_holding,
         }
     )
     return fund

@@ -114,6 +114,22 @@
     .hold-line b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
     .hold-line b.up { color: var(--up); }
     .hold-line b.down { color: var(--down); }
+    .fee-line {
+      grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center;
+      font-size: 12px; color: var(--muted); margin-top: -2px;
+    }
+    .fee-chip { border: 1px solid var(--border); border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+    .fee-warn { color: var(--warn); font-weight: 600; }
+    .fee-ok { color: var(--up); font-weight: 600; }
+    .rule-box {
+      margin-top: 18px; padding: 16px 18px; border-radius: 14px;
+      border: 1px solid rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.05);
+      display: flex; gap: 14px; align-items: flex-start;
+    }
+    .rule-box .bell { font-size: 20px; line-height: 1.2; }
+    .rule-box .r-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    .rule-box .r-text { font-size: 13px; color: var(--muted); line-height: 1.7; }
+    .rule-box .r-text b { color: var(--text); }
     .empty {
       padding: 40px 20px; text-align: center; color: var(--muted);
       background: var(--panel-2); border: 1px dashed var(--border); border-radius: 14px; line-height: 1.8;
@@ -157,6 +173,16 @@
       </div>
     </section>
 
+    <section class="rule-box">
+      <div class="bell">💡</div>
+      <div>
+        <div class="r-title">卖出规则：持有不满 7 天，赎回费 1.50%</div>
+        <div class="r-text" id="rule-text">
+          监管规定持有期少于 7 天的赎回要收不低于 <b>1.50%</b> 的赎回费（全额计入基金财产），满 7 天后 C 类基金大多就是 <b>0 赎回费</b>（个别如 004253 国泰黄金ETF联接C 是 7–30 天收 0.10%、满 30 天才免费）。持有天数按「先进先出」计算；在 <code>watchlist.json</code> 给基金填上 <b>buyDate</b>（最近一次买入日期）后，每只基金下面会显示当前费率和免赎回费倒计时。
+        </div>
+      </div>
+    </section>
+
     <div id="platforms"></div>
 
     <footer>
@@ -195,6 +221,27 @@
       </svg>`;
     }
 
+    function feeLine(f) {
+      const rules = f.redeemRules || [];
+      const parts = [];
+      if (rules.length) {
+        const chips = rules.map(r => `<span class="fee-chip">${r.period} ${fmt(r.rate, 2)}%</span>`).join('');
+        parts.push(`<span>赎回费 ${chips}</span>`);
+      }
+      if (f.redeem) {
+        const r = f.redeem;
+        if (r.feeNow === 0) {
+          parts.push(`<span class="fee-ok">✓ 持有 ${r.holdDays} 天（买入 ${r.buyDate}）· 现在卖出免赎回费</span>`);
+        } else if (r.feeNow !== null && r.feeNow !== undefined) {
+          const next = r.nextTier ? ` · 再过 ${r.nextTier.inDays} 天（满${r.nextTier.days}天）降到 ${fmt(r.nextTier.rate, 2)}%` : '';
+          const free = r.freeInDays > 0 ? `还差 ${r.freeInDays} 天免赎回费（满${r.freeAtDays}天）` : '已到免赎回费档';
+          parts.push(`<span class="fee-warn">⚠ 持有 ${r.holdDays} 天（买入 ${r.buyDate}）· 现在卖出费率 ${fmt(r.feeNow, 2)}%${next} · ${free}</span>`);
+        }
+      }
+      if (!parts.length) return '';
+      return `<div class="fee-line">${parts.join('')}</div>`;
+    }
+
     function fundCard(f) {
       const chg = typeof f.changePct === 'number' ? f.changePct : null;
       let hold = '';
@@ -218,6 +265,7 @@
           <div class="chg ${signCls(chg)}">${chg === null ? '—' : (chg > 0 ? '▲ ' : chg < 0 ? '▼ ' : '') + signText(chg)}</div>
         </div>
         ${sparkline(f.history)}
+        ${feeLine(f)}
         ${hold}
       </article>`;
     }
