@@ -1,25 +1,24 @@
 {
-  "comment": "自选基金配置：在 funds 里增删基金代码即可。shares=持有份额，cost=持仓成本价(单位净值)，不填则只做自选展示。",
-  "funds": [
+  "comment": "自选基金配置，按平台分组。shares=持有份额，cost=持仓成本价(单位净值)。当前 shares/cost 为演示用样例，明天替换为真实数据。",
+  "platforms": [
     {
-      "code": "004253",
-      "shares": null,
-      "cost": null
+      "id": "ant",
+      "name": "蚂蚁财富",
+      "sample": true,
+      "funds": [
+        { "code": "004253", "shares": 3000, "cost": 2.75 },
+        { "code": "007531", "shares": 4000, "cost": 1.42 },
+        { "code": "001595", "shares": 2000, "cost": 1.72 }
+      ]
     },
     {
-      "code": "007531",
-      "shares": null,
-      "cost": null
-    },
-    {
-      "code": "001595",
-      "shares": null,
-      "cost": null
-    },
-    {
-      "code": "009860",
-      "shares": null,
-      "cost": null
+      "id": "tencent",
+      "name": "腾讯理财通",
+      "sample": true,
+      "funds": [
+        { "code": "007531", "shares": 5000, "cost": 1.55 },
+        { "code": "009860", "shares": 2000, "cost": 1.5 }
+      ]
     }
   ]
 }

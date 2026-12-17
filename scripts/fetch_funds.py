@@ -89,64 +89,118 @@ def parse_optional_number(value):
         return None
 
 
-def main():
-    config = json.loads(WATCHLIST.read_text(encoding="utf-8"))
-    entries = config.get("funds") or []
+def build_fund(entry, cache):
+    """根据配置条目和缓存的公开净值，构建单只基金（含持仓计算）。"""
+    code = str(entry.get("code", "")).strip()
+    if not (code.isdigit() and len(code) == 6):
+        print(f"[warn] 跳过非法基金代码: {code!r}", file=sys.stderr)
+        return None
 
-    funds = []
-    for entry in entries:
-        code = str(entry.get("code", "")).strip()
-        if not (code.isdigit() and len(code) == 6):
-            print(f"[warn] 跳过非法基金代码: {code!r}", file=sys.stderr)
-            continue
+    if code not in cache:
         try:
             history = fetch_history(code)
         except Exception as exc:  # noqa: BLE001
             print(f"[error] 拉取 {code} 历史净值失败: {exc}", file=sys.stderr)
-            continue
+            return None
         if not history:
             print(f"[warn] {code} 没有净值数据", file=sys.stderr)
-            continue
-
+            return None
+        name = entry.get("name") or fetch_fund_name(code) or code
         latest = history[0]
         prev = history[1] if len(history) > 1 else None
         change_pct = latest.get("changePct")
         if change_pct is None and prev and prev["nav"]:
             change_pct = round((latest["nav"] / prev["nav"] - 1) * 100, 2)
-
-        name = entry.get("name") or fetch_fund_name(code) or code
-        shares = parse_optional_number(entry.get("shares"))
-        cost = parse_optional_number(entry.get("cost"))
-        market_value = round(shares * latest["nav"], 2) if shares is not None else None
-        profit = round((latest["nav"] - cost) * shares, 2) if shares is not None and cost is not None else None
-        profit_pct = round((latest["nav"] / cost - 1) * 100, 2) if cost else None
-
-        funds.append(
-            {
-                "code": code,
-                "name": name,
-                "shares": shares,
-                "cost": cost,
-                "nav": latest["nav"],
-                "accNav": latest.get("accNav"),
-                "navDate": latest["date"],
-                "changePct": change_pct,
-                "marketValue": market_value,
-                "profit": profit,
-                "profitPct": profit_pct,
-                "history": list(reversed(history)),
-            }
-        )
+        cache[code] = {
+            "code": code,
+            "name": name,
+            "nav": latest["nav"],
+            "accNav": latest.get("accNav"),
+            "navDate": latest["date"],
+            "changePct": change_pct,
+            "history": list(reversed(history)),
+        }
         print(f"[ok] {code} {name} {latest['date']} nav={latest['nav']} change={change_pct}")
+
+    base = cache[code]
+    shares = parse_optional_number(entry.get("shares"))
+    cost = parse_optional_number(entry.get("cost"))
+    market_value = round(shares * base["nav"], 2) if shares is not None else None
+    cost_value = round(shares * cost, 2) if shares is not None and cost is not None else None
+    profit = round(market_value - cost_value, 2) if market_value is not None and cost_value is not None else None
+    profit_pct = round((base["nav"] / cost - 1) * 100, 2) if cost else None
+
+    fund = dict(base)
+    fund.update(
+        {
+            "shares": shares,
+            "cost": cost,
+            "marketValue": market_value,
+            "costValue": cost_value,
+            "profit": profit,
+            "profitPct": profit_pct,
+        }
+    )
+    return fund
+
+
+def build_platform(platform, cache):
+    funds = []
+    for entry in platform.get("funds") or []:
+        fund = build_fund(entry, cache)
+        if fund:
+            funds.append(fund)
+
+    total_value = sum(f["marketValue"] for f in funds if f["marketValue"] is not None)
+    total_cost = sum(f["costValue"] for f in funds if f["costValue"] is not None)
+    has_positions = any(f["marketValue"] is not None for f in funds)
+    total_profit = round(total_value - total_cost, 2) if has_positions and total_cost else None
+    profit_pct = round(total_profit / total_cost * 100, 2) if total_profit is not None and total_cost else None
+
+    return {
+        "id": platform.get("id") or platform.get("name") or "default",
+        "name": platform.get("name") or "默认平台",
+        "sample": bool(platform.get("sample")),
+        "funds": funds,
+        "totalValue": round(total_value, 2) if has_positions else None,
+        "totalCost": round(total_cost, 2) if total_cost else None,
+        "totalProfit": total_profit,
+        "profitPct": profit_pct,
+    }
+
+
+def main():
+    config = json.loads(WATCHLIST.read_text(encoding="utf-8"))
+
+    # 兼容旧格式：没有 platforms 时把 funds 当成单平台
+    platform_defs = config.get("platforms")
+    if not platform_defs:
+        platform_defs = [{"id": "default", "name": "自选基金", "funds": config.get("funds") or []}]
+
+    cache = {}
+    platforms = [build_platform(p, cache) for p in platform_defs]
+
+    all_values = [p["totalValue"] for p in platforms if p["totalValue"] is not None]
+    all_profits = [p["totalProfit"] for p in platforms if p["totalProfit"] is not None]
+    all_costs = [p["totalCost"] for p in platforms if p["totalCost"] is not None]
+    total_value = round(sum(all_values), 2) if all_values else None
+    total_profit = round(sum(all_profits), 2) if all_profits else None
+    total_cost = round(sum(all_costs), 2) if all_costs else None
 
     tz = timezone(timedelta(hours=8))
     output = {
         "updatedAt": datetime.now(tz).strftime("%Y-%m-%d %H:%M:%S"),
         "source": "天天基金公开净值数据",
-        "funds": funds,
+        "platforms": platforms,
+        "totals": {
+            "totalValue": total_value,
+            "totalCost": total_cost,
+            "totalProfit": total_profit,
+            "profitPct": round(total_profit / total_cost * 100, 2) if total_profit is not None and total_cost else None,
+        },
     }
     OUTPUT.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"已写入 {OUTPUT.relative_to(ROOT)}，共 {len(funds)} 只基金")
+    print(f"已写入 {OUTPUT.relative_to(ROOT)}，共 {len(platforms)} 个平台，{len(cache)} 只基金")
 
 
 if __name__ == "__main__":

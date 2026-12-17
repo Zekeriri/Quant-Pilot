@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Quant Pilot · 自选基金每日看板</title>
-  <meta name="description" content="Quant Pilot —— 面向策略研究、参数回测与行情可视化的量化交易工作台。" />
+  <meta name="description" content="Quant Pilot —— 按平台分组管理自选基金，每日更新净值、持仓市值与盈亏。" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>" />
   <style>
     :root {
@@ -17,6 +17,7 @@
       --up: #22c55e;
       --down: #ef4444;
       --accent: #38bdf8;
+      --warn: #f59e0b;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; }
@@ -29,6 +30,7 @@
     }
     .wrap { width: 100%; max-width: 980px; margin: 0 auto; }
     header { margin-bottom: 24px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .badge {
       display: inline-flex; align-items: center; gap: 8px;
       font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
@@ -37,12 +39,16 @@
       background: rgba(56, 189, 248, 0.08);
       padding: 6px 12px; border-radius: 999px;
     }
+    .badge.warn {
+      color: var(--warn); border-color: rgba(245, 158, 11, 0.35);
+      background: rgba(245, 158, 11, 0.08); letter-spacing: 0.04em;
+    }
     h1 { margin: 16px 0 6px; font-size: clamp(28px, 6vw, 40px); letter-spacing: -0.02em; }
     h1 span { color: var(--accent); }
     .sub { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
     .summary {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px; margin-bottom: 22px;
+      gap: 14px; margin-bottom: 8px;
     }
     .tile, .fund {
       background: var(--panel);
@@ -56,12 +62,18 @@
     .up { color: var(--up); }
     .down { color: var(--down); }
     .flat { color: var(--muted); }
-    .section-title {
-      margin: 26px 0 12px; font-size: 16px; font-weight: 600;
-      display: flex; align-items: center; justify-content: space-between;
-      color: var(--text);
+    .platform { margin-top: 26px; }
+    .platform-head {
+      display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: baseline; justify-content: space-between;
+      padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--border);
     }
-    .section-title small { color: var(--muted); font-weight: 400; font-size: 12px; }
+    .platform-name { font-size: 18px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+    .platform-name .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+    .platform-name .dot.tencent { background: #f97316; }
+    .platform-stat { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+    .platform-stat b { color: var(--text); font-weight: 600; }
+    .platform-stat .up, .platform-stat .down { font-weight: 600; }
+    .platform.sample .dot { box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18); }
     .funds { display: grid; gap: 14px; }
     .fund { display: grid; grid-template-columns: 1fr auto; gap: 14px 20px; align-items: center; }
     .fund-name { font-size: 17px; font-weight: 600; }
@@ -77,6 +89,8 @@
       font-size: 13px; color: var(--muted);
     }
     .hold-line b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .hold-line b.up { color: var(--up); }
+    .hold-line b.down { color: var(--down); }
     .empty {
       padding: 40px 20px; text-align: center; color: var(--muted);
       background: var(--panel-2); border: 1px dashed var(--border); border-radius: 14px; line-height: 1.8;
@@ -97,19 +111,21 @@
 <body>
   <div class="wrap">
     <header>
-      <span class="badge">Quant Pilot · 每日定投看板</span>
+      <div class="badges">
+        <span class="badge">Quant Pilot · 每日定投看板</span>
+        <span class="badge warn" id="sample-badge" hidden>份额/成本为演示样例，明天替换为真实数据</span>
+      </div>
       <h1>自选基金 <span>Quant Pilot</span></h1>
-      <p class="sub">每个交易日收盘后更新一次净值，适合日频节奏的基金打理。数据来自天天基金公开净值。</p>
+      <p class="sub">按平台分组（蚂蚁财富 / 腾讯理财通），每个交易日收盘后更新一次净值，适合日频节奏的基金打理。数据来自天天基金公开净值。</p>
     </header>
 
     <section class="summary" aria-label="持仓汇总">
       <div class="tile"><div class="label">自选数量</div><div class="value" id="s-count">—</div><div class="small" id="s-date">—</div></div>
-      <div class="tile"><div class="label">持仓市值（已填份额）</div><div class="value" id="s-value">—</div><div class="small">按最新单位净值估算</div></div>
-      <div class="tile"><div class="label">持仓盈亏（已填成本）</div><div class="value" id="s-profit">—</div><div class="small" id="s-profit-pct">—</div></div>
+      <div class="tile"><div class="label">持仓总市值</div><div class="value" id="s-value">—</div><div class="small">按最新单位净值估算</div></div>
+      <div class="tile"><div class="label">持仓总盈亏</div><div class="value" id="s-profit">—</div><div class="small" id="s-profit-pct">—</div></div>
     </section>
 
-    <div class="section-title"><span>自选列表</span><small id="updated">加载中…</small></div>
-    <section class="funds" id="funds"></section>
+    <div id="platforms"></div>
 
     <footer>
       <span>数据更新于 <span id="foot-updated">—</span></span>
@@ -119,8 +135,10 @@
 
   <script>
     const fmt = (n, digits = 2) => (n === null || n === undefined || Number.isNaN(n)) ? '—' : Number(n).toFixed(digits);
+    const money = (n) => (n === null || n === undefined || Number.isNaN(n)) ? '—' : '¥ ' + Number(n).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const signMoney = (n) => (n === null || n === undefined || Number.isNaN(n)) ? '—' : (n > 0 ? '+¥ ' : n < 0 ? '-¥ ' : '¥ ') + Math.abs(Number(n)).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const signCls = (n) => n > 0 ? 'up' : n < 0 ? 'down' : 'flat';
-    const signText = (n) => (n > 0 ? '+' : '') + fmt(n) + '%';
+    const signText = (n) => (n === null || n === undefined || Number.isNaN(n)) ? '—' : (n > 0 ? '+' : '') + fmt(n) + '%';
 
     function sparkline(history) {
       const pts = (history || []).map(h => h.nav).filter(v => typeof v === 'number');
@@ -145,61 +163,79 @@
       </svg>`;
     }
 
+    function fundCard(f) {
+      const chg = typeof f.changePct === 'number' ? f.changePct : null;
+      let hold = '';
+      if (typeof f.shares === 'number' && f.marketValue !== null) {
+        hold = `<div class="hold-line">
+          <span>持有份额 <b>${f.shares.toLocaleString('zh-CN')}</b></span>
+          <span>成本价 <b>${fmt(f.cost, 4)}</b></span>
+          <span>市值 <b>${money(f.marketValue)}</b></span>
+          ${typeof f.profit === 'number' ? `<span>盈亏 <b class="${signCls(f.profit)}">${signMoney(f.profit)} (${signText(f.profitPct)})</b></span>` : ''}
+        </div>`;
+      } else {
+        hold = `<div class="hold-line"><span>未填份额/成本，仅展示净值走势</span></div>`;
+      }
+      return `<article class="fund">
+        <div>
+          <div class="fund-name">${f.name}<span class="fund-code">${f.code}</span></div>
+          <div class="fund-meta">单位净值 ${fmt(f.nav, 4)}${f.accNav ? ' · 累计净值 ' + fmt(f.accNav, 4) : ''} · ${f.navDate || '—'}</div>
+        </div>
+        <div class="fund-nav">
+          <div class="nav">${fmt(f.nav, 4)}</div>
+          <div class="chg ${signCls(chg)}">${chg === null ? '—' : (chg > 0 ? '▲ ' : chg < 0 ? '▼ ' : '') + signText(chg)}</div>
+        </div>
+        ${sparkline(f.history)}
+        ${hold}
+      </article>`;
+    }
+
     function render(data) {
-      const funds = data.funds || [];
-      const latestDate = funds.map(f => f.navDate).filter(Boolean).sort().pop();
-      document.getElementById('updated').textContent = latestDate ? `净值日期 ${latestDate}` : '';
+      const platforms = data.platforms || [];
+      const allFunds = platforms.flatMap(p => p.funds || []);
+      const latestDate = allFunds.map(f => f.navDate).filter(Boolean).sort().pop();
       document.getElementById('foot-updated').textContent = data.updatedAt || '—';
-      document.getElementById('s-count').textContent = funds.length + ' 只';
+      document.getElementById('s-count').textContent = allFunds.length + ' 只';
       document.getElementById('s-date').textContent = latestDate ? '最新净值 ' + latestDate : '暂无数据';
 
-      const withShares = funds.filter(f => typeof f.shares === 'number' && f.marketValue !== null);
-      const totalValue = withShares.reduce((s, f) => s + f.marketValue, 0);
-      document.getElementById('s-value').textContent = withShares.length ? '¥ ' + totalValue.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '—';
+      // 判断是否包含样例数据（配置里带 sample 标记的平台）
+      const hasSample = platforms.some(p => p.sample);
+      document.getElementById('sample-badge').hidden = !hasSample;
 
-      const withProfit = funds.filter(f => typeof f.profit === 'number');
-      if (withProfit.length) {
-        const totalProfit = withProfit.reduce((s, f) => s + f.profit, 0);
-        const totalCost = withProfit.reduce((s, f) => s + (f.cost * f.shares), 0);
-        const pct = totalCost ? (totalProfit / totalCost) * 100 : null;
-        const el = document.getElementById('s-profit');
-        el.textContent = (totalProfit > 0 ? '+' : '') + '¥ ' + totalProfit.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        el.className = 'value ' + signCls(totalProfit);
-        const pe = document.getElementById('s-profit-pct');
-        pe.textContent = pct === null ? '—' : signText(pct);
-        pe.className = 'small ' + signCls(pct || 0);
+      const totals = data.totals || {};
+      document.getElementById('s-value').textContent = money(totals.totalValue);
+      const pe = document.getElementById('s-profit');
+      if (totals.totalProfit !== null && totals.totalProfit !== undefined) {
+        pe.textContent = signMoney(totals.totalProfit);
+        pe.className = 'value ' + signCls(totals.totalProfit);
+        const ppe = document.getElementById('s-profit-pct');
+        ppe.textContent = signText(totals.profitPct);
+        ppe.className = 'small ' + signCls(totals.profitPct || 0);
       } else {
-        document.getElementById('s-profit').textContent = '—';
+        pe.textContent = '—';
+        pe.className = 'value';
         document.getElementById('s-profit-pct').textContent = '在 watchlist.json 填 shares 和 cost 后显示';
       }
 
-      const box = document.getElementById('funds');
-      if (!funds.length) {
-        box.innerHTML = `<div class="empty">还没有自选基金。<br/>在仓库的 <code>data/watchlist.json</code> 的 funds 里加入 6 位基金代码即可。</div>`;
+      const box = document.getElementById('platforms');
+      if (!platforms.length) {
+        box.innerHTML = `<div class="empty">还没有自选基金。<br/>在仓库的 <code>data/watchlist.json</code> 里加入平台和 6 位基金代码即可。</div>`;
         return;
       }
-      box.innerHTML = funds.map(f => {
-        const chg = typeof f.changePct === 'number' ? f.changePct : null;
-        let hold = '';
-        if (typeof f.shares === 'number' && f.marketValue !== null) {
-          hold = `<div class="hold-line">
-            <span>持有份额 <b>${f.shares.toLocaleString('zh-CN')}</b></span>
-            <span>市值 <b>¥ ${f.marketValue.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b></span>
-            ${typeof f.profit === 'number' ? `<span>盈亏 <b class="${signCls(f.profit)}">${f.profit > 0 ? '+' : ''}¥ ${f.profit.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} (${signText(f.profitPct)})</b></span>` : ''}
-          </div>`;
-        }
-        return `<article class="fund">
-          <div>
-            <div class="fund-name">${f.name}<span class="fund-code">${f.code}</span></div>
-            <div class="fund-meta">单位净值 ${fmt(f.nav, 4)}${f.accNav ? ' · 累计净值 ' + fmt(f.accNav, 4) : ''} · ${f.navDate || '—'}</div>
+      box.innerHTML = platforms.map(p => {
+        const funds = p.funds || [];
+        const stat = p.totalValue !== null && p.totalValue !== undefined
+          ? `市值 <b>${money(p.totalValue)}</b> · 盈亏 <b class="${signCls(p.totalProfit)}">${signMoney(p.totalProfit)} (${signText(p.profitPct)})</b>`
+          : `${funds.length} 只自选 · 未填份额成本`;
+        const dotCls = p.id === 'tencent' ? 'dot tencent' : 'dot';
+        const list = funds.length ? funds.map(fundCard).join('') : `<div class="empty">该平台暂无基金，请在 <code>watchlist.json</code> 中添加。</div>`;
+        return `<section class="platform ${p.sample ? 'sample' : ''}">
+          <div class="platform-head">
+            <div class="platform-name"><span class="${dotCls}"></span>${p.name}</div>
+            <div class="platform-stat">${stat}</div>
           </div>
-          <div class="fund-nav">
-            <div class="nav">${fmt(f.nav, 4)}</div>
-            <div class="chg ${signCls(chg)}">${chg === null ? '—' : (chg > 0 ? '▲ ' : chg < 0 ? '▼ ' : '') + signText(chg)}</div>
-          </div>
-          ${sparkline(f.history)}
-          ${hold}
-        </article>`;
+          <div class="funds">${list}</div>
+        </section>`;
       }).join('');
     }
 
@@ -207,7 +243,7 @@
       .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(render)
       .catch(err => {
-        document.getElementById('funds').innerHTML = `<div class="empty">数据加载失败：${err.message}<br/>请稍后刷新，或确认 <code>data/funds-data.json</code> 已生成。</div>`;
+        document.getElementById('platforms').innerHTML = `<div class="empty">数据加载失败：${err.message}<br/>请稍后刷新，或确认 <code>data/funds-data.json</code> 已生成。</div>`;
       });
   </script>
 </body>

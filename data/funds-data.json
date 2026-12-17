@@ -1,546 +1,714 @@
 {
-  "updatedAt": "2026-12-17 16:40:09",
+  "updatedAt": "2026-12-17 16:46:31",
   "source": "天天基金公开净值数据",
-  "funds": [
+  "platforms": [
     {
-      "code": "004253",
-      "name": "国泰黄金ETF联接C",
-      "shares": null,
-      "cost": null,
-      "nav": 2.7955,
-      "accNav": 2.7955,
-      "navDate": "2026-12-16",
-      "changePct": -0.3,
-      "marketValue": null,
-      "profit": null,
-      "profitPct": null,
-      "history": [
+      "id": "ant",
+      "name": "蚂蚁财富",
+      "sample": true,
+      "funds": [
         {
-          "date": "2026-11-19",
-          "nav": 2.8199,
-          "accNav": 2.8199,
-          "changePct": -1.13
-        },
-        {
-          "date": "2026-11-20",
-          "nav": 2.6881,
-          "accNav": 2.6881,
-          "changePct": -4.67
-        },
-        {
-          "date": "2026-11-23",
-          "nav": 2.745,
-          "accNav": 2.745,
-          "changePct": 2.12
-        },
-        {
-          "date": "2026-11-24",
-          "nav": 2.7345,
-          "accNav": 2.7345,
-          "changePct": -0.38
-        },
-        {
-          "date": "2026-11-25",
-          "nav": 2.6628,
-          "accNav": 2.6628,
-          "changePct": -2.62
-        },
-        {
-          "date": "2026-11-26",
-          "nav": 2.691,
-          "accNav": 2.691,
-          "changePct": 1.06
-        },
-        {
-          "date": "2026-11-27",
-          "nav": 2.7537,
-          "accNav": 2.7537,
-          "changePct": 2.33
-        },
-        {
-          "date": "2026-11-30",
-          "nav": 2.7584,
-          "accNav": 2.7584,
-          "changePct": 0.17
-        },
-        {
-          "date": "2026-12-01",
-          "nav": 2.7402,
-          "accNav": 2.7402,
-          "changePct": -0.66
-        },
-        {
-          "date": "2026-12-02",
-          "nav": 2.7188,
-          "accNav": 2.7188,
-          "changePct": -0.78
-        },
-        {
-          "date": "2026-12-03",
-          "nav": 2.7616,
-          "accNav": 2.7616,
-          "changePct": 1.57
-        },
-        {
-          "date": "2026-12-04",
-          "nav": 2.752,
-          "accNav": 2.752,
-          "changePct": -0.35
-        },
-        {
-          "date": "2026-12-07",
-          "nav": 2.8378,
-          "accNav": 2.8378,
-          "changePct": 3.12
-        },
-        {
-          "date": "2026-12-08",
-          "nav": 2.8549,
-          "accNav": 2.8549,
-          "changePct": 0.6
-        },
-        {
-          "date": "2026-12-09",
-          "nav": 2.8367,
-          "accNav": 2.8367,
-          "changePct": -0.64
-        },
-        {
-          "date": "2026-12-10",
-          "nav": 2.8493,
-          "accNav": 2.8493,
-          "changePct": 0.44
-        },
-        {
-          "date": "2026-12-11",
-          "nav": 2.7759,
-          "accNav": 2.7759,
-          "changePct": -2.58
-        },
-        {
-          "date": "2026-12-14",
-          "nav": 2.8017,
-          "accNav": 2.8017,
-          "changePct": 0.93
-        },
-        {
-          "date": "2026-12-15",
-          "nav": 2.8039,
-          "accNav": 2.8039,
-          "changePct": 0.08
-        },
-        {
-          "date": "2026-12-16",
+          "code": "004253",
+          "name": "国泰黄金ETF联接C",
           "nav": 2.7955,
           "accNav": 2.7955,
-          "changePct": -0.3
-        }
-      ]
-    },
-    {
-      "code": "007531",
-      "name": "华宝券商ETF联接C",
-      "shares": null,
-      "cost": null,
-      "nav": 1.3167,
-      "accNav": 1.3167,
-      "navDate": "2026-12-16",
-      "changePct": -0.29,
-      "marketValue": null,
-      "profit": null,
-      "profitPct": null,
-      "history": [
-        {
-          "date": "2026-11-19",
-          "nav": 1.3508,
-          "accNav": 1.3508,
-          "changePct": 0.38
+          "navDate": "2026-12-16",
+          "changePct": -0.3,
+          "history": [
+            {
+              "date": "2026-11-19",
+              "nav": 2.8199,
+              "accNav": 2.8199,
+              "changePct": -1.13
+            },
+            {
+              "date": "2026-11-20",
+              "nav": 2.6881,
+              "accNav": 2.6881,
+              "changePct": -4.67
+            },
+            {
+              "date": "2026-11-23",
+              "nav": 2.745,
+              "accNav": 2.745,
+              "changePct": 2.12
+            },
+            {
+              "date": "2026-11-24",
+              "nav": 2.7345,
+              "accNav": 2.7345,
+              "changePct": -0.38
+            },
+            {
+              "date": "2026-11-25",
+              "nav": 2.6628,
+              "accNav": 2.6628,
+              "changePct": -2.62
+            },
+            {
+              "date": "2026-11-26",
+              "nav": 2.691,
+              "accNav": 2.691,
+              "changePct": 1.06
+            },
+            {
+              "date": "2026-11-27",
+              "nav": 2.7537,
+              "accNav": 2.7537,
+              "changePct": 2.33
+            },
+            {
+              "date": "2026-11-30",
+              "nav": 2.7584,
+              "accNav": 2.7584,
+              "changePct": 0.17
+            },
+            {
+              "date": "2026-12-01",
+              "nav": 2.7402,
+              "accNav": 2.7402,
+              "changePct": -0.66
+            },
+            {
+              "date": "2026-12-02",
+              "nav": 2.7188,
+              "accNav": 2.7188,
+              "changePct": -0.78
+            },
+            {
+              "date": "2026-12-03",
+              "nav": 2.7616,
+              "accNav": 2.7616,
+              "changePct": 1.57
+            },
+            {
+              "date": "2026-12-04",
+              "nav": 2.752,
+              "accNav": 2.752,
+              "changePct": -0.35
+            },
+            {
+              "date": "2026-12-07",
+              "nav": 2.8378,
+              "accNav": 2.8378,
+              "changePct": 3.12
+            },
+            {
+              "date": "2026-12-08",
+              "nav": 2.8549,
+              "accNav": 2.8549,
+              "changePct": 0.6
+            },
+            {
+              "date": "2026-12-09",
+              "nav": 2.8367,
+              "accNav": 2.8367,
+              "changePct": -0.64
+            },
+            {
+              "date": "2026-12-10",
+              "nav": 2.8493,
+              "accNav": 2.8493,
+              "changePct": 0.44
+            },
+            {
+              "date": "2026-12-11",
+              "nav": 2.7759,
+              "accNav": 2.7759,
+              "changePct": -2.58
+            },
+            {
+              "date": "2026-12-14",
+              "nav": 2.8017,
+              "accNav": 2.8017,
+              "changePct": 0.93
+            },
+            {
+              "date": "2026-12-15",
+              "nav": 2.8039,
+              "accNav": 2.8039,
+              "changePct": 0.08
+            },
+            {
+              "date": "2026-12-16",
+              "nav": 2.7955,
+              "accNav": 2.7955,
+              "changePct": -0.3
+            }
+          ],
+          "shares": 3000.0,
+          "cost": 2.75,
+          "marketValue": 8386.5,
+          "costValue": 8250.0,
+          "profit": 136.5,
+          "profitPct": 1.65
         },
         {
-          "date": "2026-11-20",
-          "nav": 1.3456,
-          "accNav": 1.3456,
-          "changePct": -0.38
-        },
-        {
-          "date": "2026-11-23",
-          "nav": 1.3472,
-          "accNav": 1.3472,
-          "changePct": 0.12
-        },
-        {
-          "date": "2026-11-24",
-          "nav": 1.3287,
-          "accNav": 1.3287,
-          "changePct": -1.37
-        },
-        {
-          "date": "2026-11-25",
-          "nav": 1.3086,
-          "accNav": 1.3086,
-          "changePct": -1.51
-        },
-        {
-          "date": "2026-11-26",
-          "nav": 1.2941,
-          "accNav": 1.2941,
-          "changePct": -1.11
-        },
-        {
-          "date": "2026-11-27",
-          "nav": 1.37,
-          "accNav": 1.37,
-          "changePct": 5.87
-        },
-        {
-          "date": "2026-11-30",
-          "nav": 1.3705,
-          "accNav": 1.3705,
-          "changePct": 0.04
-        },
-        {
-          "date": "2026-12-01",
-          "nav": 1.3492,
-          "accNav": 1.3492,
-          "changePct": -1.55
-        },
-        {
-          "date": "2026-12-02",
-          "nav": 1.3402,
-          "accNav": 1.3402,
-          "changePct": -0.67
-        },
-        {
-          "date": "2026-12-03",
-          "nav": 1.3394,
-          "accNav": 1.3394,
-          "changePct": -0.06
-        },
-        {
-          "date": "2026-12-04",
-          "nav": 1.3198,
-          "accNav": 1.3198,
-          "changePct": -1.46
-        },
-        {
-          "date": "2026-12-07",
-          "nav": 1.3184,
-          "accNav": 1.3184,
-          "changePct": -0.11
-        },
-        {
-          "date": "2026-12-08",
-          "nav": 1.3282,
-          "accNav": 1.3282,
-          "changePct": 0.74
-        },
-        {
-          "date": "2026-12-09",
-          "nav": 1.3235,
-          "accNav": 1.3235,
-          "changePct": -0.35
-        },
-        {
-          "date": "2026-12-10",
-          "nav": 1.3311,
-          "accNav": 1.3311,
-          "changePct": 0.57
-        },
-        {
-          "date": "2026-12-11",
-          "nav": 1.323,
-          "accNav": 1.323,
-          "changePct": -0.61
-        },
-        {
-          "date": "2026-12-14",
-          "nav": 1.3259,
-          "accNav": 1.3259,
-          "changePct": 0.22
-        },
-        {
-          "date": "2026-12-15",
-          "nav": 1.3205,
-          "accNav": 1.3205,
-          "changePct": -0.41
-        },
-        {
-          "date": "2026-12-16",
+          "code": "007531",
+          "name": "华宝券商ETF联接C",
           "nav": 1.3167,
           "accNav": 1.3167,
-          "changePct": -0.29
-        }
-      ]
-    },
-    {
-      "code": "001595",
-      "name": "天弘中证银行ETF联接C",
-      "shares": null,
-      "cost": null,
-      "nav": 1.8974,
-      "accNav": 1.8974,
-      "navDate": "2026-12-16",
-      "changePct": -0.06,
-      "marketValue": null,
-      "profit": null,
-      "profitPct": null,
-      "history": [
-        {
-          "date": "2026-11-19",
-          "nav": 1.9433,
-          "accNav": 1.9433,
-          "changePct": -0.08
+          "navDate": "2026-12-16",
+          "changePct": -0.29,
+          "history": [
+            {
+              "date": "2026-11-19",
+              "nav": 1.3508,
+              "accNav": 1.3508,
+              "changePct": 0.38
+            },
+            {
+              "date": "2026-11-20",
+              "nav": 1.3456,
+              "accNav": 1.3456,
+              "changePct": -0.38
+            },
+            {
+              "date": "2026-11-23",
+              "nav": 1.3472,
+              "accNav": 1.3472,
+              "changePct": 0.12
+            },
+            {
+              "date": "2026-11-24",
+              "nav": 1.3287,
+              "accNav": 1.3287,
+              "changePct": -1.37
+            },
+            {
+              "date": "2026-11-25",
+              "nav": 1.3086,
+              "accNav": 1.3086,
+              "changePct": -1.51
+            },
+            {
+              "date": "2026-11-26",
+              "nav": 1.2941,
+              "accNav": 1.2941,
+              "changePct": -1.11
+            },
+            {
+              "date": "2026-11-27",
+              "nav": 1.37,
+              "accNav": 1.37,
+              "changePct": 5.87
+            },
+            {
+              "date": "2026-11-30",
+              "nav": 1.3705,
+              "accNav": 1.3705,
+              "changePct": 0.04
+            },
+            {
+              "date": "2026-12-01",
+              "nav": 1.3492,
+              "accNav": 1.3492,
+              "changePct": -1.55
+            },
+            {
+              "date": "2026-12-02",
+              "nav": 1.3402,
+              "accNav": 1.3402,
+              "changePct": -0.67
+            },
+            {
+              "date": "2026-12-03",
+              "nav": 1.3394,
+              "accNav": 1.3394,
+              "changePct": -0.06
+            },
+            {
+              "date": "2026-12-04",
+              "nav": 1.3198,
+              "accNav": 1.3198,
+              "changePct": -1.46
+            },
+            {
+              "date": "2026-12-07",
+              "nav": 1.3184,
+              "accNav": 1.3184,
+              "changePct": -0.11
+            },
+            {
+              "date": "2026-12-08",
+              "nav": 1.3282,
+              "accNav": 1.3282,
+              "changePct": 0.74
+            },
+            {
+              "date": "2026-12-09",
+              "nav": 1.3235,
+              "accNav": 1.3235,
+              "changePct": -0.35
+            },
+            {
+              "date": "2026-12-10",
+              "nav": 1.3311,
+              "accNav": 1.3311,
+              "changePct": 0.57
+            },
+            {
+              "date": "2026-12-11",
+              "nav": 1.323,
+              "accNav": 1.323,
+              "changePct": -0.61
+            },
+            {
+              "date": "2026-12-14",
+              "nav": 1.3259,
+              "accNav": 1.3259,
+              "changePct": 0.22
+            },
+            {
+              "date": "2026-12-15",
+              "nav": 1.3205,
+              "accNav": 1.3205,
+              "changePct": -0.41
+            },
+            {
+              "date": "2026-12-16",
+              "nav": 1.3167,
+              "accNav": 1.3167,
+              "changePct": -0.29
+            }
+          ],
+          "shares": 4000.0,
+          "cost": 1.42,
+          "marketValue": 5266.8,
+          "costValue": 5680.0,
+          "profit": -413.2,
+          "profitPct": -7.27
         },
         {
-          "date": "2026-11-20",
-          "nav": 1.9673,
-          "accNav": 1.9673,
-          "changePct": 1.24
-        },
-        {
-          "date": "2026-11-23",
-          "nav": 1.952,
-          "accNav": 1.952,
-          "changePct": -0.78
-        },
-        {
-          "date": "2026-11-24",
-          "nav": 1.9583,
-          "accNav": 1.9583,
-          "changePct": 0.32
-        },
-        {
-          "date": "2026-11-25",
-          "nav": 1.96,
-          "accNav": 1.96,
-          "changePct": 0.09
-        },
-        {
-          "date": "2026-11-26",
-          "nav": 1.9737,
-          "accNav": 1.9737,
-          "changePct": 0.7
-        },
-        {
-          "date": "2026-11-27",
-          "nav": 1.9415,
-          "accNav": 1.9415,
-          "changePct": -1.63
-        },
-        {
-          "date": "2026-11-30",
-          "nav": 1.9186,
-          "accNav": 1.9186,
-          "changePct": -1.18
-        },
-        {
-          "date": "2026-12-01",
-          "nav": 1.9267,
-          "accNav": 1.9267,
-          "changePct": 0.42
-        },
-        {
-          "date": "2026-12-02",
-          "nav": 1.9175,
-          "accNav": 1.9175,
-          "changePct": -0.48
-        },
-        {
-          "date": "2026-12-03",
-          "nav": 1.9181,
-          "accNav": 1.9181,
-          "changePct": 0.03
-        },
-        {
-          "date": "2026-12-04",
-          "nav": 1.9326,
-          "accNav": 1.9326,
-          "changePct": 0.76
-        },
-        {
-          "date": "2026-12-07",
-          "nav": 1.9309,
-          "accNav": 1.9309,
-          "changePct": -0.09
-        },
-        {
-          "date": "2026-12-08",
-          "nav": 1.914,
-          "accNav": 1.914,
-          "changePct": -0.88
-        },
-        {
-          "date": "2026-12-09",
-          "nav": 1.9128,
-          "accNav": 1.9128,
-          "changePct": -0.06
-        },
-        {
-          "date": "2026-12-10",
-          "nav": 1.9183,
-          "accNav": 1.9183,
-          "changePct": 0.29
-        },
-        {
-          "date": "2026-12-11",
-          "nav": 1.9191,
-          "accNav": 1.9191,
-          "changePct": 0.04
-        },
-        {
-          "date": "2026-12-14",
-          "nav": 1.9085,
-          "accNav": 1.9085,
-          "changePct": -0.55
-        },
-        {
-          "date": "2026-12-15",
-          "nav": 1.8985,
-          "accNav": 1.8985,
-          "changePct": -0.52
-        },
-        {
-          "date": "2026-12-16",
+          "code": "001595",
+          "name": "天弘中证银行ETF联接C",
           "nav": 1.8974,
           "accNav": 1.8974,
-          "changePct": -0.06
+          "navDate": "2026-12-16",
+          "changePct": -0.06,
+          "history": [
+            {
+              "date": "2026-11-19",
+              "nav": 1.9433,
+              "accNav": 1.9433,
+              "changePct": -0.08
+            },
+            {
+              "date": "2026-11-20",
+              "nav": 1.9673,
+              "accNav": 1.9673,
+              "changePct": 1.24
+            },
+            {
+              "date": "2026-11-23",
+              "nav": 1.952,
+              "accNav": 1.952,
+              "changePct": -0.78
+            },
+            {
+              "date": "2026-11-24",
+              "nav": 1.9583,
+              "accNav": 1.9583,
+              "changePct": 0.32
+            },
+            {
+              "date": "2026-11-25",
+              "nav": 1.96,
+              "accNav": 1.96,
+              "changePct": 0.09
+            },
+            {
+              "date": "2026-11-26",
+              "nav": 1.9737,
+              "accNav": 1.9737,
+              "changePct": 0.7
+            },
+            {
+              "date": "2026-11-27",
+              "nav": 1.9415,
+              "accNav": 1.9415,
+              "changePct": -1.63
+            },
+            {
+              "date": "2026-11-30",
+              "nav": 1.9186,
+              "accNav": 1.9186,
+              "changePct": -1.18
+            },
+            {
+              "date": "2026-12-01",
+              "nav": 1.9267,
+              "accNav": 1.9267,
+              "changePct": 0.42
+            },
+            {
+              "date": "2026-12-02",
+              "nav": 1.9175,
+              "accNav": 1.9175,
+              "changePct": -0.48
+            },
+            {
+              "date": "2026-12-03",
+              "nav": 1.9181,
+              "accNav": 1.9181,
+              "changePct": 0.03
+            },
+            {
+              "date": "2026-12-04",
+              "nav": 1.9326,
+              "accNav": 1.9326,
+              "changePct": 0.76
+            },
+            {
+              "date": "2026-12-07",
+              "nav": 1.9309,
+              "accNav": 1.9309,
+              "changePct": -0.09
+            },
+            {
+              "date": "2026-12-08",
+              "nav": 1.914,
+              "accNav": 1.914,
+              "changePct": -0.88
+            },
+            {
+              "date": "2026-12-09",
+              "nav": 1.9128,
+              "accNav": 1.9128,
+              "changePct": -0.06
+            },
+            {
+              "date": "2026-12-10",
+              "nav": 1.9183,
+              "accNav": 1.9183,
+              "changePct": 0.29
+            },
+            {
+              "date": "2026-12-11",
+              "nav": 1.9191,
+              "accNav": 1.9191,
+              "changePct": 0.04
+            },
+            {
+              "date": "2026-12-14",
+              "nav": 1.9085,
+              "accNav": 1.9085,
+              "changePct": -0.55
+            },
+            {
+              "date": "2026-12-15",
+              "nav": 1.8985,
+              "accNav": 1.8985,
+              "changePct": -0.52
+            },
+            {
+              "date": "2026-12-16",
+              "nav": 1.8974,
+              "accNav": 1.8974,
+              "changePct": -0.06
+            }
+          ],
+          "shares": 2000.0,
+          "cost": 1.72,
+          "marketValue": 3794.8,
+          "costValue": 3440.0,
+          "profit": 354.8,
+          "profitPct": 10.31
         }
-      ]
+      ],
+      "totalValue": 17448.1,
+      "totalCost": 17370.0,
+      "totalProfit": 78.1,
+      "profitPct": 0.45
     },
     {
-      "code": "009860",
-      "name": "易方达中证银行ETF联接(LOF)C",
-      "shares": null,
-      "cost": null,
-      "nav": 1.7413,
-      "accNav": 1.7413,
-      "navDate": "2026-12-16",
-      "changePct": -0.04,
-      "marketValue": null,
-      "profit": null,
-      "profitPct": null,
-      "history": [
+      "id": "tencent",
+      "name": "腾讯理财通",
+      "sample": true,
+      "funds": [
         {
-          "date": "2026-11-19",
-          "nav": 1.7887,
-          "accNav": 1.7887,
-          "changePct": -0.08
+          "code": "007531",
+          "name": "华宝券商ETF联接C",
+          "nav": 1.3167,
+          "accNav": 1.3167,
+          "navDate": "2026-12-16",
+          "changePct": -0.29,
+          "history": [
+            {
+              "date": "2026-11-19",
+              "nav": 1.3508,
+              "accNav": 1.3508,
+              "changePct": 0.38
+            },
+            {
+              "date": "2026-11-20",
+              "nav": 1.3456,
+              "accNav": 1.3456,
+              "changePct": -0.38
+            },
+            {
+              "date": "2026-11-23",
+              "nav": 1.3472,
+              "accNav": 1.3472,
+              "changePct": 0.12
+            },
+            {
+              "date": "2026-11-24",
+              "nav": 1.3287,
+              "accNav": 1.3287,
+              "changePct": -1.37
+            },
+            {
+              "date": "2026-11-25",
+              "nav": 1.3086,
+              "accNav": 1.3086,
+              "changePct": -1.51
+            },
+            {
+              "date": "2026-11-26",
+              "nav": 1.2941,
+              "accNav": 1.2941,
+              "changePct": -1.11
+            },
+            {
+              "date": "2026-11-27",
+              "nav": 1.37,
+              "accNav": 1.37,
+              "changePct": 5.87
+            },
+            {
+              "date": "2026-11-30",
+              "nav": 1.3705,
+              "accNav": 1.3705,
+              "changePct": 0.04
+            },
+            {
+              "date": "2026-12-01",
+              "nav": 1.3492,
+              "accNav": 1.3492,
+              "changePct": -1.55
+            },
+            {
+              "date": "2026-12-02",
+              "nav": 1.3402,
+              "accNav": 1.3402,
+              "changePct": -0.67
+            },
+            {
+              "date": "2026-12-03",
+              "nav": 1.3394,
+              "accNav": 1.3394,
+              "changePct": -0.06
+            },
+            {
+              "date": "2026-12-04",
+              "nav": 1.3198,
+              "accNav": 1.3198,
+              "changePct": -1.46
+            },
+            {
+              "date": "2026-12-07",
+              "nav": 1.3184,
+              "accNav": 1.3184,
+              "changePct": -0.11
+            },
+            {
+              "date": "2026-12-08",
+              "nav": 1.3282,
+              "accNav": 1.3282,
+              "changePct": 0.74
+            },
+            {
+              "date": "2026-12-09",
+              "nav": 1.3235,
+              "accNav": 1.3235,
+              "changePct": -0.35
+            },
+            {
+              "date": "2026-12-10",
+              "nav": 1.3311,
+              "accNav": 1.3311,
+              "changePct": 0.57
+            },
+            {
+              "date": "2026-12-11",
+              "nav": 1.323,
+              "accNav": 1.323,
+              "changePct": -0.61
+            },
+            {
+              "date": "2026-12-14",
+              "nav": 1.3259,
+              "accNav": 1.3259,
+              "changePct": 0.22
+            },
+            {
+              "date": "2026-12-15",
+              "nav": 1.3205,
+              "accNav": 1.3205,
+              "changePct": -0.41
+            },
+            {
+              "date": "2026-12-16",
+              "nav": 1.3167,
+              "accNav": 1.3167,
+              "changePct": -0.29
+            }
+          ],
+          "shares": 5000.0,
+          "cost": 1.55,
+          "marketValue": 6583.5,
+          "costValue": 7750.0,
+          "profit": -1166.5,
+          "profitPct": -15.05
         },
         {
-          "date": "2026-11-20",
-          "nav": 1.8107,
-          "accNav": 1.8107,
-          "changePct": 1.23
-        },
-        {
-          "date": "2026-11-23",
-          "nav": 1.7967,
-          "accNav": 1.7967,
-          "changePct": -0.77
-        },
-        {
-          "date": "2026-11-24",
-          "nav": 1.8024,
-          "accNav": 1.8024,
-          "changePct": 0.32
-        },
-        {
-          "date": "2026-11-25",
-          "nav": 1.804,
-          "accNav": 1.804,
-          "changePct": 0.09
-        },
-        {
-          "date": "2026-11-26",
-          "nav": 1.8167,
-          "accNav": 1.8167,
-          "changePct": 0.7
-        },
-        {
-          "date": "2026-11-27",
-          "nav": 1.7872,
-          "accNav": 1.7872,
-          "changePct": -1.62
-        },
-        {
-          "date": "2026-11-30",
-          "nav": 1.7594,
-          "accNav": 1.7594,
-          "changePct": -1.56
-        },
-        {
-          "date": "2026-12-01",
-          "nav": 1.7671,
-          "accNav": 1.7671,
-          "changePct": 0.44
-        },
-        {
-          "date": "2026-12-02",
-          "nav": 1.759,
-          "accNav": 1.759,
-          "changePct": -0.46
-        },
-        {
-          "date": "2026-12-03",
-          "nav": 1.7596,
-          "accNav": 1.7596,
-          "changePct": 0.03
-        },
-        {
-          "date": "2026-12-04",
-          "nav": 1.7729,
-          "accNav": 1.7729,
-          "changePct": 0.76
-        },
-        {
-          "date": "2026-12-07",
-          "nav": 1.7714,
-          "accNav": 1.7714,
-          "changePct": -0.08
-        },
-        {
-          "date": "2026-12-08",
-          "nav": 1.756,
-          "accNav": 1.756,
-          "changePct": -0.87
-        },
-        {
-          "date": "2026-12-09",
-          "nav": 1.7549,
-          "accNav": 1.7549,
-          "changePct": -0.06
-        },
-        {
-          "date": "2026-12-10",
-          "nav": 1.7601,
-          "accNav": 1.7601,
-          "changePct": 0.3
-        },
-        {
-          "date": "2026-12-11",
-          "nav": 1.7607,
-          "accNav": 1.7607,
-          "changePct": 0.03
-        },
-        {
-          "date": "2026-12-14",
-          "nav": 1.7512,
-          "accNav": 1.7512,
-          "changePct": -0.54
-        },
-        {
-          "date": "2026-12-15",
-          "nav": 1.742,
-          "accNav": 1.742,
-          "changePct": -0.53
-        },
-        {
-          "date": "2026-12-16",
+          "code": "009860",
+          "name": "易方达中证银行ETF联接(LOF)C",
           "nav": 1.7413,
           "accNav": 1.7413,
-          "changePct": -0.04
+          "navDate": "2026-12-16",
+          "changePct": -0.04,
+          "history": [
+            {
+              "date": "2026-11-19",
+              "nav": 1.7887,
+              "accNav": 1.7887,
+              "changePct": -0.08
+            },
+            {
+              "date": "2026-11-20",
+              "nav": 1.8107,
+              "accNav": 1.8107,
+              "changePct": 1.23
+            },
+            {
+              "date": "2026-11-23",
+              "nav": 1.7967,
+              "accNav": 1.7967,
+              "changePct": -0.77
+            },
+            {
+              "date": "2026-11-24",
+              "nav": 1.8024,
+              "accNav": 1.8024,
+              "changePct": 0.32
+            },
+            {
+              "date": "2026-11-25",
+              "nav": 1.804,
+              "accNav": 1.804,
+              "changePct": 0.09
+            },
+            {
+              "date": "2026-11-26",
+              "nav": 1.8167,
+              "accNav": 1.8167,
+              "changePct": 0.7
+            },
+            {
+              "date": "2026-11-27",
+              "nav": 1.7872,
+              "accNav": 1.7872,
+              "changePct": -1.62
+            },
+            {
+              "date": "2026-11-30",
+              "nav": 1.7594,
+              "accNav": 1.7594,
+              "changePct": -1.56
+            },
+            {
+              "date": "2026-12-01",
+              "nav": 1.7671,
+              "accNav": 1.7671,
+              "changePct": 0.44
+            },
+            {
+              "date": "2026-12-02",
+              "nav": 1.759,
+              "accNav": 1.759,
+              "changePct": -0.46
+            },
+            {
+              "date": "2026-12-03",
+              "nav": 1.7596,
+              "accNav": 1.7596,
+              "changePct": 0.03
+            },
+            {
+              "date": "2026-12-04",
+              "nav": 1.7729,
+              "accNav": 1.7729,
+              "changePct": 0.76
+            },
+            {
+              "date": "2026-12-07",
+              "nav": 1.7714,
+              "accNav": 1.7714,
+              "changePct": -0.08
+            },
+            {
+              "date": "2026-12-08",
+              "nav": 1.756,
+              "accNav": 1.756,
+              "changePct": -0.87
+            },
+            {
+              "date": "2026-12-09",
+              "nav": 1.7549,
+              "accNav": 1.7549,
+              "changePct": -0.06
+            },
+            {
+              "date": "2026-12-10",
+              "nav": 1.7601,
+              "accNav": 1.7601,
+              "changePct": 0.3
+            },
+            {
+              "date": "2026-12-11",
+              "nav": 1.7607,
+              "accNav": 1.7607,
+              "changePct": 0.03
+            },
+            {
+              "date": "2026-12-14",
+              "nav": 1.7512,
+              "accNav": 1.7512,
+              "changePct": -0.54
+            },
+            {
+              "date": "2026-12-15",
+              "nav": 1.742,
+              "accNav": 1.742,
+              "changePct": -0.53
+            },
+            {
+              "date": "2026-12-16",
+              "nav": 1.7413,
+              "accNav": 1.7413,
+              "changePct": -0.04
+            }
+          ],
+          "shares": 2000.0,
+          "cost": 1.5,
+          "marketValue": 3482.6,
+          "costValue": 3000.0,
+          "profit": 482.6,
+          "profitPct": 16.09
         }
-      ]
+      ],
+      "totalValue": 10066.1,
+      "totalCost": 10750.0,
+      "totalProfit": -683.9,
+      "profitPct": -6.36
     }
-  ]
+  ],
+  "totals": {
+    "totalValue": 27514.2,
+    "totalCost": 28120.0,
+    "totalProfit": -605.8,
+    "profitPct": -2.15
+  }
 }
