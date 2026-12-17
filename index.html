@@ -135,6 +135,31 @@
     .rule-box .r-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
     .rule-box .r-text { font-size: 13px; color: var(--muted); line-height: 1.7; }
     .rule-box .r-text b { color: var(--text); }
+    .lots-panel {
+      margin-top: 18px; background: var(--panel); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px 18px;
+    }
+    .lots-head { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+    .lots-title { font-size: 15px; font-weight: 600; }
+    .lots-sub { font-size: 12px; color: var(--muted); }
+    .lots-list { display: grid; gap: 8px; }
+    .lot-row {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center;
+      padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px;
+      background: var(--panel-2); font-size: 13px;
+    }
+    .lot-main { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+    .lot-plat {
+      font-size: 11px; padding: 1px 7px; border-radius: 999px;
+      border: 1px solid var(--border); color: var(--muted); white-space: nowrap;
+    }
+    .lot-plat.ant { color: var(--accent); border-color: rgba(56, 189, 248, 0.4); background: rgba(56, 189, 248, 0.08); }
+    .lot-plat.tencent { color: #fdba74; border-color: rgba(249, 115, 22, 0.4); background: rgba(249, 115, 22, 0.08); }
+    .lot-name { font-weight: 600; }
+    .lot-meta { color: var(--muted); font-size: 12px; }
+    .lot-status { font-size: 12px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .lot-status.ok { color: var(--up); font-weight: 600; }
+    .lot-status.warn { color: var(--warn); font-weight: 600; }
     .empty {
       padding: 40px 20px; text-align: center; color: var(--muted);
       background: var(--panel-2); border: 1px dashed var(--border); border-radius: 14px; line-height: 1.8;
@@ -188,11 +213,19 @@
       </div>
     </section>
 
+    <section class="lots-panel" id="lots-panel" hidden>
+      <div class="lots-head">
+        <div class="lots-title">📋 交易批次 · 7 天赎回倒计时</div>
+        <div class="lots-sub" id="lots-summary"></div>
+      </div>
+      <div class="lots-list" id="lots-list"></div>
+    </section>
+
     <div id="platforms"></div>
 
     <footer>
       <span>数据更新于 <span id="foot-updated">—</span></span>
-      <span>编辑 <code>data/watchlist.json</code> 修改余额、份额 · <a href="https://github.com/Zekeriri/Quant-Pilot">源码仓库</a></span>
+      <span>交易记录在 <code>data/trades.json</code> · 余额配置在 <code>data/watchlist.json</code> · <a href="https://github.com/Zekeriri/Quant-Pilot">源码仓库</a></span>
     </footer>
   </div>
 
@@ -251,6 +284,42 @@
       }
       if (!parts.length) return '';
       return `<div class="fee-line">${parts.join('')}</div>`;
+    }
+
+    function lotStatus(l) {
+      const r = l.redeem || {};
+      if (!r || r.feeNow === null || r.feeNow === undefined) return { cls: '', text: '持有天数待生效' };
+      if (r.holdDays < 0) return { cls: '', text: `生效日 ${l.effectiveDate}` };
+      if (r.feeNow === 0) {
+        return { cls: 'ok', text: `✓ 已满 ${r.freeAtDays} 天，可免费赎回（0%）` };
+      }
+      const next = r.nextTier ? `，还差 ${r.nextTier.inDays} 天降到 ${fmt(r.nextTier.rate, 2)}%（${r.nextTier.date}）` : '';
+      return {
+        cls: 'warn',
+        text: `持有 ${r.holdDays} 天 · 当前 ${fmt(r.feeNow, 2)}%${next} · 还差 ${r.freeInDays} 天满 ${r.freeAtDays} 天免费（${r.freeDate}）`
+      };
+    }
+
+    function renderLots(data) {
+      const lots = data.lots || [];
+      const panel = document.getElementById('lots-panel');
+      if (!lots.length) { panel.hidden = true; return; }
+      panel.hidden = false;
+      const locked = lots.filter(l => l.redeem && typeof l.redeem.feeNow === 'number' && l.redeem.feeNow > 0);
+      document.getElementById('lots-summary').textContent =
+        `共 ${lots.length} 笔买入 · 已可免费赎回 ${lots.length - locked.length} 笔 · 未满 ${locked.length} 笔`;
+      document.getElementById('lots-list').innerHTML = lots.map(l => {
+        const st = lotStatus(l);
+        const shareTxt = l.shares !== null && l.shares !== undefined ? `${fmt(l.shares, 2)} 份` + (l.navPending ? '（预估，待今晚净值确认）' : '') : '';
+        return `<div class="lot-row">
+          <div class="lot-main">
+            <span class="lot-plat ${l.platform}">${l.platformName}</span>
+            <span class="lot-name">${l.name}<span class="fund-code">${l.code}</span></span>
+            <span class="lot-meta">${l.tradeDate}${l.tradeTime ? ' ' + l.tradeTime : ''} 买入 ${money(l.amount)}${shareTxt ? ' · ' + shareTxt : ''}</span>
+          </div>
+          <div class="lot-status ${st.cls}">${st.text}</div>
+        </div>`;
+      }).join('');
     }
 
     function fundCard(f) {
@@ -318,6 +387,8 @@
         document.getElementById('reminder').hidden = false;
         document.getElementById('reminder-text').innerHTML = `每月 <b>${rem.day || 1}</b> 日：${rem.text}`;
       }
+
+      renderLots(data);
 
       const box = document.getElementById('platforms');
       if (!platforms.length) {

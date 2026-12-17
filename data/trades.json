@@ -1,0 +1,11 @@
+{
+  "comment": "交易流水：每笔买入/卖出一条记录。date=交易申请日(YYYY-MM-DD)，time=下单时间(可省略；>15:00 顺延到下一交易日，周末节假日同样顺延)。amount=金额(元)，shares=份额，二选一或都填。platform 对应 watchlist.json 的平台 id。当前 sample=true 的记录是演示样例。",
+  "trades": [
+    { "id": "s1", "date": "2026-12-14", "time": "14:30", "platform": "ant", "code": "004253", "type": "buy", "shares": 3000, "amount": 8250, "sample": true },
+    { "id": "s2", "date": "2026-12-08", "time": "14:30", "platform": "ant", "code": "007531", "type": "buy", "shares": 4000, "amount": 5680, "sample": true },
+    { "id": "s3", "date": "2026-12-15", "time": "14:30", "platform": "ant", "code": "001595", "type": "buy", "shares": 2000, "amount": 3440, "sample": true },
+    { "id": "s4", "date": "2026-12-17", "time": "14:30", "platform": "ant", "code": "007531", "type": "buy", "amount": 1000, "sample": true },
+    { "id": "s5", "date": "2026-12-01", "time": "14:30", "platform": "tencent", "code": "007531", "type": "buy", "shares": 5000, "amount": 7750, "sample": true },
+    { "id": "s6", "date": "2026-12-11", "time": "14:30", "platform": "tencent", "code": "009860", "type": "buy", "shares": 2000, "amount": 3000, "sample": true }
+  ]
+}

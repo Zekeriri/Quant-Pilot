@@ -1,5 +1,5 @@
 {
-  "comment": "自选基金配置，按平台分组。shares=持有份额，cost=持仓成本价(单位净值)，buyDate=最近一次买入日期(YYYY-MM-DD，用于计算赎回费持有天数)，targetInvestPct=目标投资比例(%)。当前 shares/cost/buyDate 均为演示样例，明天替换为真实数据。",
+  "comment": "自选基金配置，按平台分组。持仓份额/成本由 data/trades.json 的交易流水按先进先出计算；此处仅在完全没有交易流水时才用 shares/cost 作为手工兜底。targetInvestPct=目标投资比例(%)。当前全部为演示样例。",
   "reminder": {
     "day": 15,
     "text": "每月 15 日检查一次：先看两个平台的现金余额，再按下方「建议投入」把闲置现金转入基金。"
@@ -12,9 +12,9 @@
       "cash": { "label": "余额宝", "balance": 5000 },
       "targetInvestPct": 80,
       "funds": [
-        { "code": "004253", "shareClass": "C", "shares": 3000, "cost": 2.75, "buyDate": "2026-12-12" },
-        { "code": "007531", "shareClass": "C", "shares": 4000, "cost": 1.42, "buyDate": "2026-12-08" },
-        { "code": "001595", "shareClass": "C", "shares": 2000, "cost": 1.72, "buyDate": "2026-12-15" }
+        { "code": "004253", "shareClass": "C" },
+        { "code": "007531", "shareClass": "C" },
+        { "code": "001595", "shareClass": "C" }
       ]
     },
     {
@@ -24,8 +24,8 @@
       "cash": { "label": "理财通余额", "balance": 3000 },
       "targetInvestPct": 80,
       "funds": [
-        { "code": "007531", "shareClass": "C", "shares": 5000, "cost": 1.55, "buyDate": "2026-12-01" },
-        { "code": "009860", "shareClass": "C", "shares": 2000, "cost": 1.5, "buyDate": "2026-12-11" }
+        { "code": "007531", "shareClass": "C" },
+        { "code": "009860", "shareClass": "C" }
       ]
     }
   ]
