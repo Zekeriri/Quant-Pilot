@@ -326,11 +326,18 @@
       const chg = typeof f.changePct === 'number' ? f.changePct : null;
       let hold = '';
       if (typeof f.shares === 'number' && f.marketValue !== null) {
+        let freeTxt = '';
+        if (typeof f.freeShares === 'number') {
+          const locked = typeof f.lockedShares === 'number' ? f.lockedShares : 0;
+          const freeCls = f.freeShares > 0 ? 'up' : 'warn';
+          freeTxt = `<span>可免费赎回 <b class="${freeCls}" style="${f.freeShares > 0 ? '' : 'color: var(--warn)'}">${f.freeShares.toLocaleString('zh-CN', { maximumFractionDigits: 2 })} 份</b>${f.freeValue !== null && f.freeValue !== undefined ? `（约 ${money(f.freeValue)}）` : ''}${locked > 0 ? ` · 还有 ${locked.toLocaleString('zh-CN', { maximumFractionDigits: 2 })} 份未满期${f.lockedFreeDate ? `（最早 ${f.lockedFreeDate} 起免费）` : ''}` : ''}</span>`;
+        }
         hold = `<div class="hold-line">
           <span>持有份额 <b>${f.shares.toLocaleString('zh-CN')}</b></span>
           <span>成本价 <b>${fmt(f.cost, 4)}</b></span>
           <span>市值 <b>${money(f.marketValue)}</b></span>
           ${typeof f.profit === 'number' ? `<span>盈亏 <b class="${signCls(f.profit)}">${signMoney(f.profit)} (${signText(f.profitPct)})</b></span>` : ''}
+          ${freeTxt}
         </div>`;
       } else {
         hold = `<div class="hold-line"><span>未填份额/成本，仅展示净值走势</span></div>`;

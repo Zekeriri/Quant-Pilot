@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 18:31:13",
+  "updatedAt": "2026-12-17 20:00:58",
   "today": "2026-12-17",
   "source": "天天基金公开净值数据",
   "reminder": {
@@ -15,7 +15,7 @@
         "label": "余额宝",
         "balance": 5000.0
       },
-      "totalAssets": 23448.09,
+      "totalAssets": 23437.5,
       "targetInvestPct": 80.0,
       "suggestedInvest": 300,
       "funds": [
@@ -23,17 +23,11 @@
           "code": "004253",
           "name": "国泰黄金ETF联接C",
           "shareClass": "C",
-          "nav": 2.7955,
-          "accNav": 2.7955,
-          "navDate": "2026-12-16",
-          "changePct": -0.3,
+          "nav": 2.7999,
+          "accNav": 2.7999,
+          "navDate": "2026-12-17",
+          "changePct": 0.16,
           "history": [
-            {
-              "date": "2026-11-19",
-              "nav": 2.8199,
-              "accNav": 2.8199,
-              "changePct": -1.13
-            },
             {
               "date": "2026-11-20",
               "nav": 2.6881,
@@ -147,6 +141,12 @@
               "nav": 2.7955,
               "accNav": 2.7955,
               "changePct": -0.3
+            },
+            {
+              "date": "2026-12-17",
+              "nav": 2.7999,
+              "accNav": 2.7999,
+              "changePct": 0.16
             }
           ],
           "redeemRules": [
@@ -172,10 +172,10 @@
           "salesServiceRate": 0.35,
           "shares": 3000.0,
           "cost": 2.75,
-          "marketValue": 8386.5,
+          "marketValue": 8399.7,
           "costValue": 8250.0,
-          "profit": 136.5,
-          "profitPct": 1.65,
+          "profit": 149.7,
+          "profitPct": 1.81,
           "redeem": null,
           "lots": [
             {
@@ -211,6 +211,10 @@
               }
             }
           ],
+          "freeShares": 0,
+          "lockedShares": 3000.0,
+          "lockedFreeDate": "2027-01-13",
+          "freeValue": 0.0,
           "positionSource": "trades",
           "sample": true
         },
@@ -218,17 +222,11 @@
           "code": "007531",
           "name": "华宝券商ETF联接C",
           "shareClass": "C",
-          "nav": 1.3167,
-          "accNav": 1.3167,
-          "navDate": "2026-12-16",
+          "nav": 1.3129,
+          "accNav": 1.3129,
+          "navDate": "2026-12-17",
           "changePct": -0.29,
           "history": [
-            {
-              "date": "2026-11-19",
-              "nav": 1.3508,
-              "accNav": 1.3508,
-              "changePct": 0.38
-            },
             {
               "date": "2026-11-20",
               "nav": 1.3456,
@@ -342,6 +340,12 @@
               "nav": 1.3167,
               "accNav": 1.3167,
               "changePct": -0.29
+            },
+            {
+              "date": "2026-12-17",
+              "nav": 1.3129,
+              "accNav": 1.3129,
+              "changePct": -0.29
             }
           ],
           "redeemRules": [
@@ -359,12 +363,12 @@
             }
           ],
           "salesServiceRate": 0.4,
-          "shares": 4759.47,
-          "cost": 1.4035,
-          "marketValue": 6266.79,
+          "shares": 4761.67,
+          "cost": 1.4029,
+          "marketValue": 6251.6,
           "costValue": 6680.0,
-          "profit": -413.21,
-          "profitPct": -6.18,
+          "profit": -428.4,
+          "profitPct": -6.42,
           "redeem": null,
           "lots": [
             {
@@ -406,9 +410,9 @@
               "effectiveDate": "2026-12-17",
               "confirmDate": "2026-12-18",
               "amount": 1000.0,
-              "shares": 759.47,
-              "nav": 1.3167,
-              "navPending": true,
+              "shares": 761.67,
+              "nav": 1.3129,
+              "navPending": false,
               "sample": true,
               "note": "",
               "redeem": {
@@ -427,6 +431,10 @@
               }
             }
           ],
+          "freeShares": 4000.0,
+          "lockedShares": 761.67,
+          "lockedFreeDate": "2026-12-24",
+          "freeValue": 5251.6,
           "positionSource": "trades",
           "sample": true
         },
@@ -434,17 +442,11 @@
           "code": "001595",
           "name": "天弘中证银行ETF联接C",
           "shareClass": "C",
-          "nav": 1.8974,
-          "accNav": 1.8974,
-          "navDate": "2026-12-16",
-          "changePct": -0.06,
+          "nav": 1.8931,
+          "accNav": 1.8931,
+          "navDate": "2026-12-17",
+          "changePct": -0.23,
           "history": [
-            {
-              "date": "2026-11-19",
-              "nav": 1.9433,
-              "accNav": 1.9433,
-              "changePct": -0.08
-            },
             {
               "date": "2026-11-20",
               "nav": 1.9673,
@@ -558,6 +560,12 @@
               "nav": 1.8974,
               "accNav": 1.8974,
               "changePct": -0.06
+            },
+            {
+              "date": "2026-12-17",
+              "nav": 1.8931,
+              "accNav": 1.8931,
+              "changePct": -0.23
             }
           ],
           "redeemRules": [
@@ -577,10 +585,10 @@
           "salesServiceRate": 0.2,
           "shares": 2000.0,
           "cost": 1.72,
-          "marketValue": 3794.8,
+          "marketValue": 3786.2,
           "costValue": 3440.0,
-          "profit": 354.8,
-          "profitPct": 10.31,
+          "profit": 346.2,
+          "profitPct": 10.06,
           "redeem": null,
           "lots": [
             {
@@ -616,14 +624,18 @@
               }
             }
           ],
+          "freeShares": 0,
+          "lockedShares": 2000.0,
+          "lockedFreeDate": "2026-12-22",
+          "freeValue": 0.0,
           "positionSource": "trades",
           "sample": true
         }
       ],
-      "totalValue": 18448.09,
+      "totalValue": 18437.5,
       "totalCost": 18370.0,
-      "totalProfit": 78.09,
-      "profitPct": 0.43
+      "totalProfit": 67.5,
+      "profitPct": 0.37
     },
     {
       "id": "tencent",
@@ -633,7 +645,7 @@
         "label": "理财通余额",
         "balance": 3000.0
       },
-      "totalAssets": 13066.1,
+      "totalAssets": 13038.9,
       "targetInvestPct": 80.0,
       "suggestedInvest": 300,
       "funds": [
@@ -641,17 +653,11 @@
           "code": "007531",
           "name": "华宝券商ETF联接C",
           "shareClass": "C",
-          "nav": 1.3167,
-          "accNav": 1.3167,
-          "navDate": "2026-12-16",
+          "nav": 1.3129,
+          "accNav": 1.3129,
+          "navDate": "2026-12-17",
           "changePct": -0.29,
           "history": [
-            {
-              "date": "2026-11-19",
-              "nav": 1.3508,
-              "accNav": 1.3508,
-              "changePct": 0.38
-            },
             {
               "date": "2026-11-20",
               "nav": 1.3456,
@@ -765,6 +771,12 @@
               "nav": 1.3167,
               "accNav": 1.3167,
               "changePct": -0.29
+            },
+            {
+              "date": "2026-12-17",
+              "nav": 1.3129,
+              "accNav": 1.3129,
+              "changePct": -0.29
             }
           ],
           "redeemRules": [
@@ -784,10 +796,10 @@
           "salesServiceRate": 0.4,
           "shares": 5000.0,
           "cost": 1.55,
-          "marketValue": 6583.5,
+          "marketValue": 6564.5,
           "costValue": 7750.0,
-          "profit": -1166.5,
-          "profitPct": -15.05,
+          "profit": -1185.5,
+          "profitPct": -15.3,
           "redeem": null,
           "lots": [
             {
@@ -818,6 +830,10 @@
               }
             }
           ],
+          "freeShares": 5000.0,
+          "lockedShares": 0.0,
+          "lockedFreeDate": null,
+          "freeValue": 6564.5,
           "positionSource": "trades",
           "sample": true
         },
@@ -825,17 +841,11 @@
           "code": "009860",
           "name": "易方达中证银行ETF联接(LOF)C",
           "shareClass": "C",
-          "nav": 1.7413,
-          "accNav": 1.7413,
-          "navDate": "2026-12-16",
-          "changePct": -0.04,
+          "nav": 1.7372,
+          "accNav": 1.7372,
+          "navDate": "2026-12-17",
+          "changePct": -0.24,
           "history": [
-            {
-              "date": "2026-11-19",
-              "nav": 1.7887,
-              "accNav": 1.7887,
-              "changePct": -0.08
-            },
             {
               "date": "2026-11-20",
               "nav": 1.8107,
@@ -949,6 +959,12 @@
               "nav": 1.7413,
               "accNav": 1.7413,
               "changePct": -0.04
+            },
+            {
+              "date": "2026-12-17",
+              "nav": 1.7372,
+              "accNav": 1.7372,
+              "changePct": -0.24
             }
           ],
           "redeemRules": [
@@ -968,10 +984,10 @@
           "salesServiceRate": 0.3,
           "shares": 2000.0,
           "cost": 1.5,
-          "marketValue": 3482.6,
+          "marketValue": 3474.4,
           "costValue": 3000.0,
-          "profit": 482.6,
-          "profitPct": 16.09,
+          "profit": 474.4,
+          "profitPct": 15.81,
           "redeem": null,
           "lots": [
             {
@@ -1007,14 +1023,18 @@
               }
             }
           ],
+          "freeShares": 0,
+          "lockedShares": 2000.0,
+          "lockedFreeDate": "2026-12-18",
+          "freeValue": 0.0,
           "positionSource": "trades",
           "sample": true
         }
       ],
-      "totalValue": 10066.1,
+      "totalValue": 10038.9,
       "totalCost": 10750.0,
-      "totalProfit": -683.9,
-      "profitPct": -6.36
+      "totalProfit": -711.1,
+      "profitPct": -6.61
     }
   ],
   "lots": [
@@ -1094,9 +1114,9 @@
       "effectiveDate": "2026-12-17",
       "confirmDate": "2026-12-18",
       "amount": 1000.0,
-      "shares": 759.47,
-      "nav": 1.3167,
-      "navPending": true,
+      "shares": 761.67,
+      "nav": 1.3129,
+      "navPending": false,
       "sample": true,
       "note": "",
       "redeem": {
@@ -1202,11 +1222,11 @@
     }
   ],
   "totals": {
-    "totalValue": 28514.19,
+    "totalValue": 28476.4,
     "totalCash": 8000.0,
-    "totalAssets": 36514.19,
+    "totalAssets": 36476.4,
     "totalCost": 29120.0,
-    "totalProfit": -605.81,
-    "profitPct": -2.08
+    "totalProfit": -643.6,
+    "profitPct": -2.21
   }
 }

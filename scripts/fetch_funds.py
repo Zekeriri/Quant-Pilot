@@ -432,6 +432,29 @@ def build_fund(entry, platform, cache, override, today, sample_flag):
     cost = round(cost_value / shares, 4) if shares and cost_value is not None else None
     profit_pct = round((base["nav"] / cost - 1) * 100, 2) if cost else None
 
+    # 当前可免费赎回份额：按先进先出，逐笔批次里赎回到 0 费的份额之和
+    free_shares = None
+    locked_shares = None
+    locked_free_date = None
+    if override:
+        free_shares = round(sum(l["shares"] for l in lots if (l.get("redeem") or {}).get("feeNow") == 0), 2)
+        locked_shares = round(shares - free_shares, 2)
+        locked_dates = sorted(
+            l["redeem"].get("freeDate")
+            for l in lots
+            if (l.get("redeem") or {}).get("feeNow") not in (None, 0) and (l.get("redeem") or {}).get("freeDate")
+        )
+        locked_free_date = locked_dates[0] if locked_dates else None
+    elif redeem is not None and shares is not None:
+        if redeem.get("feeNow") == 0:
+            free_shares = shares
+        else:
+            free_shares = 0.0
+        locked_shares = round(shares - free_shares, 2)
+        locked_free_date = redeem.get("freeDate") if locked_shares > 0 else None
+
+    free_value = round(free_shares * base["nav"], 2) if free_shares is not None else None
+
     fund = dict(base)
     fund.update(
         {
@@ -443,6 +466,10 @@ def build_fund(entry, platform, cache, override, today, sample_flag):
             "profitPct": profit_pct,
             "redeem": redeem,
             "lots": lots,
+            "freeShares": free_shares,
+            "lockedShares": locked_shares,
+            "lockedFreeDate": locked_free_date,
+            "freeValue": free_value,
             "positionSource": "trades" if override else "watchlist",
             "sample": bool(sample_flag or any(l.get("sample") for l in lots)),
         }
