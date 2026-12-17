@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-17 20:00:58",
-  "today": "2026-12-17",
+  "updatedAt": "2026-12-18 02:32:08",
+  "today": "2026-12-18",
   "source": "天天基金公开净值数据",
   "reminder": {
     "day": 15,
@@ -197,15 +197,15 @@
               "note": "",
               "redeem": {
                 "buyDate": "2026-12-14",
-                "holdDays": 3,
+                "holdDays": 4,
                 "feeNow": 1.5,
                 "freeAtDays": 30,
-                "freeInDays": 27,
+                "freeInDays": 26,
                 "freeDate": "2027-01-13",
                 "nextTier": {
                   "days": 7,
                   "rate": 0.1,
-                  "inDays": 4,
+                  "inDays": 3,
                   "date": "2026-12-21"
                 }
               }
@@ -390,7 +390,7 @@
               "note": "",
               "redeem": {
                 "buyDate": "2026-12-08",
-                "holdDays": 9,
+                "holdDays": 10,
                 "feeNow": 0.0,
                 "freeAtDays": 7,
                 "freeInDays": 0,
@@ -417,15 +417,15 @@
               "note": "",
               "redeem": {
                 "buyDate": "2026-12-17",
-                "holdDays": 0,
+                "holdDays": 1,
                 "feeNow": 1.5,
                 "freeAtDays": 7,
-                "freeInDays": 7,
+                "freeInDays": 6,
                 "freeDate": "2026-12-24",
                 "nextTier": {
                   "days": 7,
                   "rate": 0.0,
-                  "inDays": 7,
+                  "inDays": 6,
                   "date": "2026-12-24"
                 }
               }
@@ -610,15 +610,15 @@
               "note": "",
               "redeem": {
                 "buyDate": "2026-12-15",
-                "holdDays": 2,
+                "holdDays": 3,
                 "feeNow": 1.5,
                 "freeAtDays": 7,
-                "freeInDays": 5,
+                "freeInDays": 4,
                 "freeDate": "2026-12-22",
                 "nextTier": {
                   "days": 7,
                   "rate": 0.0,
-                  "inDays": 5,
+                  "inDays": 4,
                   "date": "2026-12-22"
                 }
               }
@@ -821,7 +821,7 @@
               "note": "",
               "redeem": {
                 "buyDate": "2026-12-01",
-                "holdDays": 16,
+                "holdDays": 17,
                 "feeNow": 0.0,
                 "freeAtDays": 7,
                 "freeInDays": 0,
@@ -1009,24 +1009,19 @@
               "note": "",
               "redeem": {
                 "buyDate": "2026-12-11",
-                "holdDays": 6,
-                "feeNow": 1.5,
+                "holdDays": 7,
+                "feeNow": 0.0,
                 "freeAtDays": 7,
-                "freeInDays": 1,
+                "freeInDays": 0,
                 "freeDate": "2026-12-18",
-                "nextTier": {
-                  "days": 7,
-                  "rate": 0.0,
-                  "inDays": 1,
-                  "date": "2026-12-18"
-                }
+                "nextTier": null
               }
             }
           ],
-          "freeShares": 0,
-          "lockedShares": 2000.0,
-          "lockedFreeDate": "2026-12-18",
-          "freeValue": 0.0,
+          "freeShares": 2000.0,
+          "lockedShares": 0.0,
+          "lockedFreeDate": null,
+          "freeValue": 3474.4,
           "positionSource": "trades",
           "sample": true
         }
@@ -1038,38 +1033,6 @@
     }
   ],
   "lots": [
-    {
-      "platform": "tencent",
-      "platformName": "腾讯理财通",
-      "code": "009860",
-      "name": "易方达中证银行ETF联接(LOF)C",
-      "shareClass": "C",
-      "tradeId": "s6",
-      "tradeDate": "2026-12-11",
-      "tradeTime": "14:30",
-      "effectiveDate": "2026-12-11",
-      "confirmDate": "2026-12-14",
-      "amount": 3000.0,
-      "shares": 2000.0,
-      "nav": 1.7607,
-      "navPending": false,
-      "sample": true,
-      "note": "",
-      "redeem": {
-        "buyDate": "2026-12-11",
-        "holdDays": 6,
-        "feeNow": 1.5,
-        "freeAtDays": 7,
-        "freeInDays": 1,
-        "freeDate": "2026-12-18",
-        "nextTier": {
-          "days": 7,
-          "rate": 0.0,
-          "inDays": 1,
-          "date": "2026-12-18"
-        }
-      }
-    },
     {
       "platform": "ant",
       "platformName": "蚂蚁财富",
@@ -1089,15 +1052,15 @@
       "note": "",
       "redeem": {
         "buyDate": "2026-12-15",
-        "holdDays": 2,
+        "holdDays": 3,
         "feeNow": 1.5,
         "freeAtDays": 7,
-        "freeInDays": 5,
+        "freeInDays": 4,
         "freeDate": "2026-12-22",
         "nextTier": {
           "days": 7,
           "rate": 0.0,
-          "inDays": 5,
+          "inDays": 4,
           "date": "2026-12-22"
         }
       }
@@ -1121,15 +1084,15 @@
       "note": "",
       "redeem": {
         "buyDate": "2026-12-17",
-        "holdDays": 0,
+        "holdDays": 1,
         "feeNow": 1.5,
         "freeAtDays": 7,
-        "freeInDays": 7,
+        "freeInDays": 6,
         "freeDate": "2026-12-24",
         "nextTier": {
           "days": 7,
           "rate": 0.0,
-          "inDays": 7,
+          "inDays": 6,
           "date": "2026-12-24"
         }
       }
@@ -1153,15 +1116,15 @@
       "note": "",
       "redeem": {
         "buyDate": "2026-12-14",
-        "holdDays": 3,
+        "holdDays": 4,
         "feeNow": 1.5,
         "freeAtDays": 30,
-        "freeInDays": 27,
+        "freeInDays": 26,
         "freeDate": "2027-01-13",
         "nextTier": {
           "days": 7,
           "rate": 0.1,
-          "inDays": 4,
+          "inDays": 3,
           "date": "2026-12-21"
         }
       }
@@ -1185,7 +1148,7 @@
       "note": "",
       "redeem": {
         "buyDate": "2026-12-01",
-        "holdDays": 16,
+        "holdDays": 17,
         "feeNow": 0.0,
         "freeAtDays": 7,
         "freeInDays": 0,
@@ -1212,11 +1175,38 @@
       "note": "",
       "redeem": {
         "buyDate": "2026-12-08",
-        "holdDays": 9,
+        "holdDays": 10,
         "feeNow": 0.0,
         "freeAtDays": 7,
         "freeInDays": 0,
         "freeDate": "2026-12-15",
+        "nextTier": null
+      }
+    },
+    {
+      "platform": "tencent",
+      "platformName": "腾讯理财通",
+      "code": "009860",
+      "name": "易方达中证银行ETF联接(LOF)C",
+      "shareClass": "C",
+      "tradeId": "s6",
+      "tradeDate": "2026-12-11",
+      "tradeTime": "14:30",
+      "effectiveDate": "2026-12-11",
+      "confirmDate": "2026-12-14",
+      "amount": 3000.0,
+      "shares": 2000.0,
+      "nav": 1.7607,
+      "navPending": false,
+      "sample": true,
+      "note": "",
+      "redeem": {
+        "buyDate": "2026-12-11",
+        "holdDays": 7,
+        "feeNow": 0.0,
+        "freeAtDays": 7,
+        "freeInDays": 0,
+        "freeDate": "2026-12-18",
         "nextTier": null
       }
     }
