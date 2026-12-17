@@ -2,7 +2,22 @@
   "comment": "自选基金配置：在 funds 里增删基金代码即可。shares=持有份额，cost=持仓成本价(单位净值)，不填则只做自选展示。",
   "funds": [
     {
-      "code": "000001",
+      "code": "004253",
+      "shares": null,
+      "cost": null
+    },
+    {
+      "code": "007531",
+      "shares": null,
+      "cost": null
+    },
+    {
+      "code": "001595",
+      "shares": null,
+      "cost": null
+    },
+    {
+      "code": "009860",
       "shares": null,
       "cost": null
     }
