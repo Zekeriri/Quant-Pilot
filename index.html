@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quant Pilot · 量化交易工作台</title>
+  <meta name="description" content="Quant Pilot —— 面向策略研究、回测与行情可视化的量化交易工作台。" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>" />
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #111a2e;
+      --border: #1e2b47;
+      --text: #e6edf7;
+      --muted: #8fa1c0;
+      --up: #22c55e;
+      --down: #ef4444;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(1200px 600px at 50% -10%, #16233f 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 860px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.08);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    h1 {
+      margin: 20px 0 8px;
+      font-size: clamp(32px, 6vw, 48px);
+      letter-spacing: -0.02em;
+    }
+    h1 span { color: var(--accent); }
+    p.lead {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .tile {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .tile .label { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+    .tile .value { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .tile .delta { font-size: 12px; margin-top: 6px; }
+    .up { color: var(--up); }
+    .down { color: var(--down); }
+    .spark {
+      display: block;
+      width: 100%;
+      height: 120px;
+      margin-bottom: 28px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .foot {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+    }
+    code {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 7px;
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">Quant Pilot · v0.1 启动中</span>
+    <h1>Quant <span>Pilot</span></h1>
+    <p class="lead">
+      你的量化交易工作台正在搭建：策略研究、参数回测、风险指标与行情可视化，
+      都将在这里逐步上线。此页面为 GitHub Pages 部署占位页。
+    </p>
+
+    <div class="grid" aria-label="示例行情卡片">
+      <div class="tile">
+        <div class="label">示例标的 · SH000300</div>
+        <div class="value">3,842.16</div>
+        <div class="delta up">▲ +1.24%</div>
+      </div>
+      <div class="tile">
+        <div class="label">年化收益（示例）</div>
+        <div class="value">18.6%</div>
+        <div class="delta up">▲ 夏普 1.42</div>
+      </div>
+      <div class="tile">
+        <div class="label">最大回撤（示例）</div>
+        <div class="value down">-9.8%</div>
+        <div class="delta">示例数据，非真实行情</div>
+      </div>
+    </div>
+
+    <svg class="spark" viewBox="0 0 800 120" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35" />
+          <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <path d="M0,95 L60,88 L120,92 L180,70 L240,78 L300,58 L360,64 L420,44 L480,52 L540,34 L600,40 L660,24 L720,30 L800,12 L800,120 L0,120 Z" fill="url(#g)" />
+      <path d="M0,95 L60,88 L120,92 L180,70 L240,78 L300,58 L360,64 L420,44 L480,52 L540,34 L600,40 L660,24 L720,30 L800,12"
+            fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+    </svg>
+
+    <div class="foot">
+      <span>仓库：<code>Quant-Pilot</code></span>
+      <span>部署：GitHub Pages</span>
+    </div>
+  </main>
+</body>
+</html>
