@@ -137,8 +137,14 @@
     .stock-name { font-size: 13px; font-weight: 700; color: var(--text); }
     .sname-code { color: var(--muted); font-size: 11px; font-weight: 400; margin-left: 6px; }
     .stock-val { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--cyan); white-space: nowrap; text-shadow: 0 0 6px rgba(63, 242, 255, 0.45); }
-    .stock-meta { color: var(--muted); font-size: 11px; margin-top: 4px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .stock-meta { color: var(--muted); font-size: 11px; margin-top: 4px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: baseline; }
     .stock-meta .live { color: var(--lime); }
+    .spx { display: inline-flex; align-items: baseline; gap: 8px; }
+    .sprice { color: var(--text); font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .spct { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .spct.up { color: var(--up); text-shadow: 0 0 6px rgba(255, 92, 122, 0.45); }
+    .spct.down { color: var(--down); text-shadow: 0 0 6px rgba(107, 255, 158, 0.35); }
+    .spct.flat { color: var(--muted); }
     .note { color: var(--muted); font-size: 11px; line-height: 1.7; margin-top: 8px; }
     .empty { color: var(--muted); font-size: 12px; padding: 12px 0 4px; }
 
@@ -302,11 +308,16 @@
             const p = raw.split('~');
             const price = parseFloat(p[3]);
             if (!Number.isFinite(price) || price <= 0) return;
+            const prevClose = parseFloat(p[4]);
+            let change = parseFloat(p[31]);
+            let pct = parseFloat(p[32]);
+            if (!Number.isFinite(change) && Number.isFinite(prevClose) && prevClose > 0) change = price - prevClose;
+            if (!Number.isFinite(pct) && Number.isFinite(prevClose) && prevClose > 0) pct = (price - prevClose) / prevClose * 100;
             const t = p[30] || '';
             const time = /^\d{14}$/.test(t)
               ? `${t.slice(0, 4)}-${t.slice(4, 6)}-${t.slice(6, 8)} ${t.slice(8, 10)}:${t.slice(10, 12)}:${t.slice(12, 14)}`
               : t;
-            result[sym] = { price, time };
+            result[sym] = { price, change, pct, time };
           });
           if (tag.parentNode) tag.parentNode.removeChild(tag);
           resolve(result);
@@ -341,14 +352,24 @@
           stockCount += 1;
           const time = q && q.time ? q.time : '';
           if (time && time > quoteTime) quoteTime = time;
+          let chgHtml = '';
+          if (q && Number.isFinite(q.pct)) {
+            const cls = q.pct > 0 ? 'up' : (q.pct < 0 ? 'down' : 'flat');
+            const sign = q.pct > 0 ? '+' : '';
+            const chgSign = Number.isFinite(q.change) && q.change > 0 ? '+' : '';
+            const chg = Number.isFinite(q.change) ? `${chgSign}${q.change.toFixed(2)} ` : '';
+            chgHtml = `<span class="spct ${cls}">${chg}${sign}${q.pct.toFixed(2)}%</span>`;
+          } else {
+            chgHtml = `<span class="spct flat">快照价</span>`;
+          }
           return `<div class="stock">
             <div class="stock-top">
               <div class="stock-name">${escapeHtml(h.name)}<span class="sname-code">${escapeHtml(h.code)}</span></div>
               <div class="stock-val">¥${money(val)}</div>
             </div>
             <div class="stock-meta">
-              <span>${num(shares)} 股 × ${price.toFixed(2)}</span>
-              <span class="${q ? 'live' : ''}">${q ? '行情 ' + escapeHtml(time) : '快照价'}</span>
+              <span class="spx"><span class="sprice">${price.toFixed(2)}</span>${chgHtml}</span>
+              <span>${num(shares)} 股</span>
             </div>
           </div>`;
         }).join('');
