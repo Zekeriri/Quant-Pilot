@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 12:58:02",
+  "updatedAt": "2026-12-18 13:58:22",
   "today": "2026-12-18",
   "source": "天天基金公开净值数据",
   "reminder": null,
@@ -385,10 +385,10 @@
       "sample": false,
       "cash": {
         "label": "活期+",
-        "balance": 31573.18,
+        "balance": 29887.8,
         "pending": [],
         "pendingTotal": 0,
-        "note": ""
+        "note": "估算：原有 1,685.38 + 取出易方达中证银行 29,887.80 - 买入华宝券商 1,685.38"
       },
       "totalPending": 0,
       "totalAssets": 56015.38,
@@ -733,24 +733,57 @@
             }
           ],
           "salesServiceRate": 0.4,
-          "shares": null,
-          "cost": null,
-          "marketValue": null,
-          "costValue": null,
-          "profit": null,
-          "profitPct": null,
+          "shares": 1283.71,
+          "cost": 1.3129,
+          "marketValue": 1685.38,
+          "costValue": 1685.38,
+          "profit": 0.0,
+          "profitPct": 0.0,
           "redeem": null,
-          "lots": [],
-          "freeShares": null,
-          "lockedShares": null,
-          "lockedFreeDate": null,
-          "freeValue": null,
-          "positionSource": "watchlist",
+          "lots": [
+            {
+              "platform": "tencent",
+              "platformName": "腾讯理财通",
+              "code": "007531",
+              "name": "华宝券商ETF联接C",
+              "shareClass": "C",
+              "tradeId": "buy-tencent-20261218",
+              "tradeDate": "2026-12-18",
+              "tradeTime": "13:58",
+              "effectiveDate": "2026-12-18",
+              "confirmDate": "2026-12-21",
+              "amount": 1685.38,
+              "shares": 1283.71,
+              "nav": 1.3129,
+              "navPending": true,
+              "sample": false,
+              "note": "腾讯理财通买入 华宝券商ETF联接C",
+              "redeem": {
+                "buyDate": "2026-12-18",
+                "holdDays": 0,
+                "feeNow": 1.5,
+                "freeAtDays": 7,
+                "freeInDays": 7,
+                "freeDate": "2026-12-25",
+                "nextTier": {
+                  "days": 7,
+                  "rate": 0.0,
+                  "inDays": 7,
+                  "date": "2026-12-25"
+                }
+              }
+            }
+          ],
+          "freeShares": 0,
+          "lockedShares": 1283.71,
+          "lockedFreeDate": "2026-12-25",
+          "freeValue": 0.0,
+          "positionSource": "trades",
           "sample": false
         }
       ],
-      "totalValue": 24442.2,
-      "totalCost": 24442.2,
+      "totalValue": 26127.58,
+      "totalCost": 26127.58,
       "totalProfit": 0.0,
       "profitPct": 0.0
     }
@@ -819,14 +852,46 @@
           "date": "2026-12-24"
         }
       }
+    },
+    {
+      "platform": "tencent",
+      "platformName": "腾讯理财通",
+      "code": "007531",
+      "name": "华宝券商ETF联接C",
+      "shareClass": "C",
+      "tradeId": "buy-tencent-20261218",
+      "tradeDate": "2026-12-18",
+      "tradeTime": "13:58",
+      "effectiveDate": "2026-12-18",
+      "confirmDate": "2026-12-21",
+      "amount": 1685.38,
+      "shares": 1283.71,
+      "nav": 1.3129,
+      "navPending": true,
+      "sample": false,
+      "note": "腾讯理财通买入 华宝券商ETF联接C",
+      "redeem": {
+        "buyDate": "2026-12-18",
+        "holdDays": 0,
+        "feeNow": 1.5,
+        "freeAtDays": 7,
+        "freeInDays": 7,
+        "freeDate": "2026-12-25",
+        "nextTier": {
+          "days": 7,
+          "rate": 0.0,
+          "inDays": 7,
+          "date": "2026-12-25"
+        }
+      }
     }
   ],
   "totals": {
-    "totalValue": 37264.54,
-    "totalCash": 56486.44,
+    "totalValue": 38949.92,
+    "totalCash": 54801.06,
     "totalPending": 0,
     "totalAssets": 93750.98,
-    "totalCost": 37264.54,
+    "totalCost": 38949.92,
     "totalProfit": 0.0,
     "profitPct": 0.0
   }
