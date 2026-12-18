@@ -822,7 +822,7 @@
     },
     {
       "id": "citic",
-      "name": "中信证券",
+      "name": "中信证券（32007879）",
       "sample": false,
       "cash": {
         "label": "账户余额",
@@ -991,7 +991,7 @@
           "lots": [
             {
               "platform": "citic",
-              "platformName": "中信证券",
+              "platformName": "中信证券（32007879）",
               "code": "007531",
               "name": "华宝券商ETF联接C",
               "shareClass": "C",
@@ -1167,7 +1167,7 @@
     },
     {
       "platform": "citic",
-      "platformName": "中信证券",
+      "platformName": "中信证券（32007879）",
       "code": "007531",
       "name": "华宝券商ETF联接C",
       "shareClass": "C",
