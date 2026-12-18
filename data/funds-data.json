@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 14:15:48",
+  "updatedAt": "2026-12-18 14:18:20",
   "today": "2026-12-18",
   "source": "天天基金公开净值数据",
   "reminder": null,
@@ -16,7 +16,7 @@
         "note": ""
       },
       "totalPending": 0,
-      "totalAssets": 37735.6,
+      "totalAssets": 38735.6,
       "targetInvestPct": null,
       "suggestedInvest": null,
       "funds": [
@@ -358,24 +358,57 @@
             }
           ],
           "salesServiceRate": 0.4,
-          "shares": null,
-          "cost": null,
-          "marketValue": null,
-          "costValue": null,
-          "profit": null,
-          "profitPct": null,
+          "shares": 761.67,
+          "cost": 1.3129,
+          "marketValue": 1000.0,
+          "costValue": 1000.0,
+          "profit": 0.0,
+          "profitPct": 0.0,
           "redeem": null,
-          "lots": [],
-          "freeShares": null,
-          "lockedShares": null,
-          "lockedFreeDate": null,
-          "freeValue": null,
-          "positionSource": "watchlist",
+          "lots": [
+            {
+              "platform": "ant",
+              "platformName": "蚂蚁财富",
+              "code": "007531",
+              "name": "华宝券商ETF联接C",
+              "shareClass": "C",
+              "tradeId": "buy-ant-20261218",
+              "tradeDate": "2026-12-18",
+              "tradeTime": "14:18",
+              "effectiveDate": "2026-12-18",
+              "confirmDate": "2026-12-21",
+              "amount": 1000.0,
+              "shares": 761.67,
+              "nav": 1.3129,
+              "navPending": true,
+              "sample": false,
+              "note": "蚂蚁财富买入 华宝券商ETF联接C（从其他银行卡转入，不是余额宝扣款，余额宝不变）",
+              "redeem": {
+                "buyDate": "2026-12-18",
+                "holdDays": 0,
+                "feeNow": 1.5,
+                "freeAtDays": 7,
+                "freeInDays": 7,
+                "freeDate": "2026-12-25",
+                "nextTier": {
+                  "days": 7,
+                  "rate": 0.0,
+                  "inDays": 7,
+                  "date": "2026-12-25"
+                }
+              }
+            }
+          ],
+          "freeShares": 0,
+          "lockedShares": 761.67,
+          "lockedFreeDate": "2026-12-25",
+          "freeValue": 0.0,
+          "positionSource": "trades",
           "sample": false
         }
       ],
-      "totalValue": 12822.34,
-      "totalCost": 12822.34,
+      "totalValue": 13822.34,
+      "totalCost": 13822.34,
       "totalProfit": 0.0,
       "profitPct": 0.0
     },
@@ -1069,6 +1102,38 @@
       }
     },
     {
+      "platform": "ant",
+      "platformName": "蚂蚁财富",
+      "code": "007531",
+      "name": "华宝券商ETF联接C",
+      "shareClass": "C",
+      "tradeId": "buy-ant-20261218",
+      "tradeDate": "2026-12-18",
+      "tradeTime": "14:18",
+      "effectiveDate": "2026-12-18",
+      "confirmDate": "2026-12-21",
+      "amount": 1000.0,
+      "shares": 761.67,
+      "nav": 1.3129,
+      "navPending": true,
+      "sample": false,
+      "note": "蚂蚁财富买入 华宝券商ETF联接C（从其他银行卡转入，不是余额宝扣款，余额宝不变）",
+      "redeem": {
+        "buyDate": "2026-12-18",
+        "holdDays": 0,
+        "feeNow": 1.5,
+        "freeAtDays": 7,
+        "freeInDays": 7,
+        "freeDate": "2026-12-25",
+        "nextTier": {
+          "days": 7,
+          "rate": 0.0,
+          "inDays": 7,
+          "date": "2026-12-25"
+        }
+      }
+    },
+    {
       "platform": "tencent",
       "platformName": "腾讯理财通",
       "code": "007531",
@@ -1134,11 +1199,11 @@
     }
   ],
   "totals": {
-    "totalValue": 48949.92,
+    "totalValue": 49949.92,
     "totalCash": 94801.06,
     "totalPending": 0,
-    "totalAssets": 143750.98,
-    "totalCost": 48949.92,
+    "totalAssets": 144750.98,
+    "totalCost": 49949.92,
     "totalProfit": 0.0,
     "profitPct": 0.0
   }
