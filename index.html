@@ -3,438 +3,160 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quant Pilot · 自选基金每日看板</title>
-  <meta name="description" content="Quant Pilot —— 按平台分组管理自选基金，每日更新净值、持仓市值、现金余额与盈亏。" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>" />
+  <title>我的钱 · Quant Pilot</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>" />
   <style>
     :root {
       --bg: #0b1220;
       --panel: #111a2e;
-      --panel-2: #0e1628;
       --border: #1e2b47;
       --text: #e6edf7;
       --muted: #8fa1c0;
       --up: #22c55e;
-      --down: #ef4444;
-      --accent: #38bdf8;
       --warn: #f59e0b;
+      --accent: #38bdf8;
       --cash: #a78bfa;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; }
     body {
       min-height: 100vh;
-      background: radial-gradient(1200px 600px at 50% -10%, #16233f 0%, var(--bg) 55%);
+      background: radial-gradient(1000px 500px at 50% -10%, #16233f 0%, var(--bg) 55%);
       color: var(--text);
       font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
-      padding: 32px 16px 48px;
+      padding: 28px 16px 40px;
     }
-    .wrap { width: 100%; max-width: 980px; margin: 0 auto; }
-    header { margin-bottom: 24px; }
-    .badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      background: rgba(56, 189, 248, 0.08);
-      padding: 6px 12px; border-radius: 999px;
+    .wrap { width: 100%; max-width: 640px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px; }
+    h1 { margin: 0; font-size: 20px; font-weight: 600; }
+    .updated { color: var(--muted); font-size: 12px; }
+    .total {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+      padding: 22px 22px 18px; margin-bottom: 16px;
     }
-    .badge.warn {
-      color: var(--warn); border-color: rgba(245, 158, 11, 0.35);
-      background: rgba(245, 158, 11, 0.08); letter-spacing: 0.04em;
+    .total .label { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+    .total .big { font-size: clamp(32px, 8vw, 44px); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+    .total .sub { color: var(--muted); font-size: 12px; margin-top: 8px; }
+    .plat {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px 20px; margin-bottom: 14px;
     }
-    h1 { margin: 16px 0 6px; font-size: clamp(28px, 6vw, 40px); letter-spacing: -0.02em; }
-    h1 span { color: var(--accent); }
-    .sub { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
-    .summary {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px; margin-bottom: 8px;
+    .plat-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex: none; }
+    .dot.tencent { background: #f97316; }
+    .plat-name { font-size: 16px; font-weight: 600; flex: 1; }
+    .plat-total { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .row {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+      padding: 12px 0; border-top: 1px solid var(--border);
     }
-    .tile, .fund {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-    }
-    .tile.cash-tile { border-color: rgba(167, 139, 250, 0.35); }
-    .label { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
-    .value { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
-    .small { font-size: 12px; color: var(--muted); margin-top: 6px; }
-    .up { color: var(--up); }
-    .down { color: var(--down); }
-    .flat { color: var(--muted); }
-    .reminder {
-      margin-top: 18px; padding: 16px 18px; border-radius: 14px;
-      border: 1px solid rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.06);
-      display: flex; gap: 14px; align-items: flex-start;
-    }
-    .reminder .bell { font-size: 20px; line-height: 1.2; }
-    .reminder .r-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
-    .reminder .r-text { font-size: 13px; color: var(--muted); line-height: 1.7; }
-    .reminder .r-text b { color: var(--text); }
-    .platform { margin-top: 26px; }
-    .platform-head {
-      display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: baseline; justify-content: space-between;
-      padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--border);
-    }
-    .platform-name { font-size: 18px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
-    .platform-name .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
-    .platform-name .dot.tencent { background: #f97316; }
-    .platform.sample .dot { box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18); }
-    .platform-stat { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
-    .platform-stat b { color: var(--text); font-weight: 600; }
-    .platform-stat .up, .platform-stat .down { font-weight: 600; }
-    .platform-money {
-      display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center;
-      background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px;
-      padding: 12px 16px; margin-bottom: 14px; font-size: 13px; color: var(--muted);
-      font-variant-numeric: tabular-nums;
-    }
-    .platform-money b { color: var(--text); font-weight: 600; }
-    .platform-money .cash b { color: var(--cash); }
-    .platform-money .suggest b { color: var(--up); }
-    .alloc { flex: 1 1 180px; min-width: 160px; height: 8px; border-radius: 999px; overflow: hidden; background: rgba(255,255,255,0.06); display: flex; }
-    .alloc .bar-fund { background: var(--accent); }
-    .alloc .bar-cash { background: var(--cash); }
-    .funds { display: grid; gap: 14px; }
-    .fund { display: grid; grid-template-columns: 1fr auto; gap: 14px 20px; align-items: center; }
-    .fund-name { font-size: 17px; font-weight: 600; }
-    .fund-code { color: var(--muted); font-size: 12px; margin-left: 8px; font-variant-numeric: tabular-nums; }
-    .fund-class {
-      display: inline-block; font-size: 11px; font-weight: 600; color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.4); background: rgba(56, 189, 248, 0.1);
-      padding: 1px 7px; border-radius: 999px; margin-left: 8px; vertical-align: 2px;
-    }
-    .fund-meta { color: var(--muted); font-size: 12px; margin-top: 6px; line-height: 1.6; }
-    .fund-nav { text-align: right; font-variant-numeric: tabular-nums; }
-    .fund-nav .nav { font-size: 24px; font-weight: 600; }
-    .fund-nav .chg { font-size: 13px; margin-top: 4px; }
-    .spark { grid-column: 1 / -1; width: 100%; height: 64px; display: block; margin-top: -4px; }
-    .hold-line {
-      grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 18px;
-      border-top: 1px dashed var(--border); padding-top: 12px;
-      font-size: 13px; color: var(--muted);
-    }
-    .hold-line b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
-    .hold-line b.up { color: var(--up); }
-    .hold-line b.down { color: var(--down); }
-    .fee-line {
-      grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center;
-      font-size: 12px; color: var(--muted); margin-top: -2px;
-    }
-    .fee-chip { border: 1px solid var(--border); border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
-    .fee-warn { color: var(--warn); font-weight: 600; }
-    .fee-ok { color: var(--up); font-weight: 600; }
-    .rule-box {
-      margin-top: 18px; padding: 16px 18px; border-radius: 14px;
-      border: 1px solid rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.05);
-      display: flex; gap: 14px; align-items: flex-start;
-    }
-    .rule-box .bell { font-size: 20px; line-height: 1.2; }
-    .rule-box .r-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
-    .rule-box .r-text { font-size: 13px; color: var(--muted); line-height: 1.7; }
-    .rule-box .r-text b { color: var(--text); }
-    .lots-panel {
-      margin-top: 18px; background: var(--panel); border: 1px solid var(--border);
-      border-radius: 14px; padding: 16px 18px;
-    }
-    .lots-head { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
-    .lots-title { font-size: 15px; font-weight: 600; }
-    .lots-sub { font-size: 12px; color: var(--muted); }
-    .lots-list { display: grid; gap: 8px; }
-    .lot-row {
-      display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center;
-      padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px;
-      background: var(--panel-2); font-size: 13px;
-    }
-    .lot-main { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
-    .lot-plat {
-      font-size: 11px; padding: 1px 7px; border-radius: 999px;
-      border: 1px solid var(--border); color: var(--muted); white-space: nowrap;
-    }
-    .lot-plat.ant { color: var(--accent); border-color: rgba(56, 189, 248, 0.4); background: rgba(56, 189, 248, 0.08); }
-    .lot-plat.tencent { color: #fdba74; border-color: rgba(249, 115, 22, 0.4); background: rgba(249, 115, 22, 0.08); }
-    .lot-name { font-weight: 600; }
-    .lot-meta { color: var(--muted); font-size: 12px; }
-    .lot-status { font-size: 12px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .lot-status.ok { color: var(--up); font-weight: 600; }
-    .lot-status.warn { color: var(--warn); font-weight: 600; }
-    .empty {
-      padding: 40px 20px; text-align: center; color: var(--muted);
-      background: var(--panel-2); border: 1px dashed var(--border); border-radius: 14px; line-height: 1.8;
-    }
-    .empty code { color: var(--text); background: rgba(255,255,255,0.06); padding: 2px 6px; border-radius: 6px; }
-    footer {
-      margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--border);
-      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between;
-      color: var(--muted); font-size: 12px;
-    }
+    .row:first-of-type { border-top: none; }
+    .row .k { color: var(--muted); font-size: 13px; }
+    .row .v { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .row .v.cash { color: var(--cash); }
+    .note { color: var(--muted); font-size: 12px; line-height: 1.7; margin: -6px 0 4px; }
+    .fund { padding: 12px 0; border-top: 1px solid var(--border); }
+    .fund-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .fname { font-size: 14px; font-weight: 600; }
+    .fcode { color: var(--muted); font-size: 12px; font-weight: 400; margin-left: 6px; }
+    .fval { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .fmeta { color: var(--muted); font-size: 12px; margin-top: 4px; }
+    .fee { font-size: 12px; margin-top: 6px; font-weight: 600; }
+    .fee.ok { color: var(--up); }
+    .fee.warn { color: var(--warn); }
+    .empty { color: var(--muted); font-size: 13px; padding: 10px 0 4px; }
+    footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 22px; line-height: 1.8; }
     footer a { color: var(--accent); text-decoration: none; }
-    footer code {
-      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
-      border-radius: 6px; padding: 1px 6px; color: var(--text);
-    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <div class="badges">
-        <span class="badge">Quant Pilot · 每日定投看板</span>
-        <span class="badge warn" id="sample-badge" hidden>份额/成本/余额为演示样例，明天替换为真实数据</span>
-      </div>
-      <h1>我的钱 <span>Quant Pilot</span></h1>
-      <p class="sub">按平台分组（蚂蚁财富 / 腾讯理财通），每个交易日收盘后更新一次净值。同时看清基金市值和平台里的现金余额。</p>
+      <h1>我的钱</h1>
+      <span class="updated" id="updated"></span>
     </header>
 
-    <section class="summary" aria-label="资产汇总">
-      <div class="tile"><div class="label">总资产（基金 + 现金）</div><div class="value" id="s-assets">—</div><div class="small" id="s-date">—</div></div>
-      <div class="tile"><div class="label">基金持仓市值</div><div class="value" id="s-value">—</div><div class="small" id="s-count">—</div></div>
-      <div class="tile cash-tile"><div class="label">现金余额（余额宝 + 理财通）</div><div class="value" id="s-cash" style="color: var(--cash)">—</div><div class="small" id="s-cash-sub">—</div></div>
-      <div class="tile"><div class="label">持仓盈亏</div><div class="value" id="s-profit">—</div><div class="small" id="s-profit-pct">—</div></div>
-    </section>
-
-    <section class="reminder" id="reminder" hidden>
-      <div class="bell">🔔</div>
-      <div>
-        <div class="r-title">投资提醒（示例）</div>
-        <div class="r-text" id="reminder-text"></div>
-      </div>
-    </section>
-
-    <section class="rule-box">
-      <div class="bell">💡</div>
-      <div>
-        <div class="r-title">卖出规则（你买的都是 C 类）：持有不满 7 天，赎回费 1.50%</div>
-        <div class="r-text" id="rule-text">
-          监管规定持有期少于 7 天的赎回要收不低于 <b>1.50%</b> 的赎回费（全额计入基金财产），满 7 天后 C 类基金大多就是 <b>0 赎回费</b>（个别如 004253 国泰黄金ETF联接C 是 7–30 天收 0.10%、满 30 天才免费）。<b>C 类份额</b>没有申购费，但每天都从净值里计提<b>销售服务费</b>（各基金费率不同，见每只基金下方）；持有天数按「先进先出」计算；在 <code>watchlist.json</code> 给基金填上 <b>buyDate</b>（最近一次买入日期）后，每只基金下面会显示当前费率和免赎回费倒计时。
-        </div>
-      </div>
-    </section>
-
-    <section class="lots-panel" id="lots-panel" hidden>
-      <div class="lots-head">
-        <div class="lots-title">📋 交易批次 · 7 天赎回倒计时</div>
-        <div class="lots-sub" id="lots-summary"></div>
-      </div>
-      <div class="lots-list" id="lots-list"></div>
+    <section class="total">
+      <div class="label">总资产</div>
+      <div class="big" id="total">—</div>
+      <div class="sub" id="total-sub"></div>
     </section>
 
     <div id="platforms"></div>
 
     <footer>
-      <span>数据更新于 <span id="foot-updated">—</span></span>
-      <span>交易记录在 <code>data/trades.json</code> · 余额配置在 <code>data/watchlist.json</code> · <a href="https://github.com/Zekeriri/Quant-Pilot">源码仓库</a></span>
+      交易记录在 <code>data/trades.json</code>，余额在 <code>data/watchlist.json</code> · <a href="https://github.com/Zekeriri/Quant-Pilot">源码</a>
     </footer>
   </div>
 
   <script>
-    const fmt = (n, digits = 2) => (n === null || n === undefined || Number.isNaN(n)) ? '—' : Number(n).toFixed(digits);
-    const money = (n) => (n === null || n === undefined || Number.isNaN(n)) ? '—' : '¥ ' + Number(n).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    const signMoney = (n) => (n === null || n === undefined || Number.isNaN(n)) ? '—' : (n > 0 ? '+¥ ' : n < 0 ? '-¥ ' : '¥ ') + Math.abs(Number(n)).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    const signCls = (n) => n > 0 ? 'up' : n < 0 ? 'down' : 'flat';
-    const signText = (n) => (n === null || n === undefined || Number.isNaN(n)) ? '—' : (n > 0 ? '+' : '') + fmt(n) + '%';
+    const money = (n) => (n === null || n === undefined || Number.isNaN(n)) ? '—'
+      : '¥ ' + Number(n).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const num = (n) => (n === null || n === undefined || Number.isNaN(n)) ? '—'
+      : Number(n).toLocaleString('zh-CN', { maximumFractionDigits: 2 });
 
-    function sparkline(history) {
-      const pts = (history || []).map(h => h.nav).filter(v => typeof v === 'number');
-      if (pts.length < 2) return '';
-      const w = 640, h = 64, pad = 4;
-      const min = Math.min(...pts), max = Math.max(...pts);
-      const span = max - min || 1;
-      const step = (w - pad * 2) / (pts.length - 1);
-      const xy = pts.map((v, i) => [pad + i * step, pad + (h - pad * 2) * (1 - (v - min) / span)]);
-      const line = xy.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
-      const area = line + ` L${(w - pad).toFixed(1)},${h} L${pad},${h} Z`;
-      const rising = pts[pts.length - 1] >= pts[0];
-      const color = rising ? '#22c55e' : '#ef4444';
-      const gid = 'g' + Math.random().toString(36).slice(2, 8);
-      return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
-        <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="${color}" stop-opacity="0.28"/>
-          <stop offset="100%" stop-color="${color}" stop-opacity="0"/>
-        </linearGradient></defs>
-        <path d="${area}" fill="url(#${gid})"/>
-        <path d="${line}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-      </svg>`;
+    function daysUntil(dateStr, todayStr) {
+      if (!dateStr || !todayStr) return null;
+      const a = new Date(todayStr + 'T00:00:00');
+      const b = new Date(dateStr + 'T00:00:00');
+      return Math.round((b - a) / 86400000);
     }
 
-    function feeLine(f) {
-      const rules = f.redeemRules || [];
-      const parts = [];
-      if (rules.length) {
-        const chips = rules.map(r => `<span class="fee-chip">${r.period} ${fmt(r.rate, 2)}%</span>`).join('');
-        parts.push(`<span>赎回费 ${chips}</span>`);
-      }
-      if (f.shareClass) {
-        parts.push(`<span class="fee-chip">${f.shareClass} 类 · 无申购费</span>`);
-      }
-      if (typeof f.salesServiceRate === 'number') {
-        parts.push(`<span>销售服务费 ${fmt(f.salesServiceRate, 2)}%/年（每日从净值计提）</span>`);
-      }
-      if (f.redeem) {
-        const r = f.redeem;
-        if (r.feeNow === 0) {
-          parts.push(`<span class="fee-ok">✓ 持有 ${r.holdDays} 天（买入 ${r.buyDate}）· 现在卖出免赎回费</span>`);
-        } else if (r.feeNow !== null && r.feeNow !== undefined) {
-          const next = r.nextTier ? ` · 再过 ${r.nextTier.inDays} 天（满${r.nextTier.days}天）降到 ${fmt(r.nextTier.rate, 2)}%` : '';
-          const free = r.freeInDays > 0 ? `还差 ${r.freeInDays} 天免赎回费（满${r.freeAtDays}天）` : '已到免赎回费档';
-          parts.push(`<span class="fee-warn">⚠ 持有 ${r.holdDays} 天（买入 ${r.buyDate}）· 现在卖出费率 ${fmt(r.feeNow, 2)}%${next} · ${free}</span>`);
-        }
-      }
-      if (!parts.length) return '';
-      return `<div class="fee-line">${parts.join('')}</div>`;
-    }
+    function feeStatus(f, today) {
+      if (typeof f.shares !== 'number' || f.shares <= 0) return '';
+      const free = typeof f.freeShares === 'number' ? f.freeShares : 0;
+      const locked = typeof f.lockedShares === 'number' ? f.lockedShares : Math.max(0, f.shares - free);
+      const until = f.lockedFreeDate;
+      const left = daysUntil(until, today);
+      const when = until ? `${until}${left !== null && left > 0 ? `（差 ${left} 天）` : ''}` : '';
 
-    function lotStatus(l) {
-      const r = l.redeem || {};
-      if (!r || r.feeNow === null || r.feeNow === undefined) return { cls: '', text: '持有天数待生效' };
-      if (r.holdDays < 0) return { cls: '', text: `生效日 ${l.effectiveDate}` };
-      if (r.feeNow === 0) {
-        return { cls: 'ok', text: `✓ 已满 ${r.freeAtDays} 天，可免费赎回（0%）` };
+      if (locked <= 0.001) {
+        return `<div class="fee ok">✓ 卖出 / 转换免手续费</div>`;
       }
-      const next = r.nextTier ? `，还差 ${r.nextTier.inDays} 天降到 ${fmt(r.nextTier.rate, 2)}%（${r.nextTier.date}）` : '';
-      return {
-        cls: 'warn',
-        text: `持有 ${r.holdDays} 天 · 当前 ${fmt(r.feeNow, 2)}%${next} · 还差 ${r.freeInDays} 天满 ${r.freeAtDays} 天免费（${r.freeDate}）`
-      };
-    }
-
-    function renderLots(data) {
-      const lots = data.lots || [];
-      const panel = document.getElementById('lots-panel');
-      if (!lots.length) { panel.hidden = true; return; }
-      panel.hidden = false;
-      const locked = lots.filter(l => l.redeem && typeof l.redeem.feeNow === 'number' && l.redeem.feeNow > 0);
-      document.getElementById('lots-summary').textContent =
-        `共 ${lots.length} 笔买入 · 已可免费赎回 ${lots.length - locked.length} 笔 · 未满 ${locked.length} 笔`;
-      document.getElementById('lots-list').innerHTML = lots.map(l => {
-        const st = lotStatus(l);
-        const shareTxt = l.shares !== null && l.shares !== undefined ? `${fmt(l.shares, 2)} 份` + (l.navPending ? '（预估，待今晚净值确认）' : '') : '';
-        return `<div class="lot-row">
-          <div class="lot-main">
-            <span class="lot-plat ${l.platform}">${l.platformName}</span>
-            <span class="lot-name">${l.name}<span class="fund-code">${l.code}</span></span>
-            <span class="lot-meta">${l.tradeDate}${l.tradeTime ? ' ' + l.tradeTime : ''} 买入 ${money(l.amount)}${shareTxt ? ' · ' + shareTxt : ''}</span>
-          </div>
-          <div class="lot-status ${st.cls}">${st.text}</div>
-        </div>`;
-      }).join('');
-    }
-
-    function fundCard(f) {
-      const chg = typeof f.changePct === 'number' ? f.changePct : null;
-      let hold = '';
-      if (typeof f.shares === 'number' && f.marketValue !== null) {
-        let freeTxt = '';
-        if (typeof f.freeShares === 'number') {
-          const locked = typeof f.lockedShares === 'number' ? f.lockedShares : 0;
-          const freeCls = f.freeShares > 0 ? 'up' : 'warn';
-          freeTxt = `<span>可免费赎回 <b class="${freeCls}" style="${f.freeShares > 0 ? '' : 'color: var(--warn)'}">${f.freeShares.toLocaleString('zh-CN', { maximumFractionDigits: 2 })} 份</b>${f.freeValue !== null && f.freeValue !== undefined ? `（约 ${money(f.freeValue)}）` : ''}${locked > 0 ? ` · 还有 ${locked.toLocaleString('zh-CN', { maximumFractionDigits: 2 })} 份未满期${f.lockedFreeDate ? `（最早 ${f.lockedFreeDate} 起免费）` : ''}` : ''}</span>`;
-        }
-        hold = `<div class="hold-line">
-          <span>持有份额 <b>${f.shares.toLocaleString('zh-CN')}</b></span>
-          <span>成本价 <b>${fmt(f.cost, 4)}</b></span>
-          <span>市值 <b>${money(f.marketValue)}</b></span>
-          ${typeof f.profit === 'number' ? `<span>盈亏 <b class="${signCls(f.profit)}">${signMoney(f.profit)} (${signText(f.profitPct)})</b></span>` : ''}
-          ${freeTxt}
-        </div>`;
-      } else {
-        hold = `<div class="hold-line"><span>未填份额/成本，仅展示净值走势</span></div>`;
+      if (free > 0) {
+        return `<div class="fee warn">可免费卖 ${num(free)} 份；剩余 ${num(locked)} 份 ${when} 起免费</div>`;
       }
-      return `<article class="fund">
-        <div>
-          <div class="fund-name">${f.name}<span class="fund-code">${f.code}</span>${f.shareClass ? `<span class="fund-class">${f.shareClass}类</span>` : ''}</div>
-          <div class="fund-meta">单位净值 ${fmt(f.nav, 4)}${f.accNav ? ' · 累计净值 ' + fmt(f.accNav, 4) : ''} · ${f.navDate || '—'}</div>
-        </div>
-        <div class="fund-nav">
-          <div class="nav">${fmt(f.nav, 4)}</div>
-          <div class="chg ${signCls(chg)}">${chg === null ? '—' : (chg > 0 ? '▲ ' : chg < 0 ? '▼ ' : '') + signText(chg)}</div>
-        </div>
-        ${sparkline(f.history)}
-        ${feeLine(f)}
-        ${hold}
-      </article>`;
+      return `<div class="fee warn">未满免费持有期：${when} 起卖出 / 转换免手续费</div>`;
     }
 
     function render(data) {
-      const platforms = data.platforms || [];
-      const allFunds = platforms.flatMap(p => p.funds || []);
-      const latestDate = allFunds.map(f => f.navDate).filter(Boolean).sort().pop();
-      document.getElementById('foot-updated').textContent = data.updatedAt || '—';
-      document.getElementById('s-count').textContent = allFunds.length + ' 只自选' + (latestDate ? ' · 净值日期 ' + latestDate : '');
-      document.getElementById('s-date').textContent = latestDate ? '最新净值 ' + latestDate : '暂无数据';
-
-      const hasSample = platforms.some(p => p.sample);
-      document.getElementById('sample-badge').hidden = !hasSample;
-
+      document.getElementById('updated').textContent = data.updatedAt ? '更新于 ' + data.updatedAt : '';
       const totals = data.totals || {};
-      document.getElementById('s-assets').textContent = money(totals.totalAssets);
-      document.getElementById('s-value').textContent = money(totals.totalValue);
-      document.getElementById('s-cash').textContent = money(totals.totalCash);
-      document.getElementById('s-cash-sub').textContent = platforms
-        .filter(p => p.cash && p.cash.balance !== null && p.cash.balance !== undefined)
-        .map(p => `${p.name} · ${p.cash.label} ${money(p.cash.balance)}`).join(' ｜ ') || '未填现金余额';
-
-      const pe = document.getElementById('s-profit');
-      if (totals.totalProfit !== null && totals.totalProfit !== undefined) {
-        pe.textContent = signMoney(totals.totalProfit);
-        pe.className = 'value ' + signCls(totals.totalProfit);
-        const ppe = document.getElementById('s-profit-pct');
-        ppe.textContent = signText(totals.profitPct);
-        ppe.className = 'small ' + signCls(totals.profitPct || 0);
-      } else {
-        pe.textContent = '—';
-        pe.className = 'value';
-        document.getElementById('s-profit-pct').textContent = '在 watchlist.json 填 shares 和 cost 后显示';
-      }
-
-      const rem = data.reminder;
-      if (rem && rem.text) {
-        document.getElementById('reminder').hidden = false;
-        document.getElementById('reminder-text').innerHTML = `每月 <b>${rem.day || 1}</b> 日：${rem.text}`;
-      }
-
-      renderLots(data);
+      const cash = totals.totalCash || 0;
+      const fundVal = totals.totalValue || 0;
+      document.getElementById('total').textContent = money(totals.totalAssets);
+      document.getElementById('total-sub').textContent = `基金 ${money(fundVal)} · 现金 ${money(cash)}`;
 
       const box = document.getElementById('platforms');
+      const platforms = data.platforms || [];
       if (!platforms.length) {
-        box.innerHTML = `<div class="empty">还没有自选基金。<br/>在仓库的 <code>data/watchlist.json</code> 里加入平台和 6 位基金代码即可。</div>`;
+        box.innerHTML = `<div class="empty">暂无数据</div>`;
         return;
       }
       box.innerHTML = platforms.map(p => {
-        const funds = p.funds || [];
-        const fundValue = p.totalValue || 0;
-        const cash = p.cash && p.cash.balance !== null && p.cash.balance !== undefined ? p.cash.balance : null;
-        const total = p.totalAssets || 0;
-        const fundPct = total > 0 ? Math.round(fundValue / total * 100) : 0;
-        const cashPct = total > 0 ? 100 - fundPct : 0;
-
-        const stat = p.totalValue !== null && p.totalValue !== undefined
-          ? `基金市值 <b>${money(p.totalValue)}</b> · 盈亏 <b class="${signCls(p.totalProfit)}">${signMoney(p.totalProfit)} (${signText(p.profitPct)})</b>`
-          : `${funds.length} 只自选 · 未填份额成本`;
-
-        const moneyRow = `<div class="platform-money">
-            <span>总资产 <b>${money(total)}</b></span>
-            ${cash !== null ? `<span class="cash">${p.cash.label} <b>${money(cash)}</b></span>` : ''}
-            ${p.targetInvestPct !== null && p.targetInvestPct !== undefined ? `<span>目标投资比例 <b>${p.targetInvestPct}%</b></span>` : ''}
-            ${p.suggestedInvest !== null && p.suggestedInvest !== undefined ? `<span class="suggest">建议投入 <b>${p.suggestedInvest > 0 ? money(p.suggestedInvest) : '暂不投入'}</b></span>` : ''}
-            <span class="alloc" title="基金 ${fundPct}% / 现金 ${cashPct}%">
-              <span class="bar-fund" style="width:${fundPct}%"></span>
-              <span class="bar-cash" style="width:${cashPct}%"></span>
-            </span>
-            <span>基金 ${fundPct}% · 现金 ${cashPct}%</span>
-          </div>${p.cash && p.cash.note ? `<div class="small" style="margin: -6px 0 14px 2px">※ ${p.cash.note}</div>` : ''}`;
-
-        const dotCls = p.id === 'tencent' ? 'dot tencent' : 'dot';
-        const list = funds.length ? funds.map(fundCard).join('') : `<div class="empty">该平台暂无基金，请在 <code>watchlist.json</code> 中添加。</div>`;
-        return `<section class="platform ${p.sample ? 'sample' : ''}">
-          <div class="platform-head">
-            <div class="platform-name"><span class="${dotCls}"></span>${p.name}</div>
-            <div class="platform-stat">${stat}</div>
+        const c = p.cash || {};
+        const funds = (p.funds || []).filter(f => typeof f.shares === 'number' && f.shares > 0 && f.marketValue !== null);
+        const rows = [];
+        rows.push(`<div class="row"><span class="k">${c.label || '现金'}</span><span class="v cash">${money(c.balance)}</span></div>`);
+        if (c.note) rows.push(`<div class="note">※ ${c.note}</div>`);
+        const fundHtml = funds.length
+          ? funds.map(f => `<div class="fund">
+              <div class="fund-top">
+                <div class="fname">${f.name}<span class="fcode">${f.code}</span></div>
+                <div class="fval">${money(f.marketValue)}</div>
+              </div>
+              <div class="fmeta">持有 ${num(f.shares)} 份 · 净值 ${Number(f.nav).toFixed(4)}</div>
+              ${feeStatus(f, data.today)}
+            </div>`).join('')
+          : `<div class="empty">暂无基金持仓</div>`;
+        return `<section class="plat">
+          <div class="plat-head">
+            <span class="dot ${p.id === 'tencent' ? 'tencent' : ''}"></span>
+            <span class="plat-name">${p.name}</span>
+            <span class="plat-total">${funds.length ? money(p.totalAssets) : ''}</span>
           </div>
-          ${moneyRow}
-          <div class="funds">${list}</div>
+          ${rows.join('')}
+          ${fundHtml}
         </section>`;
       }).join('');
     }
@@ -443,7 +165,7 @@
       .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(render)
       .catch(err => {
-        document.getElementById('platforms').innerHTML = `<div class="empty">数据加载失败：${err.message}<br/>请稍后刷新，或确认 <code>data/funds-data.json</code> 已生成。</div>`;
+        document.getElementById('platforms').innerHTML = `<div class="empty">数据加载失败：${err.message}</div>`;
       });
   </script>
 </body>
