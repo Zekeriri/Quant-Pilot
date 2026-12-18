@@ -304,7 +304,49 @@ def main():
     lines.append("- 如果只是想把闲置现金在节前放进银行基金、节后想卖：优先在节前 5–7 个交易日之前买入，靠自然日凑够免费期；同时注意节后首日偏弱，节后 5 日的规律对国庆有利、对清明/春节不利。")
     lines.append("- 上述只是历史统计的参考，过往规律不代表未来，不构成投资建议。")
     lines.append("")
-    lines.append("## 七、方法与局限")
+    # 策略回测：节前卖、节后买
+    lines.append("## 七、策略检验：节前卖、节后买")
+    lines.append("")
+    lines.append("由于 C 类卖出满 7 天 0 手续费、买入 0 手续费，可以用历史净值检验三种常见做法的效果（均以 001595 为样本，与持有不动对比）：")
+    lines.append("")
+    # 用主样本事件数据计算三种变体
+    main_series = results[main_code]["series"]
+    m_dates = [d for d, _ in main_series]
+    m_navs = [v for _, v in main_series]
+    m_idx = {d: i for i, d in enumerate(m_dates)}
+
+    def day_gap_blocks():
+        out = []
+        for k in range(1, len(main_series)):
+            p, n = main_series[k - 1][0], main_series[k][0]
+            if (n - p).days <= 1 or weekday_between(p, n) < 1:
+                continue
+            i, j = m_idx[p], m_idx[n]
+            if i < 6 or j + 6 >= len(m_navs):
+                continue
+            out.append((p, i, j))
+        return out
+
+    blocks = day_gap_blocks()
+    variants = {
+        "节前最后一日卖、节后首日买回（只避开节后首日）": [-(m_navs[j] / m_navs[i] - 1) * 100 for _, i, j in blocks],
+        "节前最后一日卖、节后第5日买回（避开节后5日）": [-(m_navs[j + 4] / m_navs[i] - 1) * 100 for _, i, j in blocks],
+        "节前5日卖、节后首日买回（避开节前5日+节后首日）": [-(m_navs[j] / m_navs[i - 5] - 1) * 100 for _, i, j in blocks],
+    }
+    lines.append("| 做法 | 样本数 | 相对持有的平均优势 | 占优概率 | 最好一次占优 | 最差一次吃亏 |")
+    lines.append("|---|---|---|---|---|---|")
+    for name, vals in variants.items():
+        avg = sum(vals) / len(vals)
+        win = sum(1 for v in vals if v > 0) / len(vals) * 100
+        lines.append(f"| {name} | {len(vals)} | {avg:+.2f}% | {win:.1f}% | {max(vals):+.2f}% | {min(vals):+.2f}% |")
+    lines.append("")
+    lines.append("- 只有\"节前最后一天收盘卖、节后第一天收盘买回\"这一种平均略有正优势（单次约 +0.25%，占优概率 52%，几乎抛硬币），而且这 0.25% 主要来自 2020 年春节后首日 -6.23% 这种极端事件，去掉极端值后优势更小。")
+    lines.append("- 提前卖（节前 5 日）会错过节前 5 日平均 +0.56% 的上涨（胜率 57.3%）；拖到节后第 5 日才买回也不划算（平均 -0.13%，而且国庆节后 5 日平均 +1.48%、胜率 84.6%，会严重踏空）。")
+    lines.append("- 若 75 次全部照做（每次避开节后首日），按单利近似累计约 +19% / 11 年，平均每年约 1.7%，且几乎全部来自 2020 年那一次。")
+    lines.append("- **关键约束**：买回后新份额的 7 天免费期重新开始计算。若节后买回后 7 天内又因大跌想卖，就要付 1.5% 赎回费 —— 相当于 6 次微弱的优势一次亏光。同时卖出前原有份额须满 7 天才免费。")
+    lines.append("")
+
+    lines.append("## 八、方法与局限")
     lines.append("")
     lines.append("- 节假日由净值日期缺口识别（相邻交易日之间至少缺 1 个工作日），周末/年中(末)估值日的净值记录已排除。")
     lines.append("- 收益率按单位净值计算（C 类份额已含每日计提的销售服务费）。")
