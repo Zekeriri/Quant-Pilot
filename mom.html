@@ -169,8 +169,7 @@
         <div class="total-sub">
           <span>账户 <b id="sub-accounts">—</b></span>
           <span>持仓 <b id="sub-stocks">—</b></span>
-          <span>更新 <b id="sub-clock">—</b></span>
-          <span class="blink">● LIVE · 30s</span>
+          <span class="blink">● LIVE</span>
         </div>
       </div>
     </section>
@@ -339,19 +338,6 @@
       document.getElementById('accounts').innerHTML = cards || '<div class="plat"><div class="plat-body"><div class="empty">暂无账户</div></div></div>';
     }
 
-    function clockText() {
-      try {
-        const p = {};
-        new Intl.DateTimeFormat('en-US', {
-          timeZone: 'Asia/Shanghai', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
-        }).formatToParts(new Date()).forEach(x => { p[x.type] = x.value; });
-        const h = String(Number(p.hour || 0) % 24).padStart(2, '0');
-        return `${h}:${p.minute || '00'}:${p.second || '00'}`;
-      } catch (e) {
-        return new Date().toTimeString().slice(0, 8);
-      }
-    }
-
     function refresh() {
       const allHoldings = accounts.flatMap(a => a.holdings || []);
       const btn = document.getElementById('refresh-btn');
@@ -359,17 +345,15 @@
       btn.textContent = '刷新中…';
       loadQuotes(allHoldings).then(q => {
         render(q);
-        document.getElementById('sub-clock').textContent = clockText();
         btn.disabled = false;
         btn.textContent = '↻ 刷新行情';
       });
     }
     document.getElementById('refresh-btn').addEventListener('click', refresh);
 
-    // 先按快照价渲染，再拉取实时行情更新；之后每 30 秒自动刷新
+    // 先按快照价渲染，再拉取实时行情更新
     render({});
     refresh();
-    setInterval(refresh, 30000);
   </script>
 </body>
 </html>
