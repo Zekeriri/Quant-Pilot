@@ -1,53 +1,27 @@
 {
-  "comment": "已清仓：2026-12-17 15:00 前做了全部转换/赎回，12-18 确认并到账，当前无在途或持有基金，因此无未平仓买入批次。后续再有买入/卖出按格式追加：{ id, date, time, platform, code, type, amount/shares }。",
-  "closed": [
+  "comment": "2026-12-17 15:00 前操作（按 12-17 净值估算，12-18 确认）。华宝券商ETF联接C 全部转换到银行基金：蚂蚁→天弘中证银行 6,773.20 份、腾讯→易方达中证银行(LOF) 14,069.88 份，作为当前持仓批次；其余原有银行份额卖出/取出为现金。后续买入追加：{ id, date, time, platform, code, type, amount/shares }。",
+  "trades": [
     {
+      "id": "conv-ant-20261217",
       "date": "2026-12-17",
       "time": "14:36:33",
       "platform": "ant",
-      "type": "convert",
-      "from": { "code": "007531", "name": "华宝券商ETF联接C", "shares": 9844.24, "nav": 1.3129, "amount": 12924.50 },
-      "to": { "code": "001595", "name": "天弘中证银行ETF联接C", "shares": 6773.20, "nav": 1.8931, "amount": 12822.34 },
-      "refundToCash": 102.16,
-      "fee": 0
-    },
-    {
-      "date": "2026-12-17",
-      "time": "14:47:04",
-      "platform": "ant",
-      "type": "sell",
       "code": "001595",
-      "name": "天弘中证银行ETF联接C",
-      "shares": 13106.07,
-      "nav": 1.8931,
-      "amount": 24811.10,
-      "fee": 0,
-      "arriveDate": "2026-12-18",
-      "arriveTo": "余额宝"
+      "type": "buy",
+      "shares": 6773.20,
+      "amount": 12822.34,
+      "note": "由 007531 华宝券商ETF联接C 转换转入（转出 9,844.24 份 ≈ 12,924.50）"
     },
     {
+      "id": "conv-tencent-20261217",
       "date": "2026-12-17",
       "time": "14:53:08",
       "platform": "tencent",
-      "type": "convert",
-      "from": { "code": "007531", "name": "华宝券商ETF联接C", "shares": 19900.65, "amount": 24442.20 },
-      "to": { "code": "009860", "name": "易方达中证银行ETF联接(LOF)C", "shares": 14069.88, "nav": 1.7372, "amount": 24442.20 },
-      "fee": 0
-    },
-    {
-      "date": "2026-12-17",
-      "time": "14:53:35",
-      "platform": "tencent",
-      "type": "sell",
       "code": "009860",
-      "name": "易方达中证银行ETF联接(LOF)C",
-      "shares": 17204.58,
-      "nav": 1.7372,
-      "amount": 29887.80,
-      "fee": 0,
-      "arriveDate": "2026-12-18",
-      "arriveTo": "活期+"
+      "type": "buy",
+      "shares": 14069.88,
+      "amount": 24442.20,
+      "note": "由 007531 华宝券商ETF联接C 转换转入（转出 19,900.65 份 ≈ 24,442.20）"
     }
-  ],
-  "trades": []
+  ]
 }
