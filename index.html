@@ -19,6 +19,8 @@
       --muted: #b79ad8;
       --line: #3a2563;
       --cash: #ffe14d;
+      --up: #ff5c7a;
+      --down: #6bff9e;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; }
@@ -146,6 +148,27 @@
 
     .empty { color: var(--muted); font-size: 12px; padding: 12px 0 4px; }
 
+    /* 交易时段 + 指数栏 */
+    .market { border-color: #4b2a7a; box-shadow: 0 0 0 2px #0d0714, 0 0 18px rgba(255, 225, 77, 0.12); }
+    .market .plat-head .sq { background: var(--yellow); box-shadow: 0 0 8px var(--yellow); }
+    .market-clock { color: var(--cyan); font-variant-numeric: tabular-nums; font-size: 12px; letter-spacing: 0.02em; }
+    .market-status { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; padding: 10px 0 8px; }
+    .mstate { padding: 2px 8px; border: 1px solid var(--line); border-radius: 2px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; }
+    .mstate.open { color: #0d0714; background: var(--lime); border-color: var(--lime); }
+    .mstate.closed { color: var(--muted); }
+    .mstate.pre, .mstate.noon, .mstate.after { color: var(--yellow); border-color: #7a6a2a; }
+    .mcount { color: var(--pink-soft); font-size: 12px; font-weight: 700; }
+    .idx-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-bottom: 6px; }
+    .idx { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 8px 10px; border: 1px dashed var(--line); border-radius: 3px; background: rgba(18, 11, 33, 0.6); }
+    .idx-name { color: var(--muted); font-size: 12px; }
+    .idx-pct { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .idx-pct.up { color: var(--up); text-shadow: 0 0 6px rgba(255, 92, 122, 0.45); }
+    .idx-pct.down { color: var(--down); text-shadow: 0 0 6px rgba(107, 255, 158, 0.35); }
+    .idx-pct.flat { color: var(--muted); }
+    .fest { color: var(--muted); font-size: 11px; margin-top: 5px; }
+    .fest .idx-pct { font-size: 12px; }
+    .note { color: var(--muted); font-size: 11px; line-height: 1.7; margin-top: 6px; }
+
     /* 右上角入口 */
     .mom-entry {
       position: fixed; top: 12px; right: 12px; z-index: 200;
@@ -260,8 +283,25 @@
         <div class="total-sub">
           <span>基金 <b id="sub-fund">—</b></span>
           <span>现金 <b id="sub-cash">—</b></span>
+          <span>盘中估算 <b id="sub-est">—</b></span>
           <span class="blink">● REC</span>
         </div>
+      </div>
+    </section>
+
+    <section class="plat market">
+      <div class="plat-head">
+        <span class="sq"></span>
+        <span class="plat-name">交易时段 // MARKET</span>
+        <span class="market-clock" id="market-clock">--:--:--</span>
+      </div>
+      <div class="plat-body">
+        <div class="market-status">
+          <span class="mstate" id="mstate">—</span>
+          <span class="mcount" id="mcount">—</span>
+        </div>
+        <div class="idx-grid" id="idx-grid"></div>
+        <div class="note" id="idx-note">指数实时涨跌来自腾讯行情；基金盘中估值为按跟踪指数涨跌的粗略估算，正式净值晚间公布。</div>
       </div>
     </section>
 
@@ -289,48 +329,215 @@
       if (typeof f.shares !== 'number' || f.shares <= 0) return '';
       const free = typeof f.freeShares === 'number' ? f.freeShares : 0;
       const locked = typeof f.lockedShares === 'number' ? f.lockedShares : Math.max(0, f.shares - free);
+      const nav = Number(f.nav) || 0;
+      const freeVal = typeof f.freeValue === 'number' ? f.freeValue : free * nav;
+      const lockedVal = locked * nav;
       const until = f.lockedFreeDate;
       const left = daysUntil(until, today);
       const when = until ? `${until}${left !== null && left > 0 ? `（差 ${left} 天）` : ''}` : '';
 
       if (locked <= 0.001) {
-        return `<div class="fee ok">✓ 卖出 / 转换免手续费</div>`;
+        return `<div class="fee ok">✓ 卖出 / 转换免手续费（≈ ¥${money(freeVal)}）</div>`;
       }
       if (free > 0) {
-        return `<div class="fee warn">▲ 可免费卖 ${num(free)} 份；剩余 ${num(locked)} 份 ${when} 起免费</div>`;
+        return `<div class="fee warn">▲ 可免费赎 ${num(free)} 份 ≈ ¥${money(freeVal)}；剩余 ${num(locked)} 份 ≈ ¥${money(lockedVal)} ${when} 起免费</div>`;
       }
-      return `<div class="fee warn">▲ 未满免费持有期：${when} 起卖出 / 转换免手续费</div>`;
+      return `<div class="fee warn">▲ 未满免费持有期：≈ ¥${money(lockedVal)} ${when} 起卖出 / 转换免手续费</div>`;
     }
 
-    function render(data) {
+    // ---------- 交易时段 & 指数 ----------
+    const INDEX_DEFS = [
+      { code: '399975', sym: 'sz399975', name: '证券公司' },
+      { code: '399986', sym: 'sz399986', name: '中证银行' },
+      { code: '399809', sym: 'sz399809', name: '保险主题' },
+      { code: '399393', sym: 'sz399393', name: '国证地产' }
+    ];
+    const FUND_INDEX = { '007531': '399975', '001595': '399986', '009860': '399986' };
+    const INDEX_BY_CODE = Object.fromEntries(INDEX_DEFS.map(i => [i.code, i]));
+
+    function cnNow() {
+      let p = {};
+      try {
+        new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit',
+          hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, weekday: 'short'
+        }).formatToParts(new Date()).forEach(x => { p[x.type] = x.value; });
+      } catch (e) { /* ignore */ }
+      const hour = (Number(p.hour || 0) % 24);
+      const dateStr = p.year ? `${p.year}-${p.month}-${p.day}` : new Date().toISOString().slice(0, 10);
+      const wdMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      let weekday = wdMap[p.weekday];
+      if (weekday === undefined) weekday = new Date(`${dateStr}T00:00:00+08:00`).getDay();
+      const mm = Number(p.minute || 0);
+      return {
+        dateStr, hh: hour, mm, ss: Number(p.second || 0),
+        minutes: hour * 60 + mm, weekday
+      };
+    }
+
+    function marketStatus(now) {
+      if (now.weekday === 0 || now.weekday === 6) return { state: 'closed', label: '休市' };
+      const m = now.minutes;
+      if (m < 9 * 60 + 30) return { state: 'pre', label: '未开盘' };
+      if (m <= 11 * 60 + 30) return { state: 'open', label: '交易中' };
+      if (m < 13 * 60) return { state: 'noon', label: '午间休市' };
+      if (m <= 15 * 60) return { state: 'open', label: '交易中' };
+      return { state: 'after', label: '已收盘' };
+    }
+
+    function countdownText(now, st) {
+      if (st.state === 'closed') return '周末休市，下一交易日按新净值';
+      if (now.minutes > 15 * 60) return '已过今日 15:00 截止，现在操作按下一交易日净值';
+      const left = 15 * 60 - now.minutes;
+      if (left <= 0) return '即将截止（15:00）';
+      return `距 15:00 截止还有 ${Math.floor(left / 60)} 小时 ${left % 60} 分`;
+    }
+
+    function updateClockUI(now) {
+      const clockEl = document.getElementById('market-clock');
+      const stateEl = document.getElementById('mstate');
+      const countEl = document.getElementById('mcount');
+      if (!clockEl) return;
+      const pad = (n) => String(n).padStart(2, '0');
+      clockEl.textContent = `${now.dateStr} ${pad(now.hh)}:${pad(now.mm)}:${pad(now.ss)}`;
+      const st = marketStatus(now);
+      stateEl.textContent = st.label;
+      stateEl.className = 'mstate ' + st.state;
+      countEl.textContent = countdownText(now, st);
+    }
+
+    function pctClass(pct) {
+      if (!Number.isFinite(pct)) return 'flat';
+      if (pct > 0) return 'up';
+      if (pct < 0) return 'down';
+      return 'flat';
+    }
+    function fmtPct(pct) {
+      return (pct > 0 ? '+' : '') + pct.toFixed(2) + '%';
+    }
+
+    function loadIndexQuotes() {
+      return new Promise((resolve) => {
+        const tag = document.createElement('script');
+        tag.charset = 'gbk';
+        tag.src = 'https://qt.gtimg.cn/q=' + INDEX_DEFS.map(i => i.sym).join(',') + '&_=' + Date.now();
+        let done = false;
+        let timer = null;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          if (timer) clearTimeout(timer);
+          const out = {};
+          INDEX_DEFS.forEach(def => {
+            const raw = window['v_' + def.sym];
+            if (typeof raw !== 'string') return;
+            const p = raw.split('~');
+            const price = parseFloat(p[3]);
+            const pct = parseFloat(p[32]);
+            if (!Number.isFinite(price) || price <= 0 || !Number.isFinite(pct)) return;
+            const t = p[30] || '';
+            out[def.code] = {
+              name: def.name,
+              price,
+              pct,
+              date: /^\d{8}/.test(t) ? `${t.slice(0, 4)}-${t.slice(4, 6)}-${t.slice(6, 8)}` : '',
+              time: /^\d{14}$/.test(t) ? `${t.slice(8, 10)}:${t.slice(10, 12)}:${t.slice(12, 14)}` : t
+            };
+          });
+          if (tag.parentNode) tag.parentNode.removeChild(tag);
+          resolve(out);
+        };
+        tag.onload = finish;
+        tag.onerror = () => {
+          if (done) return;
+          done = true;
+          if (timer) clearTimeout(timer);
+          if (tag.parentNode) tag.parentNode.removeChild(tag);
+          resolve({});
+        };
+        timer = setTimeout(finish, 8000);
+        document.head.appendChild(tag);
+      });
+    }
+
+    function renderIdx(idx) {
+      const grid = document.getElementById('idx-grid');
+      if (!grid) return;
+      grid.innerHTML = INDEX_DEFS.map(def => {
+        const q = idx ? idx[def.code] : null;
+        const cls = q ? pctClass(q.pct) : 'flat';
+        const val = q ? fmtPct(q.pct) : '—';
+        return `<div class="idx">
+          <span class="idx-name">${def.name}</span>
+          <span class="idx-pct ${cls}">${val}</span>
+        </div>`;
+      }).join('');
+      const any = idx && Object.values(idx)[0];
+      const noteEl = document.getElementById('idx-note');
+      if (noteEl && any && any.time) {
+        noteEl.textContent = `指数行情时间 ${any.date} ${any.time} · 基金盘中估值为按跟踪指数涨跌的粗略估算，正式净值晚间公布。`;
+      }
+    }
+
+    function estimateFund(f, idx, todayStr) {
+      const idxCode = FUND_INDEX[f.code];
+      const q = idx && idxCode ? idx[idxCode] : null;
+      if (!q || !q.date || q.date !== todayStr) return null;
+      if (f.navDate === todayStr) return null; // 今日官方净值已出，无需估算
+      const delta = f.marketValue * q.pct / 100;
+      return { pct: q.pct, delta, value: f.marketValue + delta, idxName: q.name };
+    }
+
+    function render(data, ctx) {
+      const idx = (ctx && ctx.idx) || {};
+      const now = (ctx && ctx.now) || cnNow();
+      const todayStr = now.dateStr;
       const totals = data.totals || {};
       const cash = totals.totalCash || 0;
       const fundVal = totals.totalValue || 0;
+      const platforms = data.platforms || [];
+
+      const validFunds = (p) => (p.funds || []).filter(f => typeof f.shares === 'number' && f.shares > 0 && f.marketValue !== null);
+      const fundGrand = platforms.reduce((s, p) => s + validFunds(p).reduce((a, f) => a + f.marketValue, 0), 0);
+      let estDeltaTotal = 0;
+      let estAny = false;
+
       document.getElementById('total').innerHTML = `<span class="cny">¥</span>${money(totals.totalAssets)}`;
       document.getElementById('sub-fund').textContent = '¥' + money(fundVal);
       document.getElementById('sub-cash').textContent = '¥' + money(cash);
 
       const box = document.getElementById('platforms');
-      const platforms = data.platforms || [];
       if (!platforms.length) {
         box.innerHTML = `<div class="plat"><div class="plat-body"><div class="empty">NO DATA</div></div></div>`;
+        document.getElementById('sub-est').textContent = '—';
         return;
       }
       box.innerHTML = platforms.map(p => {
         const c = p.cash || {};
-        const funds = (p.funds || []).filter(f => typeof f.shares === 'number' && f.shares > 0 && f.marketValue !== null);
+        const funds = validFunds(p);
         const rows = [];
         rows.push(`<div class="row"><span class="k">${c.label || '现金'}</span><span class="v">¥${money(c.balance)}</span></div>`);
 
         const fundHtml = funds.length
-          ? funds.map(f => `<div class="fund">
+          ? funds.map(f => {
+              const weight = fundGrand > 0 ? (f.marketValue / fundGrand * 100) : 0;
+              const est = estimateFund(f, idx, todayStr);
+              if (est) { estDeltaTotal += est.delta; estAny = true; }
+              const idxCode = FUND_INDEX[f.code];
+              const iq = idxCode ? idx[idxCode] : null;
+              const estLine = est || iq
+                ? `<div class="fest">${iq ? `跟踪 ${iq.name} <b class="idx-pct ${pctClass(iq.pct)}">${fmtPct(iq.pct)}</b>` : ''}${est ? ` · 盘中估算 ¥${money(est.value)}（<b class="idx-pct ${pctClass(est.delta)}">${est.delta >= 0 ? '+' : '-'}¥${money(Math.abs(est.delta))}</b>）` : ''}</div>`
+                : '';
+              return `<div class="fund">
               <div class="fund-top">
                 <div class="fname">${f.name}<span class="fcode">${f.code}</span></div>
                 <div class="fval">¥${money(f.marketValue)}</div>
               </div>
-              <div class="fmeta">持有 ${num(f.shares)} 份 · 净值 ${Number(f.nav).toFixed(4)}</div>
+              <div class="fmeta">持有 ${num(f.shares)} 份 · 净值 ${Number(f.nav).toFixed(4)} · 占基金仓位 ${weight.toFixed(1)}%</div>
+              ${estLine}
               ${feeStatus(f, data.today)}
-            </div>`).join('')
+            </div>`;
+            }).join('')
           : `<div class="empty">暂无基金持仓</div>`;
 
         return `<section class="plat ${p.id === 'tencent' ? 'tencent' : ''}">
@@ -345,6 +552,15 @@
           </div>
         </section>`;
       }).join('');
+
+      const estEl = document.getElementById('sub-est');
+      if (estAny) {
+        estEl.textContent = `¥${money(totals.totalAssets + estDeltaTotal)}（${estDeltaTotal >= 0 ? '+' : '-'}¥${money(Math.abs(estDeltaTotal))}）`;
+        estEl.style.color = estDeltaTotal > 0 ? 'var(--up)' : (estDeltaTotal < 0 ? 'var(--down)' : 'var(--cyan)');
+      } else {
+        estEl.textContent = '—';
+        estEl.style.color = '';
+      }
     }
 
     // ---------- 加密账户（妈妈的账户）：右上角入口 -> 弹窗输密码 -> 进入 mom.html ----------
@@ -426,12 +642,41 @@
 
     secretFormEl.addEventListener('submit', handleUnlock);
 
-    fetch('data/funds-data.json', { cache: 'no-store' })
-      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(render)
-      .catch(err => {
+    // ---------- 加载与自动刷新（每 30 秒） ----------
+    let fundsData = null;
+    let idxQuotes = {};
+    let dataTick = 0;
+
+    function renderAll() {
+      const now = cnNow();
+      updateClockUI(now);
+      renderIdx(idxQuotes);
+      if (fundsData) render(fundsData, { idx: idxQuotes, now });
+    }
+
+    async function loadFundsData() {
+      const r = await fetch('data/funds-data.json', { cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      fundsData = await r.json();
+    }
+
+    async function refresh() {
+      try {
+        if (!fundsData || dataTick % 10 === 0) await loadFundsData();
+      } catch (err) {
         document.getElementById('platforms').innerHTML = `<div class="plat"><div class="plat-body"><div class="empty">LOAD ERROR: ${err.message}</div></div></div>`;
-      });
+      }
+      dataTick += 1;
+      const q = await loadIndexQuotes();
+      if (Object.keys(q).length) idxQuotes = q;
+      renderAll();
+    }
+
+    setInterval(() => updateClockUI(cnNow()), 1000);
+    updateClockUI(cnNow());
+    renderIdx({});
+    refresh();
+    setInterval(refresh, 30000);
   </script>
 </body>
 </html>
