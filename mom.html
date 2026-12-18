@@ -157,6 +157,7 @@
     .mstate.open { color: #0d0714; background: var(--lime); border-color: var(--lime); }
     .mstate.closed { color: var(--muted); }
     .mstate.pre, .mstate.noon, .mstate.after { color: var(--yellow); border-color: #7a6a2a; }
+    .mstate.holiday { color: var(--yellow); border-color: #7a6a2a; }
     .mcount { color: var(--pink-soft); font-size: 12px; font-weight: 700; }
     .idx-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-bottom: 8px; }
     .idx { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 8px 10px; border: 1px dashed var(--line); border-radius: 3px; background: rgba(18, 11, 33, 0.6); }
@@ -421,7 +422,56 @@
       return { dateStr, hh: hour, mm, ss: Number(p.second || 0), minutes: hour * 60 + mm, weekday };
     }
 
+    // 沪深交易所节假日休市安排（周末固定休市，此处列节假日区间）
+    // 2026 为沪深北交易所官方公告；2027 按国务院放假安排预排，交易所正式公告后如有调整再更新
+    const MARKET_HOLIDAYS = [
+      { name: '元旦', from: '2026-01-01', to: '2026-01-03' },
+      { name: '春节', from: '2026-02-15', to: '2026-02-23' },
+      { name: '清明节', from: '2026-04-04', to: '2026-04-06' },
+      { name: '劳动节', from: '2026-05-01', to: '2026-05-05' },
+      { name: '端午节', from: '2026-06-19', to: '2026-06-21' },
+      { name: '中秋节', from: '2026-09-25', to: '2026-09-27' },
+      { name: '国庆节', from: '2026-10-01', to: '2026-10-07' },
+      { name: '元旦', from: '2027-01-01', to: '2027-01-03' },
+      { name: '春节', from: '2027-02-05', to: '2027-02-13' },
+      { name: '清明节', from: '2027-04-03', to: '2027-04-05' },
+      { name: '劳动节', from: '2027-05-01', to: '2027-05-05' },
+      { name: '端午节', from: '2027-06-09', to: '2027-06-09' },
+      { name: '中秋节', from: '2027-09-15', to: '2027-09-15' },
+      { name: '国庆节', from: '2027-10-01', to: '2027-10-07' }
+    ];
+
+    function holidayInfo(dateStr) {
+      return MARKET_HOLIDAYS.find(h => dateStr >= h.from && dateStr <= h.to) || null;
+    }
+    function addDaysStr(dateStr, n) {
+      const a = dateStr.split('-').map(Number);
+      const d = new Date(Date.UTC(a[0], a[1] - 1, a[2] + n));
+      return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+    }
+    function isTradingDay(dateStr) {
+      if (holidayInfo(dateStr)) return false;
+      const a = dateStr.split('-').map(Number);
+      const wd = new Date(Date.UTC(a[0], a[1] - 1, a[2])).getUTCDay();
+      return wd !== 0 && wd !== 6;
+    }
+    function nextTradingDay(dateStr) {
+      for (let i = 1; i <= 20; i++) {
+        const s = addDaysStr(dateStr, i);
+        if (isTradingDay(s)) return s;
+      }
+      return '';
+    }
+    function fmtTradeDate(dateStr) {
+      if (!dateStr) return '';
+      const a = dateStr.split('-').map(Number);
+      const wd = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][new Date(Date.UTC(a[0], a[1] - 1, a[2])).getUTCDay()];
+      return `${a[0]}年${a[1]}月${a[2]}日（${wd}）`;
+    }
+
     function marketStatus(now) {
+      const h = holidayInfo(now.dateStr);
+      if (h) return { state: 'holiday', label: '休市', holiday: h.name };
       if (now.weekday === 0 || now.weekday === 6) return { state: 'closed', label: '休市' };
       const m = now.minutes;
       if (m < 9 * 60 + 30) return { state: 'pre', label: '未开盘' };
@@ -432,7 +482,14 @@
     }
 
     function countdownText(now, st) {
-      if (st.state === 'closed') return '周末休市';
+      if (st.state === 'holiday') {
+        const next = nextTradingDay(now.dateStr);
+        return `${st.holiday}休市${next ? '，' + fmtTradeDate(next) + '开市' : ''}`;
+      }
+      if (st.state === 'closed') {
+        const next = nextTradingDay(now.dateStr);
+        return `周末休市${next ? '，' + fmtTradeDate(next) + '开市' : ''}`;
+      }
       if (now.minutes > 15 * 60) return '已收盘，现在委托按下一交易日';
       const left = 15 * 60 - now.minutes;
       if (left <= 0) return '即将收盘（15:00）';
