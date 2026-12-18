@@ -146,19 +146,6 @@
 
     .empty { color: var(--muted); font-size: 12px; padding: 12px 0 4px; }
 
-    /* 加密账户 */
-    .plat.secret {
-      border-color: #7b3fc4;
-      box-shadow: 0 0 0 2px #0d0714, 0 0 18px rgba(178, 60, 255, 0.35);
-    }
-    .plat.secret .plat-head { background: linear-gradient(90deg, #3a1a52, #1f1536); }
-    .plat.secret[hidden] { display: none; }
-    .secret-actions button {
-      padding: 7px 14px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
-      color: #fff; background: linear-gradient(90deg, var(--pink), #b23cff);
-      border: 2px solid var(--pink); border-radius: 3px;
-      text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.4);
-    }
     /* 右上角入口 */
     .mom-entry {
       position: fixed; top: 12px; right: 12px; z-index: 200;
@@ -172,15 +159,40 @@
       box-shadow: 0 0 12px rgba(178, 60, 255, 0.4);
       letter-spacing: 0.04em;
     }
-    .mom-btn:hover, .mom-btn[aria-expanded="true"] { border-color: var(--pink); box-shadow: 0 0 14px rgba(255, 62, 165, 0.5); }
-    .mom-pop {
-      position: absolute; top: calc(100% + 8px); right: 0; width: min(280px, calc(100vw - 24px));
-      padding: 12px;
+    .mom-btn:hover { border-color: var(--pink); box-shadow: 0 0 14px rgba(255, 62, 165, 0.5); }
+
+    /* 密码弹窗 */
+    .mom-overlay {
+      position: fixed; inset: 0; z-index: 300;
+      display: flex; align-items: center; justify-content: center;
+      padding: 18px;
+      background: rgba(5, 2, 10, 0.72);
+      backdrop-filter: blur(2px);
+    }
+    .mom-overlay[hidden] { display: none; }
+    .mom-dialog {
+      width: min(360px, 100%);
       background: rgba(23, 16, 42, 0.98);
       border: 2px solid #7b3fc4; border-radius: 4px;
-      box-shadow: 0 0 0 2px #0d0714, 0 0 22px rgba(178, 60, 255, 0.45);
+      box-shadow: 0 0 0 2px #0d0714, 0 0 28px rgba(178, 60, 255, 0.5);
     }
-    .mom-pop[hidden] { display: none; }
+    .mom-dialog-head {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 12px;
+      background: linear-gradient(90deg, #3a1a52, #1f1536);
+      border-bottom: 2px solid #7b3fc4;
+      font-size: 13px; font-weight: 700; letter-spacing: 0.06em;
+      color: var(--pink-soft);
+    }
+    .mom-dialog-head .spacer { flex: 1; }
+    .mom-close {
+      width: 22px; height: 22px; line-height: 18px; padding: 0;
+      background: rgba(255, 255, 255, 0.12); color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 2px;
+      font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    .mom-dialog-body { padding: 16px 14px 14px; }
+    .secret-tip { color: var(--muted); font-size: 12px; line-height: 1.7; margin-bottom: 10px; }
     .secret-form { display: flex; gap: 8px; flex-wrap: wrap; }
     .secret-form input {
       flex: 1 1 140px; min-width: 0; padding: 9px 10px;
@@ -203,15 +215,6 @@
     }
     .secret-form button:disabled { opacity: 0.55; cursor: wait; }
     .secret-msg { margin-top: 8px; font-size: 12px; color: #ffb3c7; min-height: 18px; }
-    .sec-stock { padding: 10px 0; border-bottom: 1px dashed var(--line); }
-    .sec-stock:last-child { border-bottom: none; }
-    .sec-stock-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-    .sec-name { font-size: 13px; font-weight: 700; color: var(--text); }
-    .sec-val { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--cyan); white-space: nowrap; text-shadow: 0 0 6px rgba(63, 242, 255, 0.45); }
-    .sec-meta { color: var(--muted); font-size: 11px; margin-top: 4px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .sec-meta .live { color: var(--lime); }
-    .sec-note { color: var(--muted); font-size: 11px; line-height: 1.7; margin-top: 8px; }
-    .secret-actions { margin-top: 10px; text-align: right; }
 
     footer {
       color: var(--muted); font-size: 11px; text-align: center; margin-top: 22px; line-height: 1.9;
@@ -224,13 +227,23 @@
 </head>
 <body>
   <div class="mom-entry" id="mom-entry">
-    <button type="button" class="mom-btn" id="mom-btn" aria-expanded="false" aria-controls="mom-pop">🔒 妈妈的账户</button>
-    <div class="mom-pop" id="mom-pop" hidden>
-      <form class="secret-form" id="secret-form" autocomplete="off">
-        <input type="text" id="secret-pwd" class="masked" placeholder="输入密码" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="密码" />
-        <button type="submit" id="secret-btn">解锁</button>
-      </form>
-      <div class="secret-msg" id="secret-msg"></div>
+    <button type="button" class="mom-btn" id="mom-btn">🔒 妈妈的账户</button>
+  </div>
+  <div class="mom-overlay" id="mom-overlay" hidden>
+    <div class="mom-dialog" role="dialog" aria-modal="true" aria-labelledby="mom-dialog-title">
+      <div class="mom-dialog-head">
+        <span id="mom-dialog-title">🔒 妈妈的账户</span>
+        <span class="spacer"></span>
+        <button type="button" class="mom-close" id="mom-close" aria-label="关闭">×</button>
+      </div>
+      <div class="mom-dialog-body">
+        <div class="secret-tip">请输入密码后进入账户页面。</div>
+        <form class="secret-form" id="secret-form" autocomplete="off">
+          <input type="text" id="secret-pwd" class="masked" placeholder="输入密码" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="密码" />
+          <button type="submit" id="secret-btn">解锁</button>
+        </form>
+        <div class="secret-msg" id="secret-msg"></div>
+      </div>
     </div>
   </div>
   <div class="wrap">
@@ -253,8 +266,6 @@
     </section>
 
     <div id="platforms"></div>
-
-    <section class="plat secret" id="secret" hidden></section>
 
     <footer>
       <span class="cursor">▶</span> data/trades.json · data/watchlist.json · <a href="https://github.com/Zekeriri/Quant-Pilot">SOURCE</a>
@@ -336,37 +347,33 @@
       }).join('');
     }
 
-    // ---------- 加密账户（妈妈的账户，右上角入口） ----------
-    const secretEl = document.getElementById('secret');
+    // ---------- 加密账户（妈妈的账户）：右上角入口 -> 弹窗输密码 -> 进入 mom.html ----------
     const secretFormEl = document.getElementById('secret-form');
     const momBtn = document.getElementById('mom-btn');
-    const momPop = document.getElementById('mom-pop');
-    const momEntry = document.getElementById('mom-entry');
+    const momOverlay = document.getElementById('mom-overlay');
+    const momClose = document.getElementById('mom-close');
     let secretBlob = null;
-    let secretPayload = null;
 
-    function setPop(open) {
-      momPop.hidden = !open;
-      momBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (open) {
-        const inp = document.getElementById('secret-pwd');
-        if (inp) setTimeout(() => inp.focus(), 0);
-      }
+    function openModal() {
+      momOverlay.hidden = false;
+      document.getElementById('secret-msg').textContent = '';
+      const inp = document.getElementById('secret-pwd');
+      if (inp) { inp.value = ''; setTimeout(() => inp.focus(), 0); }
     }
-    momBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      setPop(momPop.hidden);
-    });
-    document.addEventListener('click', (e) => {
-      if (!momPop.hidden && !momEntry.contains(e.target)) setPop(false);
+    function closeModal() {
+      momOverlay.hidden = true;
+      const inp = document.getElementById('secret-pwd');
+      if (inp) inp.value = '';
+      document.getElementById('secret-msg').textContent = '';
+    }
+    momBtn.addEventListener('click', openModal);
+    momClose.addEventListener('click', closeModal);
+    momOverlay.addEventListener('click', (e) => {
+      if (e.target === momOverlay) closeModal();
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !momPop.hidden) setPop(false);
+      if (e.key === 'Escape' && !momOverlay.hidden) closeModal();
     });
-
-    const escapeHtml = (s) => String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, c => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    }[c]));
 
     const b64ToBytes = (b64) => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
 
@@ -382,107 +389,6 @@
       );
       const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToBytes(blob.iv) }, key, b64ToBytes(blob.ciphertext));
       return JSON.parse(new TextDecoder().decode(plain));
-    }
-
-    function quoteSymbol(code) {
-      if (!/^\d{6}$/.test(code)) return null;
-      if (/^[69]/.test(code)) return 'sh' + code;
-      if (/^[023]/.test(code)) return 'sz' + code;
-      if (/^[48]/.test(code)) return 'bj' + code;
-      return null;
-    }
-
-    function loadQuotes(holdings) {
-      return new Promise((resolve) => {
-        const syms = (holdings || []).filter(h => h.quote !== false).map(h => quoteSymbol(h.code)).filter(Boolean);
-        if (!syms.length) return resolve({});
-        const tag = document.createElement('script');
-        tag.charset = 'gbk';
-        tag.src = 'https://qt.gtimg.cn/q=' + syms.join(',') + '&_=' + Date.now();
-        let done = false;
-        let timer = null;
-        const finish = () => {
-          if (done) return;
-          done = true;
-          if (timer) clearTimeout(timer);
-          const result = {};
-          syms.forEach(sym => {
-            const raw = window['v_' + sym];
-            if (typeof raw !== 'string') return;
-            const p = raw.split('~');
-            const price = parseFloat(p[3]);
-            if (!Number.isFinite(price) || price <= 0) return;
-            const t = p[30] || '';
-            const time = /^\d{14}$/.test(t)
-              ? `${t.slice(0, 4)}-${t.slice(4, 6)}-${t.slice(6, 8)} ${t.slice(8, 10)}:${t.slice(10, 12)}:${t.slice(12, 14)}`
-              : t;
-            result[sym] = { price, time };
-          });
-          if (tag.parentNode) tag.parentNode.removeChild(tag);
-          resolve(result);
-        };
-        tag.onload = finish;
-        tag.onerror = () => {
-          if (done) return;
-          done = true;
-          if (timer) clearTimeout(timer);
-          if (tag.parentNode) tag.parentNode.removeChild(tag);
-          resolve({});
-        };
-        timer = setTimeout(finish, 8000);
-        document.head.appendChild(tag);
-      });
-    }
-
-    function renderSecret(payload, quotes) {
-      const holdings = payload.holdings || [];
-      let total = 0;
-      let quoteTime = '';
-      const rows = holdings.map(h => {
-        const sym = quoteSymbol(h.code);
-        const q = sym && quotes ? quotes[sym] : null;
-        const price = q ? q.price : Number(h.price) || 0;
-        const shares = Number(h.shares) || 0;
-        const val = price * shares;
-        total += val;
-        const time = q && q.time ? q.time : '';
-        if (time && time > quoteTime) quoteTime = time;
-        return `<div class="sec-stock">
-          <div class="sec-stock-top">
-            <div class="sec-name">${escapeHtml(h.name)}<span class="fcode">${escapeHtml(h.code)}</span></div>
-            <div class="sec-val">¥${money(val)}</div>
-          </div>
-          <div class="sec-meta">
-            <span>${num(shares)} 股 × ${price.toFixed(2)}</span>
-            <span class="${q ? 'live' : ''}">${q ? '行情 ' + escapeHtml(time) : '快照价'}</span>
-          </div>
-        </div>`;
-      }).join('');
-
-      secretEl.hidden = false;
-      momBtn.textContent = '🔓 妈妈的账户';
-      secretEl.innerHTML = `
-        <div class="plat-head">
-          <span class="sq"></span>
-          <span class="plat-name">🔓 ${escapeHtml(payload.name)} · ${escapeHtml(payload.broker)}</span>
-          <span class="plat-total">¥${money(total)}</span>
-        </div>
-        <div class="plat-body">
-          <div class="row"><span class="k">股票市值合计</span><span class="v">¥${money(total)}</span></div>
-          ${rows || '<div class="empty">暂无持仓</div>'}
-          <div class="sec-note">行情时间：${escapeHtml(quoteTime || '快照 ' + (payload.asOf || ''))}</div>
-          <div class="sec-note">${escapeHtml(payload.note || '')}</div>
-          <div class="secret-actions"><button type="button" id="secret-lock-btn">锁定</button></div>
-        </div>`;
-      document.getElementById('secret-lock-btn').addEventListener('click', () => {
-        secretPayload = null;
-        secretEl.hidden = true;
-        secretEl.innerHTML = '';
-        momBtn.textContent = '🔒 妈妈的账户';
-        const inp = document.getElementById('secret-pwd');
-        if (inp) inp.value = '';
-        setPop(false);
-      });
     }
 
     async function handleUnlock(ev) {
@@ -505,16 +411,12 @@
           secretBlob = await r.json();
         }
         const payload = await decryptAccount(secretBlob, pwd);
-        secretPayload = payload;
+        // 明文只存在当前标签页的 sessionStorage，关闭标签页即消失；之后进入独立页面
+        sessionStorage.setItem('momPayload', JSON.stringify(payload));
         btn.disabled = false;
         input.value = '';
         msg.textContent = '';
-        setPop(false);
-        renderSecret(payload, null);
-        secretEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        loadQuotes(payload.holdings || []).then(q => {
-          if (secretPayload === payload && Object.keys(q).length) renderSecret(payload, q);
-        });
+        location.href = 'mom.html';
       } catch (err) {
         btn.disabled = false;
         input.value = '';

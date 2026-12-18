@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>妈妈的账户 · Quant Pilot</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔒</text></svg>" />
+  <style>
+    :root {
+      --bg: #0d0714;
+      --panel: #17102a;
+      --panel-2: #1f1536;
+      --pink: #ff3ea5;
+      --pink-soft: #ff9ad5;
+      --cyan: #3ff2ff;
+      --lime: #b6ff3d;
+      --yellow: #ffe14d;
+      --text: #f4ecff;
+      --muted: #b79ad8;
+      --line: #3a2563;
+      --cash: #ffe14d;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      color: var(--text);
+      font-family: "Courier New", "Zpix", "SimSun", "Microsoft YaHei", monospace;
+      padding: 26px 14px 40px;
+      background-color: var(--bg);
+      background-image:
+        repeating-linear-gradient(0deg, rgba(255, 62, 165, 0.05) 0 1px, transparent 1px 3px),
+        radial-gradient(700px 380px at 15% -10%, rgba(255, 62, 165, 0.35), transparent 60%),
+        radial-gradient(700px 420px at 90% 0%, rgba(63, 242, 255, 0.25), transparent 60%),
+        radial-gradient(800px 500px at 50% 110%, rgba(140, 80, 255, 0.3), transparent 65%);
+      background-attachment: fixed;
+    }
+    body::after {
+      content: "";
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 4px);
+      mix-blend-mode: multiply;
+      z-index: 99;
+    }
+    .wrap { width: 100%; max-width: 640px; margin: 0 auto; position: relative; z-index: 1; }
+
+    .window {
+      border: 2px solid #7b3fc4;
+      border-radius: 4px;
+      background: rgba(23, 16, 42, 0.92);
+      box-shadow: 0 0 0 2px #0d0714, 0 0 24px rgba(178, 60, 255, 0.4), inset 0 0 40px rgba(178, 60, 255, 0.05);
+      margin-bottom: 18px;
+    }
+    .titlebar {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 12px;
+      background: linear-gradient(90deg, #8b2fd6, #b23cff);
+      border-bottom: 2px solid #7b3fc4;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.05em;
+      text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.4);
+      user-select: none;
+      flex-wrap: wrap;
+    }
+    .titlebar .ico { font-size: 14px; }
+    .titlebar .spacer { flex: 1; }
+    .titlebar button {
+      padding: 4px 9px; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer;
+      color: #fff; background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 2px;
+    }
+    .titlebar button:hover { background: rgba(255, 255, 255, 0.28); }
+    .win-body { padding: 18px 18px 16px; }
+
+    .total-label {
+      color: var(--muted); font-size: 12px; letter-spacing: 0.18em;
+      text-transform: uppercase; margin-bottom: 6px;
+    }
+    .big {
+      font-size: clamp(34px, 9vw, 48px);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      color: #fff;
+      text-shadow: 0 0 8px rgba(178, 60, 255, 0.9), 2px 2px 0 #4b1c7a;
+      line-height: 1.1;
+    }
+    .big .cny { color: var(--pink-soft); font-size: 0.55em; margin-right: 4px; vertical-align: 0.18em; }
+    .total-sub {
+      margin-top: 10px; color: var(--muted); font-size: 12px;
+      display: flex; flex-wrap: wrap; gap: 6px 14px;
+    }
+    .total-sub b { color: var(--cyan); font-weight: 700; }
+    .blink { animation: blink 1.1s steps(2, start) infinite; color: var(--lime); }
+    @keyframes blink { to { visibility: hidden; } }
+
+    .plat {
+      border: 2px solid var(--line);
+      border-radius: 4px;
+      background: rgba(23, 16, 42, 0.92);
+      box-shadow: 0 0 0 2px #0d0714, 0 0 18px rgba(63, 242, 255, 0.12);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    .plat-head {
+      display: flex; align-items: center; gap: 8px;
+      padding: 7px 12px;
+      background: linear-gradient(90deg, #2a1b4d, #1f1536);
+      border-bottom: 2px solid var(--line);
+      font-size: 13px; font-weight: 700; letter-spacing: 0.06em;
+    }
+    .plat-head .sq {
+      width: 9px; height: 9px; background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+      flex: none;
+    }
+    .plat-name { flex: 1; color: var(--pink-soft); }
+    .plat-total { color: var(--lime); font-variant-numeric: tabular-nums; font-weight: 700; }
+    .plat-body { padding: 4px 16px 12px; }
+
+    .row {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+      padding: 12px 0; border-bottom: 1px dashed var(--line);
+    }
+    .row .k { color: var(--muted); font-size: 12px; letter-spacing: 0.05em; }
+    .row .v { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--cash); text-shadow: 0 0 6px rgba(255, 225, 77, 0.45); }
+
+    .stock { padding: 10px 0; border-bottom: 1px dashed var(--line); }
+    .stock:last-child { border-bottom: none; }
+    .stock-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .stock-name { font-size: 13px; font-weight: 700; color: var(--text); }
+    .sname-code { color: var(--muted); font-size: 11px; font-weight: 400; margin-left: 6px; }
+    .stock-val { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--cyan); white-space: nowrap; text-shadow: 0 0 6px rgba(63, 242, 255, 0.45); }
+    .stock-meta { color: var(--muted); font-size: 11px; margin-top: 4px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .stock-meta .live { color: var(--lime); }
+    .note { color: var(--muted); font-size: 11px; line-height: 1.7; margin-top: 8px; }
+    .empty { color: var(--muted); font-size: 12px; padding: 12px 0 4px; }
+    .locked-box { padding: 26px 18px; text-align: center; }
+    .locked-box p { color: var(--muted); font-size: 13px; line-height: 1.8; margin: 0 0 14px; }
+    .locked-box a {
+      display: inline-block; padding: 8px 16px; text-decoration: none; font-size: 13px; font-weight: 700;
+      color: #fff; background: linear-gradient(90deg, var(--pink), #b23cff);
+      border: 2px solid var(--pink); border-radius: 3px;
+    }
+    footer {
+      color: var(--muted); font-size: 11px; text-align: center; margin-top: 22px; line-height: 1.9;
+      letter-spacing: 0.04em;
+    }
+    footer a { color: var(--pink-soft); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="window">
+      <div class="titlebar">
+        <span class="ico">🔒</span>
+        <span>MOM_ACCOUNTS.EXE — 妈妈的账户</span>
+        <span class="spacer"></span>
+        <button type="button" id="refresh-btn">↻ 刷新行情</button>
+        <button type="button" id="lock-btn">锁定返回</button>
+      </div>
+      <div class="win-body">
+        <div class="total-label">股票市值合计 // TOTAL MARKET VALUE</div>
+        <div class="big" id="total"><span class="cny">¥</span>--</div>
+        <div class="total-sub">
+          <span>账户 <b id="sub-accounts">—</b></span>
+          <span>持仓 <b id="sub-stocks">—</b></span>
+          <span class="blink">● LIVE</span>
+        </div>
+      </div>
+    </section>
+
+    <div id="accounts"></div>
+
+    <footer>
+      <a href="index.html">← 返回我的钱</a> · data/mom-account.json（加密）
+    </footer>
+  </div>
+
+  <script>
+    const money = (n) => (n === null || n === undefined || Number.isNaN(n)) ? '—'
+      : Number(n).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const num = (n) => (n === null || n === undefined || Number.isNaN(n)) ? '—'
+      : Number(n).toLocaleString('zh-CN', { maximumFractionDigits: 2 });
+    const escapeHtml = (s) => String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+
+    function lockAndReturn() {
+      sessionStorage.removeItem('momPayload');
+      location.href = 'index.html';
+    }
+    document.getElementById('lock-btn').addEventListener('click', lockAndReturn);
+
+    function showLocked() {
+      document.getElementById('accounts').innerHTML = `
+        <section class="plat">
+          <div class="plat-head"><span class="sq"></span><span class="plat-name">🔒 需要解锁</span></div>
+          <div class="locked-box">
+            <p>请从首页右上角「妈妈的账户」输入密码进入。</p>
+            <a href="index.html">返回首页</a>
+          </div>
+        </section>`;
+    }
+
+    let payload = null;
+    try {
+      payload = JSON.parse(sessionStorage.getItem('momPayload') || 'null');
+    } catch (e) { payload = null; }
+    if (!payload) {
+      showLocked();
+      throw new Error('locked');
+    }
+
+    function normalizeAccounts(p) {
+      if (Array.isArray(p.accounts) && p.accounts.length) {
+        return p.accounts.map((a, i) => ({
+          id: a.id || ('acc' + i),
+          broker: a.broker || a.name || ('账户 ' + (i + 1)),
+          asOf: a.asOf || '',
+          note: a.note || '',
+          holdings: Array.isArray(a.holdings) ? a.holdings : []
+        }));
+      }
+      // 兼容旧版单账户结构
+      return [{
+        id: p.broker || 'main',
+        broker: p.broker || '股票账户',
+        asOf: p.asOf || '',
+        note: p.note || '',
+        holdings: Array.isArray(p.holdings) ? p.holdings : []
+      }];
+    }
+    const accounts = normalizeAccounts(payload);
+
+    function quoteSymbol(code) {
+      if (!/^\d{6}$/.test(code)) return null;
+      if (/^[69]/.test(code)) return 'sh' + code;
+      if (/^[023]/.test(code)) return 'sz' + code;
+      if (/^[48]/.test(code)) return 'bj' + code;
+      return null;
+    }
+
+    function loadQuotes(holdings) {
+      return new Promise((resolve) => {
+        const syms = (holdings || []).filter(h => h.quote !== false).map(h => quoteSymbol(h.code)).filter(Boolean);
+        if (!syms.length) return resolve({});
+        const tag = document.createElement('script');
+        tag.charset = 'gbk';
+        tag.src = 'https://qt.gtimg.cn/q=' + syms.join(',') + '&_=' + Date.now();
+        let done = false;
+        let timer = null;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          if (timer) clearTimeout(timer);
+          const result = {};
+          syms.forEach(sym => {
+            const raw = window['v_' + sym];
+            if (typeof raw !== 'string') return;
+            const p = raw.split('~');
+            const price = parseFloat(p[3]);
+            if (!Number.isFinite(price) || price <= 0) return;
+            const t = p[30] || '';
+            const time = /^\d{14}$/.test(t)
+              ? `${t.slice(0, 4)}-${t.slice(4, 6)}-${t.slice(6, 8)} ${t.slice(8, 10)}:${t.slice(10, 12)}:${t.slice(12, 14)}`
+              : t;
+            result[sym] = { price, time };
+          });
+          if (tag.parentNode) tag.parentNode.removeChild(tag);
+          resolve(result);
+        };
+        tag.onload = finish;
+        tag.onerror = () => {
+          if (done) return;
+          done = true;
+          if (timer) clearTimeout(timer);
+          if (tag.parentNode) tag.parentNode.removeChild(tag);
+          resolve({});
+        };
+        timer = setTimeout(finish, 8000);
+        document.head.appendChild(tag);
+      });
+    }
+
+    function render(quotes) {
+      let grandTotal = 0;
+      let stockCount = 0;
+      const cards = accounts.map(acc => {
+        let accTotal = 0;
+        let quoteTime = '';
+        const rows = (acc.holdings || []).map(h => {
+          const sym = quoteSymbol(h.code);
+          const q = sym && quotes ? quotes[sym] : null;
+          const price = q ? q.price : Number(h.price) || 0;
+          const shares = Number(h.shares) || 0;
+          const val = price * shares;
+          accTotal += val;
+          grandTotal += val;
+          stockCount += 1;
+          const time = q && q.time ? q.time : '';
+          if (time && time > quoteTime) quoteTime = time;
+          return `<div class="stock">
+            <div class="stock-top">
+              <div class="stock-name">${escapeHtml(h.name)}<span class="sname-code">${escapeHtml(h.code)}</span></div>
+              <div class="stock-val">¥${money(val)}</div>
+            </div>
+            <div class="stock-meta">
+              <span>${num(shares)} 股 × ${price.toFixed(2)}</span>
+              <span class="${q ? 'live' : ''}">${q ? '行情 ' + escapeHtml(time) : '快照价'}</span>
+            </div>
+          </div>`;
+        }).join('');
+
+        const shownTime = quoteTime || acc.asOf || '';
+        return `<section class="plat">
+          <div class="plat-head">
+            <span class="sq"></span>
+            <span class="plat-name">${escapeHtml(acc.broker)}</span>
+            <span class="plat-total">¥${money(accTotal)}</span>
+          </div>
+          <div class="plat-body">
+            <div class="row"><span class="k">股票市值</span><span class="v">¥${money(accTotal)}</span></div>
+            ${rows || '<div class="empty">暂无持仓</div>'}
+            <div class="note">行情时间：${escapeHtml(shownTime || '—')}</div>
+            ${acc.note ? `<div class="note">${escapeHtml(acc.note)}</div>` : ''}
+          </div>
+        </section>`;
+      }).join('');
+
+      document.getElementById('total').innerHTML = `<span class="cny">¥</span>${money(grandTotal)}`;
+      document.getElementById('sub-accounts').textContent = accounts.length + ' 个';
+      document.getElementById('sub-stocks').textContent = stockCount + ' 只';
+      document.getElementById('accounts').innerHTML = cards || '<div class="plat"><div class="plat-body"><div class="empty">暂无账户</div></div></div>';
+    }
+
+    function refresh() {
+      const allHoldings = accounts.flatMap(a => a.holdings || []);
+      const btn = document.getElementById('refresh-btn');
+      btn.disabled = true;
+      btn.textContent = '刷新中…';
+      loadQuotes(allHoldings).then(q => {
+        render(q);
+        btn.disabled = false;
+        btn.textContent = '↻ 刷新行情';
+      });
+    }
+    document.getElementById('refresh-btn').addEventListener('click', refresh);
+
+    // 先按快照价渲染，再拉取实时行情更新
+    render({});
+    refresh();
+  </script>
+</body>
+</html>
