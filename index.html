@@ -4,95 +4,186 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>我的钱 · Quant Pilot</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💾</text></svg>" />
   <style>
     :root {
-      --bg: #0b1220;
-      --panel: #111a2e;
-      --border: #1e2b47;
-      --text: #e6edf7;
-      --muted: #8fa1c0;
-      --up: #22c55e;
-      --warn: #f59e0b;
-      --accent: #38bdf8;
-      --cash: #a78bfa;
+      --bg: #0d0714;
+      --panel: #17102a;
+      --panel-2: #1f1536;
+      --pink: #ff3ea5;
+      --pink-soft: #ff9ad5;
+      --cyan: #3ff2ff;
+      --lime: #b6ff3d;
+      --yellow: #ffe14d;
+      --text: #f4ecff;
+      --muted: #b79ad8;
+      --line: #3a2563;
+      --cash: #ffe14d;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; }
     body {
       min-height: 100vh;
-      background: radial-gradient(1000px 500px at 50% -10%, #16233f 0%, var(--bg) 55%);
       color: var(--text);
-      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
-      padding: 28px 16px 40px;
+      font-family: "Courier New", "Zpix", "SimSun", "Microsoft YaHei", monospace;
+      padding: 26px 14px 40px;
+      background-color: var(--bg);
+      background-image:
+        repeating-linear-gradient(0deg, rgba(255, 62, 165, 0.05) 0 1px, transparent 1px 3px),
+        radial-gradient(700px 380px at 15% -10%, rgba(255, 62, 165, 0.35), transparent 60%),
+        radial-gradient(700px 420px at 90% 0%, rgba(63, 242, 255, 0.25), transparent 60%),
+        radial-gradient(800px 500px at 50% 110%, rgba(140, 80, 255, 0.3), transparent 65%);
+      background-attachment: fixed;
     }
-    .wrap { width: 100%; max-width: 640px; margin: 0 auto; }
-    header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px; }
-    h1 { margin: 0; font-size: 20px; font-weight: 600; }
-    .updated { color: var(--muted); font-size: 12px; }
-    .total {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
-      padding: 22px 22px 18px; margin-bottom: 16px;
+    /* CRT 扫描线 */
+    body::after {
+      content: "";
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 4px);
+      mix-blend-mode: multiply;
+      z-index: 99;
     }
-    .total .label { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
-    .total .big { font-size: clamp(32px, 8vw, 44px); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
-    .total .sub { color: var(--muted); font-size: 12px; margin-top: 8px; }
+    .wrap { width: 100%; max-width: 640px; margin: 0 auto; position: relative; z-index: 1; }
+
+    /* 顶部：win95 标题栏 */
+    .window {
+      border: 2px solid var(--pink);
+      border-radius: 4px;
+      background: rgba(23, 16, 42, 0.92);
+      box-shadow: 0 0 0 2px #0d0714, 0 0 24px rgba(255, 62, 165, 0.35), inset 0 0 40px rgba(255, 62, 165, 0.05);
+      margin-bottom: 18px;
+    }
+    .titlebar {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 12px;
+      background: linear-gradient(90deg, var(--pink), #b23cff);
+      border-bottom: 2px solid var(--pink);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.05em;
+      text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.4);
+      user-select: none;
+    }
+    .titlebar .ico { font-size: 14px; }
+    .titlebar .spacer { flex: 1; }
+    .titlebar .btn {
+      width: 18px; height: 18px; line-height: 16px; text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.15);
+      font-size: 11px; font-weight: 700;
+    }
+    .win-body { padding: 18px 18px 16px; }
+
+    /* 总资产 */
+    .total-label {
+      color: var(--muted); font-size: 12px; letter-spacing: 0.18em;
+      text-transform: uppercase; margin-bottom: 6px;
+    }
+    .big {
+      font-size: clamp(34px, 9vw, 48px);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      color: #fff;
+      text-shadow: 0 0 8px rgba(255, 62, 165, 0.9), 2px 2px 0 #7a1c5e;
+      line-height: 1.1;
+    }
+    .big .cny { color: var(--pink-soft); font-size: 0.55em; margin-right: 4px; vertical-align: 0.18em; }
+    .total-sub {
+      margin-top: 10px; color: var(--muted); font-size: 12px;
+      display: flex; flex-wrap: wrap; gap: 6px 14px;
+    }
+    .total-sub b { color: var(--cyan); font-weight: 700; }
+    .blink { animation: blink 1.1s steps(2, start) infinite; color: var(--lime); }
+    @keyframes blink { to { visibility: hidden; } }
+
+    /* 平台窗口 */
     .plat {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
-      padding: 18px 20px; margin-bottom: 14px;
+      border: 2px solid var(--line);
+      border-radius: 4px;
+      background: rgba(23, 16, 42, 0.92);
+      box-shadow: 0 0 0 2px #0d0714, 0 0 18px rgba(63, 242, 255, 0.12);
+      margin-bottom: 16px;
+      overflow: hidden;
     }
-    .plat-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex: none; }
-    .dot.tencent { background: #f97316; }
-    .plat-name { font-size: 16px; font-weight: 600; flex: 1; }
-    .plat-total { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .plat-head {
+      display: flex; align-items: center; gap: 8px;
+      padding: 7px 12px;
+      background: linear-gradient(90deg, #2a1b4d, #1f1536);
+      border-bottom: 2px solid var(--line);
+      font-size: 13px; font-weight: 700; letter-spacing: 0.06em;
+    }
+    .plat-head .sq {
+      width: 9px; height: 9px; background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+      flex: none;
+    }
+    .plat.tencent .plat-head .sq { background: var(--yellow); box-shadow: 0 0 8px var(--yellow); }
+    .plat-name { flex: 1; color: var(--pink-soft); }
+    .plat-total { color: var(--lime); font-variant-numeric: tabular-nums; font-weight: 700; }
+    .plat-body { padding: 4px 16px 12px; }
+
     .row {
       display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
-      padding: 12px 0; border-top: 1px solid var(--border);
+      padding: 12px 0; border-bottom: 1px dashed var(--line);
     }
-    .row:first-of-type { border-top: none; }
-    .row .k { color: var(--muted); font-size: 13px; }
-    .row .v { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
-    .row .v.cash { color: var(--cash); }
-    .note { color: var(--muted); font-size: 12px; line-height: 1.7; margin: -6px 0 4px; }
-    .pitem { color: var(--muted); font-size: 12px; line-height: 1.7; padding: 0 0 6px; }
-    .fund { padding: 12px 0; border-top: 1px solid var(--border); }
+    .row .k { color: var(--muted); font-size: 12px; letter-spacing: 0.05em; }
+    .row .v { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--cash); text-shadow: 0 0 6px rgba(255, 225, 77, 0.45); }
+
+    .fund { padding: 12px 0; border-bottom: 1px dashed var(--line); }
+    .fund:last-child { border-bottom: none; }
     .fund-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-    .fname { font-size: 14px; font-weight: 600; }
-    .fcode { color: var(--muted); font-size: 12px; font-weight: 400; margin-left: 6px; }
-    .fval { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .fmeta { color: var(--muted); font-size: 12px; margin-top: 4px; }
-    .fee { font-size: 12px; margin-top: 6px; font-weight: 600; }
-    .fee.ok { color: var(--up); }
-    .fee.warn { color: var(--warn); }
-    .empty { color: var(--muted); font-size: 13px; padding: 10px 0 4px; }
-    footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 22px; line-height: 1.8; }
-    footer a { color: var(--accent); text-decoration: none; }
+    .fname { font-size: 13px; font-weight: 700; color: var(--text); }
+    .fcode { color: var(--muted); font-size: 11px; font-weight: 400; margin-left: 6px; }
+    .fval { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--cyan); white-space: nowrap; text-shadow: 0 0 6px rgba(63, 242, 255, 0.45); }
+    .fmeta { color: var(--muted); font-size: 11px; margin-top: 5px; }
+    .fee { font-size: 12px; margin-top: 7px; font-weight: 700; }
+    .fee.ok { color: var(--lime); }
+    .fee.warn { color: #ffb3c7; }
+
+    .empty { color: var(--muted); font-size: 12px; padding: 12px 0 4px; }
+    footer {
+      color: var(--muted); font-size: 11px; text-align: center; margin-top: 22px; line-height: 1.9;
+      letter-spacing: 0.04em;
+    }
+    footer a { color: var(--pink-soft); text-decoration: none; }
+    footer code { color: var(--cyan); }
+    .cursor { color: var(--pink); }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header>
-      <h1>我的钱</h1>
-      <span class="updated" id="updated"></span>
-    </header>
-
-    <section class="total">
-      <div class="label">总资产</div>
-      <div class="big" id="total">—</div>
-      <div class="sub" id="total-sub"></div>
+    <section class="window">
+      <div class="titlebar">
+        <span class="ico">💾</span>
+        <span>QUANT_PILOT.EXE — 我的钱</span>
+        <span class="spacer"></span>
+        <span class="btn">_</span><span class="btn">□</span><span class="btn">×</span>
+      </div>
+      <div class="win-body">
+        <div class="total-label">总资产 // TOTAL ASSETS</div>
+        <div class="big" id="total"><span class="cny">¥</span>--</div>
+        <div class="total-sub">
+          <span>基金 <b id="sub-fund">—</b></span>
+          <span>现金 <b id="sub-cash">—</b></span>
+          <span class="blink">● REC</span>
+        </div>
+      </div>
     </section>
 
     <div id="platforms"></div>
 
     <footer>
-      交易记录在 <code>data/trades.json</code>，余额在 <code>data/watchlist.json</code> · <a href="https://github.com/Zekeriri/Quant-Pilot">源码</a>
+      <span class="cursor">▶</span> data/trades.json · data/watchlist.json · <a href="https://github.com/Zekeriri/Quant-Pilot">SOURCE</a>
     </footer>
   </div>
 
   <script>
     const money = (n) => (n === null || n === undefined || Number.isNaN(n)) ? '—'
-      : '¥ ' + Number(n).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      : Number(n).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const num = (n) => (n === null || n === undefined || Number.isNaN(n)) ? '—'
       : Number(n).toLocaleString('zh-CN', { maximumFractionDigits: 2 });
 
@@ -115,59 +206,52 @@
         return `<div class="fee ok">✓ 卖出 / 转换免手续费</div>`;
       }
       if (free > 0) {
-        return `<div class="fee warn">可免费卖 ${num(free)} 份；剩余 ${num(locked)} 份 ${when} 起免费</div>`;
+        return `<div class="fee warn">▲ 可免费卖 ${num(free)} 份；剩余 ${num(locked)} 份 ${when} 起免费</div>`;
       }
-      return `<div class="fee warn">未满免费持有期：${when} 起卖出 / 转换免手续费</div>`;
+      return `<div class="fee warn">▲ 未满免费持有期：${when} 起卖出 / 转换免手续费</div>`;
     }
 
     function render(data) {
-      document.getElementById('updated').textContent = data.updatedAt ? '更新于 ' + data.updatedAt : '';
       const totals = data.totals || {};
       const cash = totals.totalCash || 0;
-      const pending = totals.totalPending || 0;
       const fundVal = totals.totalValue || 0;
-      document.getElementById('total').textContent = money(totals.totalAssets);
-      document.getElementById('total-sub').textContent =
-        `已到账现金 ${money(cash)} · 在途 ${money(pending)} · 基金 ${money(fundVal)}`;
+      document.getElementById('total').innerHTML = `<span class="cny">¥</span>${money(totals.totalAssets)}`;
+      document.getElementById('sub-fund').textContent = '¥' + money(fundVal);
+      document.getElementById('sub-cash').textContent = '¥' + money(cash);
 
       const box = document.getElementById('platforms');
       const platforms = data.platforms || [];
       if (!platforms.length) {
-        box.innerHTML = `<div class="empty">暂无数据</div>`;
+        box.innerHTML = `<div class="plat"><div class="plat-body"><div class="empty">NO DATA</div></div></div>`;
         return;
       }
       box.innerHTML = platforms.map(p => {
         const c = p.cash || {};
-        const pendingItems = c.pending || [];
-        const pendingTotal = c.pendingTotal || 0;
         const funds = (p.funds || []).filter(f => typeof f.shares === 'number' && f.shares > 0 && f.marketValue !== null);
         const rows = [];
-        rows.push(`<div class="row"><span class="k">${c.label || '现金'}（已到账）</span><span class="v cash">${money(c.balance)}</span></div>`);
-        if (pendingTotal > 0) {
-          rows.push(`<div class="row"><span class="k">在途资金（待到账）</span><span class="v" style="color: var(--warn)">${money(pendingTotal)}</span></div>`);
-          pendingItems.forEach(it => {
-            rows.push(`<div class="pitem">${it.label} · ${money(it.amount)}${it.arriveDate ? ` · 预计 ${it.arriveDate} 到账${it.to}` : ''}</div>`);
-          });
-        }
-        if (c.note) rows.push(`<div class="note">※ ${c.note}</div>`);
+        rows.push(`<div class="row"><span class="k">${c.label || '现金'}</span><span class="v">¥${money(c.balance)}</span></div>`);
+
         const fundHtml = funds.length
           ? funds.map(f => `<div class="fund">
               <div class="fund-top">
                 <div class="fname">${f.name}<span class="fcode">${f.code}</span></div>
-                <div class="fval">${money(f.marketValue)}</div>
+                <div class="fval">¥${money(f.marketValue)}</div>
               </div>
               <div class="fmeta">持有 ${num(f.shares)} 份 · 净值 ${Number(f.nav).toFixed(4)}</div>
               ${feeStatus(f, data.today)}
             </div>`).join('')
-          : `<div class="empty">基金持仓：无</div>`;
-        return `<section class="plat">
+          : `<div class="empty">暂无基金持仓</div>`;
+
+        return `<section class="plat ${p.id === 'tencent' ? 'tencent' : ''}">
           <div class="plat-head">
-            <span class="dot ${p.id === 'tencent' ? 'tencent' : ''}"></span>
+            <span class="sq"></span>
             <span class="plat-name">${p.name}</span>
-            <span class="plat-total">${money(p.totalAssets)}</span>
+            <span class="plat-total">¥${money(p.totalAssets)}</span>
           </div>
-          ${rows.join('')}
-          ${fundHtml}
+          <div class="plat-body">
+            ${rows.join('')}
+            ${fundHtml}
+          </div>
         </section>`;
       }).join('');
     }
@@ -176,7 +260,7 @@
       .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(render)
       .catch(err => {
-        document.getElementById('platforms').innerHTML = `<div class="empty">数据加载失败：${err.message}</div>`;
+        document.getElementById('platforms').innerHTML = `<div class="plat"><div class="plat-body"><div class="empty">LOAD ERROR: ${err.message}</div></div></div>`;
       });
   </script>
 </body>

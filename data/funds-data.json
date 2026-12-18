@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 12:53:45",
+  "updatedAt": "2026-12-18 12:58:02",
   "today": "2026-12-18",
   "source": "天天基金公开净值数据",
   "reminder": null,
@@ -13,7 +13,7 @@
         "balance": 24913.26,
         "pending": [],
         "pendingTotal": 0,
-        "note": "估算：卖出原天弘中证银行 13,106.07 份到账 24,811.10 + 转换差额退回 102.16（原余额宝为 0）"
+        "note": ""
       },
       "totalPending": 0,
       "totalAssets": 37735.6,
@@ -388,7 +388,7 @@
         "balance": 31573.18,
         "pending": [],
         "pendingTotal": 0,
-        "note": "估算：原有活期+ 1,685.38 + 取出原易方达中证银行 17,204.58 份到账 29,887.80"
+        "note": ""
       },
       "totalPending": 0,
       "totalAssets": 56015.38,
