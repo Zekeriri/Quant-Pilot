@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 12:35:39",
+  "updatedAt": "2026-12-18 12:43:00",
   "today": "2026-12-18",
   "source": "天天基金公开净值数据",
   "reminder": {
@@ -13,12 +13,28 @@
       "sample": false,
       "cash": {
         "label": "余额宝",
-        "balance": 24913.26,
-        "note": "原余额宝为 0；12-17 卖出天弘中证银行 24,811.10 预计今日到账 + 转换退回 102.16 待退回余额宝"
+        "balance": 0.0,
+        "pending": [
+          {
+            "label": "卖出天弘中证银行ETF联接C 13,106.07份",
+            "amount": 24811.1,
+            "arriveDate": "2026-12-18",
+            "to": "余额宝"
+          },
+          {
+            "label": "转换差额退回（华宝券商→天弘中证银行）",
+            "amount": 102.16,
+            "arriveDate": "2026-12-18",
+            "to": "余额宝"
+          }
+        ],
+        "pendingTotal": 24913.26,
+        "note": ""
       },
+      "totalPending": 24913.26,
       "totalAssets": 24913.26,
       "targetInvestPct": 80.0,
-      "suggestedInvest": 19900,
+      "suggestedInvest": 0,
       "funds": [
         {
           "code": "007531",
@@ -352,12 +368,22 @@
       "sample": false,
       "cash": {
         "label": "活期+",
-        "balance": 31573.18,
-        "note": "原有活期+ 1,685.38 + 12-17 取出易方达中证银行 29,887.80 预计今日 24:00 前到账"
+        "balance": 1685.38,
+        "pending": [
+          {
+            "label": "取出易方达中证银行ETF联接(LOF)C 17,204.58份",
+            "amount": 29887.8,
+            "arriveDate": "2026-12-18",
+            "to": "活期+"
+          }
+        ],
+        "pendingTotal": 29887.8,
+        "note": ""
       },
+      "totalPending": 29887.8,
       "totalAssets": 31573.18,
       "targetInvestPct": 80.0,
-      "suggestedInvest": 25200,
+      "suggestedInvest": 1600,
       "funds": [
         {
           "code": "007531",
@@ -689,7 +715,8 @@
   "lots": [],
   "totals": {
     "totalValue": null,
-    "totalCash": 56486.44,
+    "totalCash": 1685.38,
+    "totalPending": 54801.06,
     "totalAssets": 56486.44,
     "totalCost": null,
     "totalProfit": null,

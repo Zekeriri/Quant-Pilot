@@ -55,6 +55,7 @@
     .row .v { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
     .row .v.cash { color: var(--cash); }
     .note { color: var(--muted); font-size: 12px; line-height: 1.7; margin: -6px 0 4px; }
+    .pitem { color: var(--muted); font-size: 12px; line-height: 1.7; padding: 0 0 6px; }
     .fund { padding: 12px 0; border-top: 1px solid var(--border); }
     .fund-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
     .fname { font-size: 14px; font-weight: 600; }
@@ -123,9 +124,11 @@
       document.getElementById('updated').textContent = data.updatedAt ? '更新于 ' + data.updatedAt : '';
       const totals = data.totals || {};
       const cash = totals.totalCash || 0;
+      const pending = totals.totalPending || 0;
       const fundVal = totals.totalValue || 0;
       document.getElementById('total').textContent = money(totals.totalAssets);
-      document.getElementById('total-sub').textContent = `基金 ${money(fundVal)} · 现金 ${money(cash)}`;
+      document.getElementById('total-sub').textContent =
+        `已到账现金 ${money(cash)} · 在途 ${money(pending)} · 基金 ${money(fundVal)}`;
 
       const box = document.getElementById('platforms');
       const platforms = data.platforms || [];
@@ -135,9 +138,17 @@
       }
       box.innerHTML = platforms.map(p => {
         const c = p.cash || {};
+        const pendingItems = c.pending || [];
+        const pendingTotal = c.pendingTotal || 0;
         const funds = (p.funds || []).filter(f => typeof f.shares === 'number' && f.shares > 0 && f.marketValue !== null);
         const rows = [];
-        rows.push(`<div class="row"><span class="k">${c.label || '现金'}</span><span class="v cash">${money(c.balance)}</span></div>`);
+        rows.push(`<div class="row"><span class="k">${c.label || '现金'}（已到账）</span><span class="v cash">${money(c.balance)}</span></div>`);
+        if (pendingTotal > 0) {
+          rows.push(`<div class="row"><span class="k">在途资金（待到账）</span><span class="v" style="color: var(--warn)">${money(pendingTotal)}</span></div>`);
+          pendingItems.forEach(it => {
+            rows.push(`<div class="pitem">${it.label} · ${money(it.amount)}${it.arriveDate ? ` · 预计 ${it.arriveDate} 到账${it.to}` : ''}</div>`);
+          });
+        }
         if (c.note) rows.push(`<div class="note">※ ${c.note}</div>`);
         const fundHtml = funds.length
           ? funds.map(f => `<div class="fund">
@@ -148,12 +159,12 @@
               <div class="fmeta">持有 ${num(f.shares)} 份 · 净值 ${Number(f.nav).toFixed(4)}</div>
               ${feeStatus(f, data.today)}
             </div>`).join('')
-          : `<div class="empty">暂无基金持仓</div>`;
+          : `<div class="empty">基金持仓：无</div>`;
         return `<section class="plat">
           <div class="plat-head">
             <span class="dot ${p.id === 'tencent' ? 'tencent' : ''}"></span>
             <span class="plat-name">${p.name}</span>
-            <span class="plat-total">${funds.length ? money(p.totalAssets) : ''}</span>
+            <span class="plat-total">${money(p.totalAssets)}</span>
           </div>
           ${rows.join('')}
           ${fundHtml}

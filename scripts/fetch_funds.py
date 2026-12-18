@@ -506,8 +506,26 @@ def build_platform(platform, cache, platform_trades, today):
     cash_balance = parse_optional_number(cash_cfg.get("balance"))
     cash_label = cash_cfg.get("label") or "现金"
     cash_note = cash_cfg.get("note") or ""
+
+    # 在途资金：已确认成交但尚未到账的卖出/赎回款、转换差额退回等
+    pending_items = []
+    for item in cash_cfg.get("pending") or []:
+        amt = parse_optional_number(item.get("amount"))
+        if amt is None:
+            continue
+        pending_items.append(
+            {
+                "label": item.get("label") or "",
+                "amount": round(amt, 2),
+                "arriveDate": item.get("arriveDate") or "",
+                "to": item.get("to") or cash_label,
+            }
+        )
+    pending_total = round(sum(i["amount"] for i in pending_items), 2)
+
     fund_value = round(total_value, 2) if has_positions else 0.0
-    total_assets = round(fund_value + (cash_balance or 0.0), 2)
+    available_cash = cash_balance or 0.0
+    total_assets = round(fund_value + available_cash + pending_total, 2)
 
     target_pct = parse_optional_number(platform.get("targetInvestPct"))
     suggested_invest = None
@@ -522,7 +540,14 @@ def build_platform(platform, cache, platform_trades, today):
         "id": platform_id,
         "name": platform_name,
         "sample": bool(platform.get("sample")),
-        "cash": {"label": cash_label, "balance": round(cash_balance, 2) if cash_balance is not None else None, "note": cash_note},
+        "cash": {
+            "label": cash_label,
+            "balance": round(cash_balance, 2) if cash_balance is not None else None,
+            "pending": pending_items,
+            "pendingTotal": pending_total,
+            "note": cash_note,
+        },
+        "totalPending": pending_total,
         "totalAssets": total_assets,
         "targetInvestPct": target_pct,
         "suggestedInvest": suggested_invest,
@@ -579,11 +604,13 @@ def main():
     all_profits = [p["totalProfit"] for p in platforms if p["totalProfit"] is not None]
     all_costs = [p["totalCost"] for p in platforms if p["totalCost"] is not None]
     all_cash = [p["cash"]["balance"] for p in platforms if p["cash"]["balance"] is not None]
+    all_pending = [p.get("totalPending") or 0 for p in platforms]
     total_value = round(sum(all_values), 2) if all_values else None
     total_profit = round(sum(all_profits), 2) if all_profits else None
     total_cost = round(sum(all_costs), 2) if all_costs else None
     total_cash = round(sum(all_cash), 2) if all_cash else None
-    total_assets = round((total_value or 0) + (total_cash or 0), 2)
+    total_pending = round(sum(all_pending), 2)
+    total_assets = round((total_value or 0) + (total_cash or 0) + total_pending, 2)
 
     output = {
         "updatedAt": datetime.now(CN_TZ).strftime("%Y-%m-%d %H:%M:%S"),
@@ -595,6 +622,7 @@ def main():
         "totals": {
             "totalValue": total_value,
             "totalCash": total_cash,
+            "totalPending": total_pending,
             "totalAssets": total_assets,
             "totalCost": total_cost,
             "totalProfit": total_profit,
