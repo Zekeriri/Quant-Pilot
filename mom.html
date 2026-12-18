@@ -19,6 +19,8 @@
       --muted: #b79ad8;
       --line: #3a2563;
       --cash: #ffe14d;
+      --up: #ff5c7a;
+      --down: #6bff9e;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; }
@@ -139,6 +141,24 @@
     .stock-meta .live { color: var(--lime); }
     .note { color: var(--muted); font-size: 11px; line-height: 1.7; margin-top: 8px; }
     .empty { color: var(--muted); font-size: 12px; padding: 12px 0 4px; }
+
+    /* 交易时段 + 指数 */
+    .market { border-color: #4b2a7a; box-shadow: 0 0 0 2px #0d0714, 0 0 18px rgba(255, 225, 77, 0.12); }
+    .market .plat-head .sq { background: var(--yellow); box-shadow: 0 0 8px var(--yellow); }
+    .market-clock { color: var(--cyan); font-variant-numeric: tabular-nums; font-size: 12px; }
+    .market-status { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; padding: 10px 0 8px; }
+    .mstate { padding: 2px 8px; border: 1px solid var(--line); border-radius: 2px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; }
+    .mstate.open { color: #0d0714; background: var(--lime); border-color: var(--lime); }
+    .mstate.closed { color: var(--muted); }
+    .mstate.pre, .mstate.noon, .mstate.after { color: var(--yellow); border-color: #7a6a2a; }
+    .mcount { color: var(--pink-soft); font-size: 12px; font-weight: 700; }
+    .idx-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-bottom: 8px; }
+    .idx { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 8px 10px; border: 1px dashed var(--line); border-radius: 3px; background: rgba(18, 11, 33, 0.6); }
+    .idx-name { color: var(--muted); font-size: 12px; }
+    .idx-pct { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .idx-pct.up { color: var(--up); text-shadow: 0 0 6px rgba(255, 92, 122, 0.45); }
+    .idx-pct.down { color: var(--down); text-shadow: 0 0 6px rgba(107, 255, 158, 0.35); }
+    .idx-pct.flat { color: var(--muted); }
     .locked-box { padding: 26px 18px; text-align: center; }
     .locked-box p { color: var(--muted); font-size: 13px; line-height: 1.8; margin: 0 0 14px; }
     .locked-box a {
@@ -174,6 +194,21 @@
       </div>
     </section>
 
+    <section class="plat market" id="market-card">
+      <div class="plat-head">
+        <span class="sq"></span>
+        <span class="plat-name">交易时段 // MARKET</span>
+        <span class="market-clock" id="market-clock">--:--:--</span>
+      </div>
+      <div class="plat-body">
+        <div class="market-status">
+          <span class="mstate" id="mstate">—</span>
+          <span class="mcount" id="mcount">—</span>
+        </div>
+        <div class="idx-grid" id="idx-grid"></div>
+      </div>
+    </section>
+
     <div id="accounts"></div>
 
     <footer>
@@ -197,6 +232,8 @@
     document.getElementById('lock-btn').addEventListener('click', lockAndReturn);
 
     function showLocked() {
+      const mc = document.getElementById('market-card');
+      if (mc) mc.hidden = true;
       document.getElementById('accounts').innerHTML = `
         <section class="plat">
           <div class="plat-head"><span class="sq"></span><span class="plat-name">🔒 需要解锁</span></div>
@@ -338,22 +375,140 @@
       document.getElementById('accounts').innerHTML = cards || '<div class="plat"><div class="plat-body"><div class="empty">暂无账户</div></div></div>';
     }
 
+    // ---------- 交易时段 + 指数涨跌 ----------
+    const INDEX_DEFS = [
+      { code: '000001', sym: 'sh000001', name: '上证指数' },
+      { code: '399001', sym: 'sz399001', name: '深证成指' },
+      { code: '399006', sym: 'sz399006', name: '创业板指' },
+      { code: '000300', sym: 'sh000300', name: '沪深300' }
+    ];
+
+    function cnNow() {
+      const p = {};
+      try {
+        new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit',
+          hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, weekday: 'short'
+        }).formatToParts(new Date()).forEach(x => { p[x.type] = x.value; });
+      } catch (e) { /* ignore */ }
+      const hour = Number(p.hour || 0) % 24;
+      const dateStr = p.year ? `${p.year}-${p.month}-${p.day}` : new Date().toISOString().slice(0, 10);
+      const wdMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      let weekday = wdMap[p.weekday];
+      if (weekday === undefined) weekday = new Date(`${dateStr}T00:00:00+08:00`).getDay();
+      const mm = Number(p.minute || 0);
+      return { dateStr, hh: hour, mm, ss: Number(p.second || 0), minutes: hour * 60 + mm, weekday };
+    }
+
+    function marketStatus(now) {
+      if (now.weekday === 0 || now.weekday === 6) return { state: 'closed', label: '休市' };
+      const m = now.minutes;
+      if (m < 9 * 60 + 30) return { state: 'pre', label: '未开盘' };
+      if (m <= 11 * 60 + 30) return { state: 'open', label: '交易中' };
+      if (m < 13 * 60) return { state: 'noon', label: '午间休市' };
+      if (m <= 15 * 60) return { state: 'open', label: '交易中' };
+      return { state: 'after', label: '已收盘' };
+    }
+
+    function countdownText(now, st) {
+      if (st.state === 'closed') return '周末休市';
+      if (now.minutes > 15 * 60) return '已收盘，现在委托按下一交易日';
+      const left = 15 * 60 - now.minutes;
+      if (left <= 0) return '即将收盘（15:00）';
+      return `距 15:00 收盘还有 ${Math.floor(left / 60)} 小时 ${left % 60} 分`;
+    }
+
+    function updateClockUI(now) {
+      const pad = (n) => String(n).padStart(2, '0');
+      document.getElementById('market-clock').textContent = `${now.dateStr} ${pad(now.hh)}:${pad(now.mm)}:${pad(now.ss)}`;
+      const st = marketStatus(now);
+      const stateEl = document.getElementById('mstate');
+      stateEl.textContent = st.label;
+      stateEl.className = 'mstate ' + st.state;
+      document.getElementById('mcount').textContent = countdownText(now, st);
+    }
+
+    function pctClass(pct) {
+      if (!Number.isFinite(pct)) return 'flat';
+      if (pct > 0) return 'up';
+      if (pct < 0) return 'down';
+      return 'flat';
+    }
+    function fmtPct(pct) {
+      return (pct > 0 ? '+' : '') + pct.toFixed(2) + '%';
+    }
+
+    function loadIndexQuotes() {
+      return new Promise((resolve) => {
+        const tag = document.createElement('script');
+        tag.charset = 'gbk';
+        tag.src = 'https://qt.gtimg.cn/q=' + INDEX_DEFS.map(i => i.sym).join(',') + '&_=' + Date.now();
+        let done = false;
+        let timer = null;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          if (timer) clearTimeout(timer);
+          const out = {};
+          INDEX_DEFS.forEach(def => {
+            const raw = window['v_' + def.sym];
+            if (typeof raw !== 'string') return;
+            const p = raw.split('~');
+            const price = parseFloat(p[3]);
+            const pct = parseFloat(p[32]);
+            if (!Number.isFinite(price) || price <= 0 || !Number.isFinite(pct)) return;
+            out[def.code] = { name: def.name, price, pct };
+          });
+          if (tag.parentNode) tag.parentNode.removeChild(tag);
+          resolve(out);
+        };
+        tag.onload = finish;
+        tag.onerror = () => {
+          if (done) return;
+          done = true;
+          if (timer) clearTimeout(timer);
+          if (tag.parentNode) tag.parentNode.removeChild(tag);
+          resolve({});
+        };
+        timer = setTimeout(finish, 8000);
+        document.head.appendChild(tag);
+      });
+    }
+
+    function renderIdx(idx) {
+      document.getElementById('idx-grid').innerHTML = INDEX_DEFS.map(def => {
+        const q = idx ? idx[def.code] : null;
+        return `<div class="idx">
+          <span class="idx-name">${def.name}</span>
+          <span class="idx-pct ${q ? pctClass(q.pct) : 'flat'}">${q ? fmtPct(q.pct) : '—'}</span>
+        </div>`;
+      }).join('');
+    }
+
+    let idxQuotes = {};
+
     function refresh() {
       const allHoldings = accounts.flatMap(a => a.holdings || []);
       const btn = document.getElementById('refresh-btn');
       btn.disabled = true;
       btn.textContent = '刷新中…';
-      loadQuotes(allHoldings).then(q => {
+      Promise.all([loadQuotes(allHoldings), loadIndexQuotes()]).then(([q, iq]) => {
         render(q);
+        if (Object.keys(iq).length) idxQuotes = iq;
+        renderIdx(idxQuotes);
         btn.disabled = false;
         btn.textContent = '↻ 刷新行情';
       });
     }
     document.getElementById('refresh-btn').addEventListener('click', refresh);
 
-    // 先按快照价渲染，再拉取实时行情更新
+    // 先按快照价渲染，再拉取实时行情更新；之后每 30 秒自动刷新
     render({});
+    renderIdx({});
+    setInterval(() => updateClockUI(cnNow()), 1000);
+    updateClockUI(cnNow());
     refresh();
+    setInterval(refresh, 30000);
   </script>
 </body>
 </html>
