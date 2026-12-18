@@ -145,6 +145,41 @@
     .fee.warn { color: #ffb3c7; }
 
     .empty { color: var(--muted); font-size: 12px; padding: 12px 0 4px; }
+
+    /* 加密账户 */
+    .plat.secret {
+      border-color: #7b3fc4;
+      box-shadow: 0 0 0 2px #0d0714, 0 0 18px rgba(178, 60, 255, 0.35);
+    }
+    .plat.secret .plat-head { background: linear-gradient(90deg, #3a1a52, #1f1536); }
+    .secret-lock { padding: 14px 16px 16px; }
+    .secret-tip { color: var(--muted); font-size: 12px; line-height: 1.7; margin-bottom: 10px; }
+    .secret-form { display: flex; gap: 8px; flex-wrap: wrap; }
+    .secret-form input {
+      flex: 1 1 160px; min-width: 0; padding: 9px 10px;
+      background: #120b21; color: var(--text);
+      border: 2px solid var(--line); border-radius: 3px;
+      font: inherit; font-size: 14px; outline: none;
+    }
+    .secret-form input:focus { border-color: var(--pink); box-shadow: 0 0 10px rgba(255, 62, 165, 0.35); }
+    .secret-form button, .secret-actions button {
+      padding: 9px 16px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+      color: #fff; background: linear-gradient(90deg, var(--pink), #b23cff);
+      border: 2px solid var(--pink); border-radius: 3px;
+      text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.4);
+    }
+    .secret-form button:disabled { opacity: 0.55; cursor: wait; }
+    .secret-msg { margin-top: 8px; font-size: 12px; color: #ffb3c7; min-height: 18px; }
+    .sec-stock { padding: 10px 0; border-bottom: 1px dashed var(--line); }
+    .sec-stock:last-child { border-bottom: none; }
+    .sec-stock-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .sec-name { font-size: 13px; font-weight: 700; color: var(--text); }
+    .sec-val { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--cyan); white-space: nowrap; text-shadow: 0 0 6px rgba(63, 242, 255, 0.45); }
+    .sec-meta { color: var(--muted); font-size: 11px; margin-top: 4px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .sec-meta .live { color: var(--lime); }
+    .sec-note { color: var(--muted); font-size: 11px; line-height: 1.7; margin-top: 8px; }
+    .secret-actions { margin-top: 10px; text-align: right; }
+
     footer {
       color: var(--muted); font-size: 11px; text-align: center; margin-top: 22px; line-height: 1.9;
       letter-spacing: 0.04em;
@@ -175,6 +210,22 @@
     </section>
 
     <div id="platforms"></div>
+
+    <section class="plat secret" id="secret">
+      <div class="plat-head">
+        <span class="sq"></span>
+        <span class="plat-name">🔒 加密账户</span>
+        <span class="plat-total">LOCKED</span>
+      </div>
+      <div class="secret-lock" id="secret-lock">
+        <div class="secret-tip">受密码保护的持仓数据（AES-256 加密），输入密码后查看。</div>
+        <form class="secret-form" id="secret-form" autocomplete="off">
+          <input type="password" id="secret-pwd" placeholder="输入密码" autocomplete="off" aria-label="加密账户密码" />
+          <button type="submit" id="secret-btn">解锁</button>
+        </form>
+        <div class="secret-msg" id="secret-msg"></div>
+      </div>
+    </section>
 
     <footer>
       <span class="cursor">▶</span> data/trades.json · data/watchlist.json · <a href="https://github.com/Zekeriri/Quant-Pilot">SOURCE</a>
@@ -255,6 +306,180 @@
         </section>`;
       }).join('');
     }
+
+    // ---------- 加密账户（妈妈的账户） ----------
+    const secretEl = document.getElementById('secret');
+    const secretFormEl = document.getElementById('secret-form');
+    let secretBlob = null;
+    let secretPayload = null;
+
+    const escapeHtml = (s) => String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+
+    const b64ToBytes = (b64) => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+
+    async function decryptAccount(blob, password) {
+      const enc = new TextEncoder();
+      const baseKey = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
+      const key = await crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: b64ToBytes(blob.salt), iterations: blob.iterations, hash: blob.hash || 'SHA-256' },
+        baseKey,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['decrypt']
+      );
+      const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToBytes(blob.iv) }, key, b64ToBytes(blob.ciphertext));
+      return JSON.parse(new TextDecoder().decode(plain));
+    }
+
+    function quoteSymbol(code) {
+      if (!/^\d{6}$/.test(code)) return null;
+      if (/^[69]/.test(code)) return 'sh' + code;
+      if (/^[023]/.test(code)) return 'sz' + code;
+      if (/^[48]/.test(code)) return 'bj' + code;
+      return null;
+    }
+
+    function loadQuotes(holdings) {
+      return new Promise((resolve) => {
+        const syms = (holdings || []).filter(h => h.quote !== false).map(h => quoteSymbol(h.code)).filter(Boolean);
+        if (!syms.length) return resolve({});
+        const tag = document.createElement('script');
+        tag.charset = 'gbk';
+        tag.src = 'https://qt.gtimg.cn/q=' + syms.join(',') + '&_=' + Date.now();
+        let done = false;
+        let timer = null;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          if (timer) clearTimeout(timer);
+          const result = {};
+          syms.forEach(sym => {
+            const raw = window['v_' + sym];
+            if (typeof raw !== 'string') return;
+            const p = raw.split('~');
+            const price = parseFloat(p[3]);
+            if (!Number.isFinite(price) || price <= 0) return;
+            const t = p[30] || '';
+            const time = /^\d{14}$/.test(t)
+              ? `${t.slice(0, 4)}-${t.slice(4, 6)}-${t.slice(6, 8)} ${t.slice(8, 10)}:${t.slice(10, 12)}:${t.slice(12, 14)}`
+              : t;
+            result[sym] = { price, time };
+          });
+          if (tag.parentNode) tag.parentNode.removeChild(tag);
+          resolve(result);
+        };
+        tag.onload = finish;
+        tag.onerror = () => {
+          if (done) return;
+          done = true;
+          if (timer) clearTimeout(timer);
+          if (tag.parentNode) tag.parentNode.removeChild(tag);
+          resolve({});
+        };
+        timer = setTimeout(finish, 8000);
+        document.head.appendChild(tag);
+      });
+    }
+
+    function renderSecretLocked() {
+      secretEl.classList.remove('unlocked');
+      secretEl.innerHTML = `
+        <div class="plat-head">
+          <span class="sq"></span>
+          <span class="plat-name">🔒 加密账户</span>
+          <span class="plat-total">LOCKED</span>
+        </div>
+        <div class="secret-lock" id="secret-lock">
+          <div class="secret-tip">受密码保护的持仓数据（AES-256 加密），输入密码后查看。</div>
+          <form class="secret-form" id="secret-form" autocomplete="off">
+            <input type="password" id="secret-pwd" placeholder="输入密码" autocomplete="off" aria-label="加密账户密码" />
+            <button type="submit" id="secret-btn">解锁</button>
+          </form>
+          <div class="secret-msg" id="secret-msg"></div>
+        </div>`;
+      document.getElementById('secret-form').addEventListener('submit', handleUnlock);
+    }
+
+    function renderSecret(payload, quotes) {
+      const holdings = payload.holdings || [];
+      let total = 0;
+      let quoteTime = '';
+      const rows = holdings.map(h => {
+        const sym = quoteSymbol(h.code);
+        const q = sym && quotes ? quotes[sym] : null;
+        const price = q ? q.price : Number(h.price) || 0;
+        const shares = Number(h.shares) || 0;
+        const val = price * shares;
+        total += val;
+        const time = q && q.time ? q.time : '';
+        if (time && time > quoteTime) quoteTime = time;
+        return `<div class="sec-stock">
+          <div class="sec-stock-top">
+            <div class="sec-name">${escapeHtml(h.name)}<span class="fcode">${escapeHtml(h.code)}</span></div>
+            <div class="sec-val">¥${money(val)}</div>
+          </div>
+          <div class="sec-meta">
+            <span>${num(shares)} 股 × ${price.toFixed(2)}</span>
+            <span class="${q ? 'live' : ''}">${q ? '行情 ' + escapeHtml(time) : '快照价'}</span>
+          </div>
+        </div>`;
+      }).join('');
+
+      secretEl.classList.add('unlocked');
+      secretEl.innerHTML = `
+        <div class="plat-head">
+          <span class="sq"></span>
+          <span class="plat-name">🔓 ${escapeHtml(payload.name)} · ${escapeHtml(payload.broker)}</span>
+          <span class="plat-total">¥${money(total)}</span>
+        </div>
+        <div class="plat-body">
+          <div class="row"><span class="k">股票市值合计</span><span class="v">¥${money(total)}</span></div>
+          ${rows || '<div class="empty">暂无持仓</div>'}
+          <div class="sec-note">行情时间：${escapeHtml(quoteTime || '快照 ' + (payload.asOf || ''))}</div>
+          <div class="sec-note">${escapeHtml(payload.note || '')}</div>
+          <div class="secret-actions"><button type="button" id="secret-lock-btn">锁定</button></div>
+        </div>`;
+      document.getElementById('secret-lock-btn').addEventListener('click', () => {
+        secretPayload = null;
+        renderSecretLocked();
+      });
+    }
+
+    async function handleUnlock(ev) {
+      ev.preventDefault();
+      const input = document.getElementById('secret-pwd');
+      const btn = document.getElementById('secret-btn');
+      const msg = document.getElementById('secret-msg');
+      const pwd = input.value;
+      if (!pwd) { msg.textContent = '请输入密码'; return; }
+      if (!window.crypto || !crypto.subtle) {
+        msg.textContent = '当前环境不支持解密（需要 HTTPS 或 localhost）';
+        return;
+      }
+      btn.disabled = true;
+      msg.textContent = '解密中…';
+      try {
+        if (!secretBlob) {
+          const r = await fetch('data/mom-account.json', { cache: 'no-store' });
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          secretBlob = await r.json();
+        }
+        const payload = await decryptAccount(secretBlob, pwd);
+        secretPayload = payload;
+        renderSecret(payload, null);
+        loadQuotes(payload.holdings || []).then(q => {
+          if (secretPayload === payload && Object.keys(q).length) renderSecret(payload, q);
+        });
+      } catch (err) {
+        btn.disabled = false;
+        input.value = '';
+        msg.textContent = '密码错误，请重试';
+      }
+    }
+
+    secretFormEl.addEventListener('submit', handleUnlock);
 
     fetch('data/funds-data.json', { cache: 'no-store' })
       .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
