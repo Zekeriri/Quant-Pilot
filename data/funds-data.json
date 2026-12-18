@@ -1,11 +1,8 @@
 {
-  "updatedAt": "2026-12-18 12:43:00",
+  "updatedAt": "2026-12-18 12:44:13",
   "today": "2026-12-18",
   "source": "天天基金公开净值数据",
-  "reminder": {
-    "day": 15,
-    "text": "每月 15 日检查一次：先看两个平台的现金余额，再按下方「建议投入」把闲置现金转入基金。"
-  },
+  "reminder": null,
   "platforms": [
     {
       "id": "ant",
@@ -13,28 +10,15 @@
       "sample": false,
       "cash": {
         "label": "余额宝",
-        "balance": 0.0,
-        "pending": [
-          {
-            "label": "卖出天弘中证银行ETF联接C 13,106.07份",
-            "amount": 24811.1,
-            "arriveDate": "2026-12-18",
-            "to": "余额宝"
-          },
-          {
-            "label": "转换差额退回（华宝券商→天弘中证银行）",
-            "amount": 102.16,
-            "arriveDate": "2026-12-18",
-            "to": "余额宝"
-          }
-        ],
-        "pendingTotal": 24913.26,
-        "note": ""
+        "balance": 24913.26,
+        "pending": [],
+        "pendingTotal": 0,
+        "note": "估算：卖出天弘中证银行 24,811.10 + 转换差额退回 102.16（原余额宝为 0）"
       },
-      "totalPending": 24913.26,
+      "totalPending": 0,
       "totalAssets": 24913.26,
-      "targetInvestPct": 80.0,
-      "suggestedInvest": 0,
+      "targetInvestPct": null,
+      "suggestedInvest": null,
       "funds": [
         {
           "code": "007531",
@@ -368,22 +352,15 @@
       "sample": false,
       "cash": {
         "label": "活期+",
-        "balance": 1685.38,
-        "pending": [
-          {
-            "label": "取出易方达中证银行ETF联接(LOF)C 17,204.58份",
-            "amount": 29887.8,
-            "arriveDate": "2026-12-18",
-            "to": "活期+"
-          }
-        ],
-        "pendingTotal": 29887.8,
-        "note": ""
+        "balance": 31573.18,
+        "pending": [],
+        "pendingTotal": 0,
+        "note": "估算：原有 1,685.38 + 取出易方达中证银行 29,887.80"
       },
-      "totalPending": 29887.8,
+      "totalPending": 0,
       "totalAssets": 31573.18,
-      "targetInvestPct": 80.0,
-      "suggestedInvest": 1600,
+      "targetInvestPct": null,
+      "suggestedInvest": null,
       "funds": [
         {
           "code": "007531",
@@ -715,8 +692,8 @@
   "lots": [],
   "totals": {
     "totalValue": null,
-    "totalCash": 1685.38,
-    "totalPending": 54801.06,
+    "totalCash": 56486.44,
+    "totalPending": 0,
     "totalAssets": 56486.44,
     "totalCost": null,
     "totalProfit": null,
