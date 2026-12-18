@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 12:47:41",
+  "updatedAt": "2026-12-18 12:53:45",
   "today": "2026-12-18",
   "source": "天天基金公开净值数据",
   "reminder": null,
@@ -10,13 +10,13 @@
       "sample": false,
       "cash": {
         "label": "余额宝",
-        "balance": 12090.92,
+        "balance": 24913.26,
         "pending": [],
         "pendingTotal": 0,
-        "note": "估算：原有天弘中证银行份额卖出到账 11,988.76 + 转换差额退回 102.16"
+        "note": "估算：卖出原天弘中证银行 13,106.07 份到账 24,811.10 + 转换差额退回 102.16（原余额宝为 0）"
       },
       "totalPending": 0,
-      "totalAssets": 24913.26,
+      "totalAssets": 37735.6,
       "targetInvestPct": null,
       "suggestedInvest": null,
       "funds": [
@@ -189,7 +189,7 @@
               "nav": 1.8931,
               "navPending": false,
               "sample": false,
-              "note": "由 007531 华宝券商ETF联接C 转换转入（转出 9,844.24 份 ≈ 12,924.50）",
+              "note": "由 007531 华宝券商ETF联接C 转换转入（转出 9,844.24 份 × 1.3129 = 12,924.50，差额 102.16 退回余额宝）",
               "redeem": {
                 "buyDate": "2026-12-17",
                 "holdDays": 1,
@@ -385,13 +385,13 @@
       "sample": false,
       "cash": {
         "label": "活期+",
-        "balance": 7130.98,
+        "balance": 31573.18,
         "pending": [],
         "pendingTotal": 0,
-        "note": "估算：原有易方达中证银行份额取出到账 5,445.60 + 原活期+ 1,685.38"
+        "note": "估算：原有活期+ 1,685.38 + 取出原易方达中证银行 17,204.58 份到账 29,887.80"
       },
       "totalPending": 0,
-      "totalAssets": 31573.18,
+      "totalAssets": 56015.38,
       "targetInvestPct": null,
       "suggestedInvest": null,
       "funds": [
@@ -772,7 +772,7 @@
       "nav": 1.8931,
       "navPending": false,
       "sample": false,
-      "note": "由 007531 华宝券商ETF联接C 转换转入（转出 9,844.24 份 ≈ 12,924.50）",
+      "note": "由 007531 华宝券商ETF联接C 转换转入（转出 9,844.24 份 × 1.3129 = 12,924.50，差额 102.16 退回余额宝）",
       "redeem": {
         "buyDate": "2026-12-17",
         "holdDays": 1,
@@ -823,9 +823,9 @@
   ],
   "totals": {
     "totalValue": 37264.54,
-    "totalCash": 19221.9,
+    "totalCash": 56486.44,
     "totalPending": 0,
-    "totalAssets": 56486.44,
+    "totalAssets": 93750.98,
     "totalCost": 37264.54,
     "totalProfit": 0.0,
     "profitPct": 0.0
