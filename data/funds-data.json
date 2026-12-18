@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 13:58:22",
+  "updatedAt": "2026-12-18 14:14:33",
   "today": "2026-12-18",
   "source": "天天基金公开净值数据",
   "reminder": null,
@@ -786,6 +786,221 @@
       "totalCost": 26127.58,
       "totalProfit": 0.0,
       "profitPct": 0.0
+    },
+    {
+      "id": "citic",
+      "name": "中信证券",
+      "sample": false,
+      "cash": {
+        "label": "账户余额",
+        "balance": 90000.0,
+        "pending": [],
+        "pendingTotal": 0,
+        "note": "账户共 100,000；其中只有 50,000 可用于买基金（已买华宝券商 10,000，还可投 40,000）；另 50,000 不动用"
+      },
+      "totalPending": 0,
+      "totalAssets": 100000.0,
+      "targetInvestPct": null,
+      "suggestedInvest": null,
+      "funds": [
+        {
+          "code": "007531",
+          "name": "华宝券商ETF联接C",
+          "shareClass": "C",
+          "nav": 1.3129,
+          "accNav": 1.3129,
+          "navDate": "2026-12-17",
+          "changePct": -0.29,
+          "history": [
+            {
+              "date": "2026-11-20",
+              "nav": 1.3456,
+              "accNav": 1.3456,
+              "changePct": -0.38
+            },
+            {
+              "date": "2026-11-23",
+              "nav": 1.3472,
+              "accNav": 1.3472,
+              "changePct": 0.12
+            },
+            {
+              "date": "2026-11-24",
+              "nav": 1.3287,
+              "accNav": 1.3287,
+              "changePct": -1.37
+            },
+            {
+              "date": "2026-11-25",
+              "nav": 1.3086,
+              "accNav": 1.3086,
+              "changePct": -1.51
+            },
+            {
+              "date": "2026-11-26",
+              "nav": 1.2941,
+              "accNav": 1.2941,
+              "changePct": -1.11
+            },
+            {
+              "date": "2026-11-27",
+              "nav": 1.37,
+              "accNav": 1.37,
+              "changePct": 5.87
+            },
+            {
+              "date": "2026-11-30",
+              "nav": 1.3705,
+              "accNav": 1.3705,
+              "changePct": 0.04
+            },
+            {
+              "date": "2026-12-01",
+              "nav": 1.3492,
+              "accNav": 1.3492,
+              "changePct": -1.55
+            },
+            {
+              "date": "2026-12-02",
+              "nav": 1.3402,
+              "accNav": 1.3402,
+              "changePct": -0.67
+            },
+            {
+              "date": "2026-12-03",
+              "nav": 1.3394,
+              "accNav": 1.3394,
+              "changePct": -0.06
+            },
+            {
+              "date": "2026-12-04",
+              "nav": 1.3198,
+              "accNav": 1.3198,
+              "changePct": -1.46
+            },
+            {
+              "date": "2026-12-07",
+              "nav": 1.3184,
+              "accNav": 1.3184,
+              "changePct": -0.11
+            },
+            {
+              "date": "2026-12-08",
+              "nav": 1.3282,
+              "accNav": 1.3282,
+              "changePct": 0.74
+            },
+            {
+              "date": "2026-12-09",
+              "nav": 1.3235,
+              "accNav": 1.3235,
+              "changePct": -0.35
+            },
+            {
+              "date": "2026-12-10",
+              "nav": 1.3311,
+              "accNav": 1.3311,
+              "changePct": 0.57
+            },
+            {
+              "date": "2026-12-11",
+              "nav": 1.323,
+              "accNav": 1.323,
+              "changePct": -0.61
+            },
+            {
+              "date": "2026-12-14",
+              "nav": 1.3259,
+              "accNav": 1.3259,
+              "changePct": 0.22
+            },
+            {
+              "date": "2026-12-15",
+              "nav": 1.3205,
+              "accNav": 1.3205,
+              "changePct": -0.41
+            },
+            {
+              "date": "2026-12-16",
+              "nav": 1.3167,
+              "accNav": 1.3167,
+              "changePct": -0.29
+            },
+            {
+              "date": "2026-12-17",
+              "nav": 1.3129,
+              "accNav": 1.3129,
+              "changePct": -0.29
+            }
+          ],
+          "redeemRules": [
+            {
+              "period": "小于7天",
+              "rate": 1.5,
+              "minDays": 0,
+              "maxDays": 6
+            },
+            {
+              "period": "大于等于7天",
+              "rate": 0.0,
+              "minDays": 7,
+              "maxDays": null
+            }
+          ],
+          "salesServiceRate": 0.4,
+          "shares": 7616.73,
+          "cost": 1.3129,
+          "marketValue": 10000.0,
+          "costValue": 10000.0,
+          "profit": 0.0,
+          "profitPct": 0.0,
+          "redeem": null,
+          "lots": [
+            {
+              "platform": "citic",
+              "platformName": "中信证券",
+              "code": "007531",
+              "name": "华宝券商ETF联接C",
+              "shareClass": "C",
+              "tradeId": "buy-citic-20261218",
+              "tradeDate": "2026-12-18",
+              "tradeTime": "14:13",
+              "effectiveDate": "2026-12-18",
+              "confirmDate": "2026-12-21",
+              "amount": 10000.0,
+              "shares": 7616.73,
+              "nav": 1.3129,
+              "navPending": true,
+              "sample": false,
+              "note": "中信证券买入 华宝券商ETF联接C（第一批，计划总投入 5 万）",
+              "redeem": {
+                "buyDate": "2026-12-18",
+                "holdDays": 0,
+                "feeNow": 1.5,
+                "freeAtDays": 7,
+                "freeInDays": 7,
+                "freeDate": "2026-12-25",
+                "nextTier": {
+                  "days": 7,
+                  "rate": 0.0,
+                  "inDays": 7,
+                  "date": "2026-12-25"
+                }
+              }
+            }
+          ],
+          "freeShares": 0,
+          "lockedShares": 7616.73,
+          "lockedFreeDate": "2026-12-25",
+          "freeValue": 0.0,
+          "positionSource": "trades",
+          "sample": false
+        }
+      ],
+      "totalValue": 10000.0,
+      "totalCost": 10000.0,
+      "totalProfit": 0.0,
+      "profitPct": 0.0
     }
   ],
   "lots": [
@@ -884,14 +1099,46 @@
           "date": "2026-12-25"
         }
       }
+    },
+    {
+      "platform": "citic",
+      "platformName": "中信证券",
+      "code": "007531",
+      "name": "华宝券商ETF联接C",
+      "shareClass": "C",
+      "tradeId": "buy-citic-20261218",
+      "tradeDate": "2026-12-18",
+      "tradeTime": "14:13",
+      "effectiveDate": "2026-12-18",
+      "confirmDate": "2026-12-21",
+      "amount": 10000.0,
+      "shares": 7616.73,
+      "nav": 1.3129,
+      "navPending": true,
+      "sample": false,
+      "note": "中信证券买入 华宝券商ETF联接C（第一批，计划总投入 5 万）",
+      "redeem": {
+        "buyDate": "2026-12-18",
+        "holdDays": 0,
+        "feeNow": 1.5,
+        "freeAtDays": 7,
+        "freeInDays": 7,
+        "freeDate": "2026-12-25",
+        "nextTier": {
+          "days": 7,
+          "rate": 0.0,
+          "inDays": 7,
+          "date": "2026-12-25"
+        }
+      }
     }
   ],
   "totals": {
-    "totalValue": 38949.92,
-    "totalCash": 54801.06,
+    "totalValue": 48949.92,
+    "totalCash": 144801.06,
     "totalPending": 0,
-    "totalAssets": 93750.98,
-    "totalCost": 38949.92,
+    "totalAssets": 193750.98,
+    "totalCost": 48949.92,
     "totalProfit": 0.0,
     "profitPct": 0.0
   }
