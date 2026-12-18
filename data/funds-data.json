@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 02:32:08",
+  "updatedAt": "2026-12-18 12:35:23",
   "today": "2026-12-18",
   "source": "天天基金公开净值数据",
   "reminder": {
@@ -10,214 +10,16 @@
     {
       "id": "ant",
       "name": "蚂蚁财富",
-      "sample": true,
+      "sample": false,
       "cash": {
         "label": "余额宝",
-        "balance": 5000.0
+        "balance": 24913.26,
+        "note": "原余额宝为 0；12-17 卖出天弘中证银行 24,811.10 预计今日到账 + 转换退回 102.16 待退回余额宝"
       },
-      "totalAssets": 23437.5,
+      "totalAssets": 24913.26,
       "targetInvestPct": 80.0,
-      "suggestedInvest": 300,
+      "suggestedInvest": 19900,
       "funds": [
-        {
-          "code": "004253",
-          "name": "国泰黄金ETF联接C",
-          "shareClass": "C",
-          "nav": 2.7999,
-          "accNav": 2.7999,
-          "navDate": "2026-12-17",
-          "changePct": 0.16,
-          "history": [
-            {
-              "date": "2026-11-20",
-              "nav": 2.6881,
-              "accNav": 2.6881,
-              "changePct": -4.67
-            },
-            {
-              "date": "2026-11-23",
-              "nav": 2.745,
-              "accNav": 2.745,
-              "changePct": 2.12
-            },
-            {
-              "date": "2026-11-24",
-              "nav": 2.7345,
-              "accNav": 2.7345,
-              "changePct": -0.38
-            },
-            {
-              "date": "2026-11-25",
-              "nav": 2.6628,
-              "accNav": 2.6628,
-              "changePct": -2.62
-            },
-            {
-              "date": "2026-11-26",
-              "nav": 2.691,
-              "accNav": 2.691,
-              "changePct": 1.06
-            },
-            {
-              "date": "2026-11-27",
-              "nav": 2.7537,
-              "accNav": 2.7537,
-              "changePct": 2.33
-            },
-            {
-              "date": "2026-11-30",
-              "nav": 2.7584,
-              "accNav": 2.7584,
-              "changePct": 0.17
-            },
-            {
-              "date": "2026-12-01",
-              "nav": 2.7402,
-              "accNav": 2.7402,
-              "changePct": -0.66
-            },
-            {
-              "date": "2026-12-02",
-              "nav": 2.7188,
-              "accNav": 2.7188,
-              "changePct": -0.78
-            },
-            {
-              "date": "2026-12-03",
-              "nav": 2.7616,
-              "accNav": 2.7616,
-              "changePct": 1.57
-            },
-            {
-              "date": "2026-12-04",
-              "nav": 2.752,
-              "accNav": 2.752,
-              "changePct": -0.35
-            },
-            {
-              "date": "2026-12-07",
-              "nav": 2.8378,
-              "accNav": 2.8378,
-              "changePct": 3.12
-            },
-            {
-              "date": "2026-12-08",
-              "nav": 2.8549,
-              "accNav": 2.8549,
-              "changePct": 0.6
-            },
-            {
-              "date": "2026-12-09",
-              "nav": 2.8367,
-              "accNav": 2.8367,
-              "changePct": -0.64
-            },
-            {
-              "date": "2026-12-10",
-              "nav": 2.8493,
-              "accNav": 2.8493,
-              "changePct": 0.44
-            },
-            {
-              "date": "2026-12-11",
-              "nav": 2.7759,
-              "accNav": 2.7759,
-              "changePct": -2.58
-            },
-            {
-              "date": "2026-12-14",
-              "nav": 2.8017,
-              "accNav": 2.8017,
-              "changePct": 0.93
-            },
-            {
-              "date": "2026-12-15",
-              "nav": 2.8039,
-              "accNav": 2.8039,
-              "changePct": 0.08
-            },
-            {
-              "date": "2026-12-16",
-              "nav": 2.7955,
-              "accNav": 2.7955,
-              "changePct": -0.3
-            },
-            {
-              "date": "2026-12-17",
-              "nav": 2.7999,
-              "accNav": 2.7999,
-              "changePct": 0.16
-            }
-          ],
-          "redeemRules": [
-            {
-              "period": "小于7天",
-              "rate": 1.5,
-              "minDays": 0,
-              "maxDays": 6
-            },
-            {
-              "period": "大于等于7天，小于30天",
-              "rate": 0.1,
-              "minDays": 7,
-              "maxDays": 29
-            },
-            {
-              "period": "大于等于30天",
-              "rate": 0.0,
-              "minDays": 30,
-              "maxDays": null
-            }
-          ],
-          "salesServiceRate": 0.35,
-          "shares": 3000.0,
-          "cost": 2.75,
-          "marketValue": 8399.7,
-          "costValue": 8250.0,
-          "profit": 149.7,
-          "profitPct": 1.81,
-          "redeem": null,
-          "lots": [
-            {
-              "platform": "ant",
-              "platformName": "蚂蚁财富",
-              "code": "004253",
-              "name": "国泰黄金ETF联接C",
-              "shareClass": "C",
-              "tradeId": "s1",
-              "tradeDate": "2026-12-14",
-              "tradeTime": "14:30",
-              "effectiveDate": "2026-12-14",
-              "confirmDate": "2026-12-15",
-              "amount": 8250.0,
-              "shares": 3000.0,
-              "nav": 2.8017,
-              "navPending": false,
-              "sample": true,
-              "note": "",
-              "redeem": {
-                "buyDate": "2026-12-14",
-                "holdDays": 4,
-                "feeNow": 1.5,
-                "freeAtDays": 30,
-                "freeInDays": 26,
-                "freeDate": "2027-01-13",
-                "nextTier": {
-                  "days": 7,
-                  "rate": 0.1,
-                  "inDays": 3,
-                  "date": "2026-12-21"
-                }
-              }
-            }
-          ],
-          "freeShares": 0,
-          "lockedShares": 3000.0,
-          "lockedFreeDate": "2027-01-13",
-          "freeValue": 0.0,
-          "positionSource": "trades",
-          "sample": true
-        },
         {
           "code": "007531",
           "name": "华宝券商ETF联接C",
@@ -363,80 +165,20 @@
             }
           ],
           "salesServiceRate": 0.4,
-          "shares": 4761.67,
-          "cost": 1.4029,
-          "marketValue": 6251.6,
-          "costValue": 6680.0,
-          "profit": -428.4,
-          "profitPct": -6.42,
+          "shares": null,
+          "cost": null,
+          "marketValue": null,
+          "costValue": null,
+          "profit": null,
+          "profitPct": null,
           "redeem": null,
-          "lots": [
-            {
-              "platform": "ant",
-              "platformName": "蚂蚁财富",
-              "code": "007531",
-              "name": "华宝券商ETF联接C",
-              "shareClass": "C",
-              "tradeId": "s2",
-              "tradeDate": "2026-12-08",
-              "tradeTime": "14:30",
-              "effectiveDate": "2026-12-08",
-              "confirmDate": "2026-12-09",
-              "amount": 5680.0,
-              "shares": 4000.0,
-              "nav": 1.3282,
-              "navPending": false,
-              "sample": true,
-              "note": "",
-              "redeem": {
-                "buyDate": "2026-12-08",
-                "holdDays": 10,
-                "feeNow": 0.0,
-                "freeAtDays": 7,
-                "freeInDays": 0,
-                "freeDate": "2026-12-15",
-                "nextTier": null
-              }
-            },
-            {
-              "platform": "ant",
-              "platformName": "蚂蚁财富",
-              "code": "007531",
-              "name": "华宝券商ETF联接C",
-              "shareClass": "C",
-              "tradeId": "s4",
-              "tradeDate": "2026-12-17",
-              "tradeTime": "14:30",
-              "effectiveDate": "2026-12-17",
-              "confirmDate": "2026-12-18",
-              "amount": 1000.0,
-              "shares": 761.67,
-              "nav": 1.3129,
-              "navPending": false,
-              "sample": true,
-              "note": "",
-              "redeem": {
-                "buyDate": "2026-12-17",
-                "holdDays": 1,
-                "feeNow": 1.5,
-                "freeAtDays": 7,
-                "freeInDays": 6,
-                "freeDate": "2026-12-24",
-                "nextTier": {
-                  "days": 7,
-                  "rate": 0.0,
-                  "inDays": 6,
-                  "date": "2026-12-24"
-                }
-              }
-            }
-          ],
-          "freeShares": 4000.0,
-          "lockedShares": 761.67,
-          "lockedFreeDate": "2026-12-24",
-          "freeValue": 5251.6,
-          "positionSource": "trades",
-          "sample": true
+          "lots": [],
+          "freeShares": null,
+          "lockedShares": null,
+          "lockedFreeDate": null,
+          "freeValue": null,
+          "positionSource": "watchlist",
+          "sample": false
         },
         {
           "code": "001595",
@@ -583,71 +325,39 @@
             }
           ],
           "salesServiceRate": 0.2,
-          "shares": 2000.0,
-          "cost": 1.72,
-          "marketValue": 3786.2,
-          "costValue": 3440.0,
-          "profit": 346.2,
-          "profitPct": 10.06,
+          "shares": null,
+          "cost": null,
+          "marketValue": null,
+          "costValue": null,
+          "profit": null,
+          "profitPct": null,
           "redeem": null,
-          "lots": [
-            {
-              "platform": "ant",
-              "platformName": "蚂蚁财富",
-              "code": "001595",
-              "name": "天弘中证银行ETF联接C",
-              "shareClass": "C",
-              "tradeId": "s3",
-              "tradeDate": "2026-12-15",
-              "tradeTime": "14:30",
-              "effectiveDate": "2026-12-15",
-              "confirmDate": "2026-12-16",
-              "amount": 3440.0,
-              "shares": 2000.0,
-              "nav": 1.8985,
-              "navPending": false,
-              "sample": true,
-              "note": "",
-              "redeem": {
-                "buyDate": "2026-12-15",
-                "holdDays": 3,
-                "feeNow": 1.5,
-                "freeAtDays": 7,
-                "freeInDays": 4,
-                "freeDate": "2026-12-22",
-                "nextTier": {
-                  "days": 7,
-                  "rate": 0.0,
-                  "inDays": 4,
-                  "date": "2026-12-22"
-                }
-              }
-            }
-          ],
-          "freeShares": 0,
-          "lockedShares": 2000.0,
-          "lockedFreeDate": "2026-12-22",
-          "freeValue": 0.0,
-          "positionSource": "trades",
-          "sample": true
+          "lots": [],
+          "freeShares": null,
+          "lockedShares": null,
+          "lockedFreeDate": null,
+          "freeValue": null,
+          "positionSource": "watchlist",
+          "sample": false
         }
       ],
-      "totalValue": 18437.5,
-      "totalCost": 18370.0,
-      "totalProfit": 67.5,
-      "profitPct": 0.37
+      "totalValue": null,
+      "totalCost": null,
+      "totalProfit": null,
+      "profitPct": null
     },
     {
       "id": "tencent",
       "name": "腾讯理财通",
-      "sample": true,
+      "sample": false,
       "cash": {
-        "label": "理财通余额",
-        "balance": 3000.0
+        "label": "活期+",
+        "balance": 31573.18,
+        "note": "原有活期+ 1,685.38 + 12-17 取出易方达中证银行 29,887.80 预计今日 24:00 前到账"
       },
-      "totalAssets": 13038.9,
+      "totalAssets": 31573.18,
       "targetInvestPct": 80.0,
-      "suggestedInvest": 300,
+      "suggestedInvest": 25200,
       "funds": [
         {
           "code": "007531",
@@ -794,48 +504,20 @@
             }
           ],
           "salesServiceRate": 0.4,
-          "shares": 5000.0,
-          "cost": 1.55,
-          "marketValue": 6564.5,
-          "costValue": 7750.0,
-          "profit": -1185.5,
-          "profitPct": -15.3,
+          "shares": null,
+          "cost": null,
+          "marketValue": null,
+          "costValue": null,
+          "profit": null,
+          "profitPct": null,
           "redeem": null,
-          "lots": [
-            {
-              "platform": "tencent",
-              "platformName": "腾讯理财通",
-              "code": "007531",
-              "name": "华宝券商ETF联接C",
-              "shareClass": "C",
-              "tradeId": "s5",
-              "tradeDate": "2026-12-01",
-              "tradeTime": "14:30",
-              "effectiveDate": "2026-12-01",
-              "confirmDate": "2026-12-02",
-              "amount": 7750.0,
-              "shares": 5000.0,
-              "nav": 1.3492,
-              "navPending": false,
-              "sample": true,
-              "note": "",
-              "redeem": {
-                "buyDate": "2026-12-01",
-                "holdDays": 17,
-                "feeNow": 0.0,
-                "freeAtDays": 7,
-                "freeInDays": 0,
-                "freeDate": "2026-12-08",
-                "nextTier": null
-              }
-            }
-          ],
-          "freeShares": 5000.0,
-          "lockedShares": 0.0,
+          "lots": [],
+          "freeShares": null,
+          "lockedShares": null,
           "lockedFreeDate": null,
-          "freeValue": 6564.5,
-          "positionSource": "trades",
-          "sample": true
+          "freeValue": null,
+          "positionSource": "watchlist",
+          "sample": false
         },
         {
           "code": "009860",
@@ -982,241 +664,35 @@
             }
           ],
           "salesServiceRate": 0.3,
-          "shares": 2000.0,
-          "cost": 1.5,
-          "marketValue": 3474.4,
-          "costValue": 3000.0,
-          "profit": 474.4,
-          "profitPct": 15.81,
+          "shares": null,
+          "cost": null,
+          "marketValue": null,
+          "costValue": null,
+          "profit": null,
+          "profitPct": null,
           "redeem": null,
-          "lots": [
-            {
-              "platform": "tencent",
-              "platformName": "腾讯理财通",
-              "code": "009860",
-              "name": "易方达中证银行ETF联接(LOF)C",
-              "shareClass": "C",
-              "tradeId": "s6",
-              "tradeDate": "2026-12-11",
-              "tradeTime": "14:30",
-              "effectiveDate": "2026-12-11",
-              "confirmDate": "2026-12-14",
-              "amount": 3000.0,
-              "shares": 2000.0,
-              "nav": 1.7607,
-              "navPending": false,
-              "sample": true,
-              "note": "",
-              "redeem": {
-                "buyDate": "2026-12-11",
-                "holdDays": 7,
-                "feeNow": 0.0,
-                "freeAtDays": 7,
-                "freeInDays": 0,
-                "freeDate": "2026-12-18",
-                "nextTier": null
-              }
-            }
-          ],
-          "freeShares": 2000.0,
-          "lockedShares": 0.0,
+          "lots": [],
+          "freeShares": null,
+          "lockedShares": null,
           "lockedFreeDate": null,
-          "freeValue": 3474.4,
-          "positionSource": "trades",
-          "sample": true
+          "freeValue": null,
+          "positionSource": "watchlist",
+          "sample": false
         }
       ],
-      "totalValue": 10038.9,
-      "totalCost": 10750.0,
-      "totalProfit": -711.1,
-      "profitPct": -6.61
+      "totalValue": null,
+      "totalCost": null,
+      "totalProfit": null,
+      "profitPct": null
     }
   ],
-  "lots": [
-    {
-      "platform": "ant",
-      "platformName": "蚂蚁财富",
-      "code": "001595",
-      "name": "天弘中证银行ETF联接C",
-      "shareClass": "C",
-      "tradeId": "s3",
-      "tradeDate": "2026-12-15",
-      "tradeTime": "14:30",
-      "effectiveDate": "2026-12-15",
-      "confirmDate": "2026-12-16",
-      "amount": 3440.0,
-      "shares": 2000.0,
-      "nav": 1.8985,
-      "navPending": false,
-      "sample": true,
-      "note": "",
-      "redeem": {
-        "buyDate": "2026-12-15",
-        "holdDays": 3,
-        "feeNow": 1.5,
-        "freeAtDays": 7,
-        "freeInDays": 4,
-        "freeDate": "2026-12-22",
-        "nextTier": {
-          "days": 7,
-          "rate": 0.0,
-          "inDays": 4,
-          "date": "2026-12-22"
-        }
-      }
-    },
-    {
-      "platform": "ant",
-      "platformName": "蚂蚁财富",
-      "code": "007531",
-      "name": "华宝券商ETF联接C",
-      "shareClass": "C",
-      "tradeId": "s4",
-      "tradeDate": "2026-12-17",
-      "tradeTime": "14:30",
-      "effectiveDate": "2026-12-17",
-      "confirmDate": "2026-12-18",
-      "amount": 1000.0,
-      "shares": 761.67,
-      "nav": 1.3129,
-      "navPending": false,
-      "sample": true,
-      "note": "",
-      "redeem": {
-        "buyDate": "2026-12-17",
-        "holdDays": 1,
-        "feeNow": 1.5,
-        "freeAtDays": 7,
-        "freeInDays": 6,
-        "freeDate": "2026-12-24",
-        "nextTier": {
-          "days": 7,
-          "rate": 0.0,
-          "inDays": 6,
-          "date": "2026-12-24"
-        }
-      }
-    },
-    {
-      "platform": "ant",
-      "platformName": "蚂蚁财富",
-      "code": "004253",
-      "name": "国泰黄金ETF联接C",
-      "shareClass": "C",
-      "tradeId": "s1",
-      "tradeDate": "2026-12-14",
-      "tradeTime": "14:30",
-      "effectiveDate": "2026-12-14",
-      "confirmDate": "2026-12-15",
-      "amount": 8250.0,
-      "shares": 3000.0,
-      "nav": 2.8017,
-      "navPending": false,
-      "sample": true,
-      "note": "",
-      "redeem": {
-        "buyDate": "2026-12-14",
-        "holdDays": 4,
-        "feeNow": 1.5,
-        "freeAtDays": 30,
-        "freeInDays": 26,
-        "freeDate": "2027-01-13",
-        "nextTier": {
-          "days": 7,
-          "rate": 0.1,
-          "inDays": 3,
-          "date": "2026-12-21"
-        }
-      }
-    },
-    {
-      "platform": "tencent",
-      "platformName": "腾讯理财通",
-      "code": "007531",
-      "name": "华宝券商ETF联接C",
-      "shareClass": "C",
-      "tradeId": "s5",
-      "tradeDate": "2026-12-01",
-      "tradeTime": "14:30",
-      "effectiveDate": "2026-12-01",
-      "confirmDate": "2026-12-02",
-      "amount": 7750.0,
-      "shares": 5000.0,
-      "nav": 1.3492,
-      "navPending": false,
-      "sample": true,
-      "note": "",
-      "redeem": {
-        "buyDate": "2026-12-01",
-        "holdDays": 17,
-        "feeNow": 0.0,
-        "freeAtDays": 7,
-        "freeInDays": 0,
-        "freeDate": "2026-12-08",
-        "nextTier": null
-      }
-    },
-    {
-      "platform": "ant",
-      "platformName": "蚂蚁财富",
-      "code": "007531",
-      "name": "华宝券商ETF联接C",
-      "shareClass": "C",
-      "tradeId": "s2",
-      "tradeDate": "2026-12-08",
-      "tradeTime": "14:30",
-      "effectiveDate": "2026-12-08",
-      "confirmDate": "2026-12-09",
-      "amount": 5680.0,
-      "shares": 4000.0,
-      "nav": 1.3282,
-      "navPending": false,
-      "sample": true,
-      "note": "",
-      "redeem": {
-        "buyDate": "2026-12-08",
-        "holdDays": 10,
-        "feeNow": 0.0,
-        "freeAtDays": 7,
-        "freeInDays": 0,
-        "freeDate": "2026-12-15",
-        "nextTier": null
-      }
-    },
-    {
-      "platform": "tencent",
-      "platformName": "腾讯理财通",
-      "code": "009860",
-      "name": "易方达中证银行ETF联接(LOF)C",
-      "shareClass": "C",
-      "tradeId": "s6",
-      "tradeDate": "2026-12-11",
-      "tradeTime": "14:30",
-      "effectiveDate": "2026-12-11",
-      "confirmDate": "2026-12-14",
-      "amount": 3000.0,
-      "shares": 2000.0,
-      "nav": 1.7607,
-      "navPending": false,
-      "sample": true,
-      "note": "",
-      "redeem": {
-        "buyDate": "2026-12-11",
-        "holdDays": 7,
-        "feeNow": 0.0,
-        "freeAtDays": 7,
-        "freeInDays": 0,
-        "freeDate": "2026-12-18",
-        "nextTier": null
-      }
-    }
-  ],
+  "lots": [],
   "totals": {
-    "totalValue": 28476.4,
-    "totalCash": 8000.0,
-    "totalAssets": 36476.4,
-    "totalCost": 29120.0,
-    "totalProfit": -643.6,
-    "profitPct": -2.21
+    "totalValue": null,
+    "totalCash": 56486.44,
+    "totalAssets": 56486.44,
+    "totalCost": null,
+    "totalProfit": null,
+    "profitPct": null
   }
 }

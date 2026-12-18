@@ -424,7 +424,7 @@
               <span class="bar-cash" style="width:${cashPct}%"></span>
             </span>
             <span>基金 ${fundPct}% · 现金 ${cashPct}%</span>
-          </div>`;
+          </div>${p.cash && p.cash.note ? `<div class="small" style="margin: -6px 0 14px 2px">※ ${p.cash.note}</div>` : ''}`;
 
         const dotCls = p.id === 'tencent' ? 'dot tencent' : 'dot';
         const list = funds.length ? funds.map(fundCard).join('') : `<div class="empty">该平台暂无基金，请在 <code>watchlist.json</code> 中添加。</div>`;

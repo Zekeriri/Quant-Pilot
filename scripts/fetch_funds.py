@@ -505,6 +505,7 @@ def build_platform(platform, cache, platform_trades, today):
     cash_cfg = platform.get("cash") or {}
     cash_balance = parse_optional_number(cash_cfg.get("balance"))
     cash_label = cash_cfg.get("label") or "现金"
+    cash_note = cash_cfg.get("note") or ""
     fund_value = round(total_value, 2) if has_positions else 0.0
     total_assets = round(fund_value + (cash_balance or 0.0), 2)
 
@@ -521,7 +522,7 @@ def build_platform(platform, cache, platform_trades, today):
         "id": platform_id,
         "name": platform_name,
         "sample": bool(platform.get("sample")),
-        "cash": {"label": cash_label, "balance": round(cash_balance, 2) if cash_balance is not None else None},
+        "cash": {"label": cash_label, "balance": round(cash_balance, 2) if cash_balance is not None else None, "note": cash_note},
         "totalAssets": total_assets,
         "targetInvestPct": target_pct,
         "suggestedInvest": suggested_invest,
