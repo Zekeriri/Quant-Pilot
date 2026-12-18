@@ -248,12 +248,12 @@
 </head>
 <body>
   <div class="mom-entry" id="mom-entry">
-    <button type="button" class="mom-btn" id="mom-btn">🔒 妈妈的账户</button>
+    <button type="button" class="mom-btn" id="mom-btn">🔒 资产账户</button>
   </div>
   <div class="mom-overlay" id="mom-overlay" hidden>
     <div class="mom-dialog" role="dialog" aria-modal="true" aria-labelledby="mom-dialog-title">
       <div class="mom-dialog-head">
-        <span id="mom-dialog-title">🔒 妈妈的账户</span>
+        <span id="mom-dialog-title">🔒 资产账户</span>
         <span class="spacer"></span>
         <button type="button" class="mom-close" id="mom-close" aria-label="关闭">×</button>
       </div>
@@ -383,7 +383,7 @@
       }).join('');
     }
 
-    // ---------- 加密账户（妈妈的账户）：右上角入口 -> 弹窗输密码 -> 进入 mom.html ----------
+    // ---------- 加密账户（资产账户）：右上角入口 -> 弹窗输密码 -> 进入 mom.html ----------
     const secretFormEl = document.getElementById('secret-form');
     const momBtn = document.getElementById('mom-btn');
     const momOverlay = document.getElementById('mom-overlay');
