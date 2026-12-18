@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 14:14:33",
+  "updatedAt": "2026-12-18 14:15:48",
   "today": "2026-12-18",
   "source": "天天基金公开净值数据",
   "reminder": null,
@@ -793,13 +793,13 @@
       "sample": false,
       "cash": {
         "label": "账户余额",
-        "balance": 90000.0,
+        "balance": 40000.0,
         "pending": [],
         "pendingTotal": 0,
-        "note": "账户共 100,000；其中只有 50,000 可用于买基金（已买华宝券商 10,000，还可投 40,000）；另 50,000 不动用"
+        "note": "只按可用的 50,000 计入：买入华宝券商 10,000 后剩余 40,000（另 50,000 不动用、不计入）"
       },
       "totalPending": 0,
-      "totalAssets": 100000.0,
+      "totalAssets": 50000.0,
       "targetInvestPct": null,
       "suggestedInvest": null,
       "funds": [
@@ -1135,9 +1135,9 @@
   ],
   "totals": {
     "totalValue": 48949.92,
-    "totalCash": 144801.06,
+    "totalCash": 94801.06,
     "totalPending": 0,
-    "totalAssets": 193750.98,
+    "totalAssets": 143750.98,
     "totalCost": 48949.92,
     "totalProfit": 0.0,
     "profitPct": 0.0
