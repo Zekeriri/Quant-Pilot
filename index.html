@@ -26,7 +26,7 @@
       min-height: 100vh;
       color: var(--text);
       font-family: "Courier New", "Zpix", "SimSun", "Microsoft YaHei", monospace;
-      padding: 26px 14px 40px;
+      padding: 54px 14px 40px;
       background-color: var(--bg);
       background-image:
         repeating-linear-gradient(0deg, rgba(255, 62, 165, 0.05) 0 1px, transparent 1px 3px),
@@ -152,18 +152,51 @@
       box-shadow: 0 0 0 2px #0d0714, 0 0 18px rgba(178, 60, 255, 0.35);
     }
     .plat.secret .plat-head { background: linear-gradient(90deg, #3a1a52, #1f1536); }
-    .secret-lock { padding: 14px 16px 16px; }
-    .secret-tip { color: var(--muted); font-size: 12px; line-height: 1.7; margin-bottom: 10px; }
+    .plat.secret[hidden] { display: none; }
+    .secret-actions button {
+      padding: 7px 14px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+      color: #fff; background: linear-gradient(90deg, var(--pink), #b23cff);
+      border: 2px solid var(--pink); border-radius: 3px;
+      text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.4);
+    }
+    /* 右上角入口 */
+    .mom-entry {
+      position: fixed; top: 12px; right: 12px; z-index: 200;
+      font-family: inherit;
+    }
+    .mom-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 11px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+      color: #fff; background: linear-gradient(90deg, #3a1a52, #1f1536);
+      border: 2px solid #7b3fc4; border-radius: 3px;
+      box-shadow: 0 0 12px rgba(178, 60, 255, 0.4);
+      letter-spacing: 0.04em;
+    }
+    .mom-btn:hover, .mom-btn[aria-expanded="true"] { border-color: var(--pink); box-shadow: 0 0 14px rgba(255, 62, 165, 0.5); }
+    .mom-pop {
+      position: absolute; top: calc(100% + 8px); right: 0; width: min(280px, calc(100vw - 24px));
+      padding: 12px;
+      background: rgba(23, 16, 42, 0.98);
+      border: 2px solid #7b3fc4; border-radius: 4px;
+      box-shadow: 0 0 0 2px #0d0714, 0 0 22px rgba(178, 60, 255, 0.45);
+    }
+    .mom-pop[hidden] { display: none; }
     .secret-form { display: flex; gap: 8px; flex-wrap: wrap; }
     .secret-form input {
-      flex: 1 1 160px; min-width: 0; padding: 9px 10px;
+      flex: 1 1 140px; min-width: 0; padding: 9px 10px;
       background: #120b21; color: var(--text);
       border: 2px solid var(--line); border-radius: 3px;
       font: inherit; font-size: 14px; outline: none;
     }
+    /* 用圆点遮挡内容：既能正常调用中文输入法，又看不出输入的是中文 */
+    .secret-form input.masked {
+      -webkit-text-security: disc;
+      text-security: disc;
+    }
+    .secret-form input::placeholder { -webkit-text-security: none; text-security: none; color: var(--muted); }
     .secret-form input:focus { border-color: var(--pink); box-shadow: 0 0 10px rgba(255, 62, 165, 0.35); }
-    .secret-form button, .secret-actions button {
-      padding: 9px 16px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+    .secret-form button {
+      padding: 9px 14px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
       color: #fff; background: linear-gradient(90deg, var(--pink), #b23cff);
       border: 2px solid var(--pink); border-radius: 3px;
       text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.4);
@@ -190,6 +223,16 @@
   </style>
 </head>
 <body>
+  <div class="mom-entry" id="mom-entry">
+    <button type="button" class="mom-btn" id="mom-btn" aria-expanded="false" aria-controls="mom-pop">🔒 妈妈的账户</button>
+    <div class="mom-pop" id="mom-pop" hidden>
+      <form class="secret-form" id="secret-form" autocomplete="off">
+        <input type="text" id="secret-pwd" class="masked" placeholder="输入密码" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="密码" />
+        <button type="submit" id="secret-btn">解锁</button>
+      </form>
+      <div class="secret-msg" id="secret-msg"></div>
+    </div>
+  </div>
   <div class="wrap">
     <section class="window">
       <div class="titlebar">
@@ -211,21 +254,7 @@
 
     <div id="platforms"></div>
 
-    <section class="plat secret" id="secret">
-      <div class="plat-head">
-        <span class="sq"></span>
-        <span class="plat-name">🔒 加密账户</span>
-        <span class="plat-total">LOCKED</span>
-      </div>
-      <div class="secret-lock" id="secret-lock">
-        <div class="secret-tip">受密码保护的持仓数据（AES-256 加密），输入密码后查看。</div>
-        <form class="secret-form" id="secret-form" autocomplete="off">
-          <input type="password" id="secret-pwd" placeholder="输入密码" autocomplete="off" aria-label="加密账户密码" />
-          <button type="submit" id="secret-btn">解锁</button>
-        </form>
-        <div class="secret-msg" id="secret-msg"></div>
-      </div>
-    </section>
+    <section class="plat secret" id="secret" hidden></section>
 
     <footer>
       <span class="cursor">▶</span> data/trades.json · data/watchlist.json · <a href="https://github.com/Zekeriri/Quant-Pilot">SOURCE</a>
@@ -307,11 +336,33 @@
       }).join('');
     }
 
-    // ---------- 加密账户（妈妈的账户） ----------
+    // ---------- 加密账户（妈妈的账户，右上角入口） ----------
     const secretEl = document.getElementById('secret');
     const secretFormEl = document.getElementById('secret-form');
+    const momBtn = document.getElementById('mom-btn');
+    const momPop = document.getElementById('mom-pop');
+    const momEntry = document.getElementById('mom-entry');
     let secretBlob = null;
     let secretPayload = null;
+
+    function setPop(open) {
+      momPop.hidden = !open;
+      momBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) {
+        const inp = document.getElementById('secret-pwd');
+        if (inp) setTimeout(() => inp.focus(), 0);
+      }
+    }
+    momBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setPop(momPop.hidden);
+    });
+    document.addEventListener('click', (e) => {
+      if (!momPop.hidden && !momEntry.contains(e.target)) setPop(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !momPop.hidden) setPop(false);
+    });
 
     const escapeHtml = (s) => String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, c => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -383,25 +434,6 @@
       });
     }
 
-    function renderSecretLocked() {
-      secretEl.classList.remove('unlocked');
-      secretEl.innerHTML = `
-        <div class="plat-head">
-          <span class="sq"></span>
-          <span class="plat-name">🔒 加密账户</span>
-          <span class="plat-total">LOCKED</span>
-        </div>
-        <div class="secret-lock" id="secret-lock">
-          <div class="secret-tip">受密码保护的持仓数据（AES-256 加密），输入密码后查看。</div>
-          <form class="secret-form" id="secret-form" autocomplete="off">
-            <input type="password" id="secret-pwd" placeholder="输入密码" autocomplete="off" aria-label="加密账户密码" />
-            <button type="submit" id="secret-btn">解锁</button>
-          </form>
-          <div class="secret-msg" id="secret-msg"></div>
-        </div>`;
-      document.getElementById('secret-form').addEventListener('submit', handleUnlock);
-    }
-
     function renderSecret(payload, quotes) {
       const holdings = payload.holdings || [];
       let total = 0;
@@ -427,7 +459,8 @@
         </div>`;
       }).join('');
 
-      secretEl.classList.add('unlocked');
+      secretEl.hidden = false;
+      momBtn.textContent = '🔓 妈妈的账户';
       secretEl.innerHTML = `
         <div class="plat-head">
           <span class="sq"></span>
@@ -443,7 +476,12 @@
         </div>`;
       document.getElementById('secret-lock-btn').addEventListener('click', () => {
         secretPayload = null;
-        renderSecretLocked();
+        secretEl.hidden = true;
+        secretEl.innerHTML = '';
+        momBtn.textContent = '🔒 妈妈的账户';
+        const inp = document.getElementById('secret-pwd');
+        if (inp) inp.value = '';
+        setPop(false);
       });
     }
 
@@ -468,7 +506,12 @@
         }
         const payload = await decryptAccount(secretBlob, pwd);
         secretPayload = payload;
+        btn.disabled = false;
+        input.value = '';
+        msg.textContent = '';
+        setPop(false);
         renderSecret(payload, null);
+        secretEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
         loadQuotes(payload.holdings || []).then(q => {
           if (secretPayload === payload && Object.keys(q).length) renderSecret(payload, q);
         });
