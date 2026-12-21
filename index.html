@@ -145,6 +145,15 @@
     .fee { font-size: 12px; margin-top: 7px; font-weight: 700; }
     .fee.ok { color: var(--lime); }
     .fee.warn { color: #ffb3c7; }
+    .lots { margin-top: 8px; padding-top: 6px; border-top: 1px dashed var(--line); display: flex; flex-direction: column; gap: 6px; }
+    .lots-title { color: var(--muted); font-size: 11px; letter-spacing: 0.04em; }
+    .lot { padding: 6px 8px; border: 1px dashed var(--line); border-radius: 3px; background: rgba(18, 11, 33, 0.55); }
+    .lot-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 11px; color: var(--muted); }
+    .lot-head b { color: var(--text); font-weight: 700; }
+    .lot-fee { font-size: 11px; margin-top: 3px; font-weight: 700; }
+    .lot-fee.ok { color: var(--lime); }
+    .lot-fee.warn { color: #ffb3c7; }
+    .lot-fee.pending { color: var(--yellow); }
 
     .empty { color: var(--muted); font-size: 12px; padding: 12px 0 4px; }
 
@@ -321,8 +330,83 @@
       return Math.round((b - a) / 86400000);
     }
 
+    function lotIsFree(lot, today) {
+      const r = lot.redeem || {};
+      const left = daysUntil(r.freeDate, today);
+      return r.feeNow === 0 || (left !== null && left <= 0);
+    }
+
+    function lotStatus(f, today) {
+      const lots = Array.isArray(f.lots) ? f.lots : [];
+      if (!lots.length) return '';
+      const items = lots.map(lot => {
+        const r = lot.redeem || {};
+        const freeDate = r.freeDate || '';
+        const left = daysUntil(freeDate, today);
+        const isFree = lotIsFree(lot, today);
+        const pending = !!lot.navPending || r.feeNow === null || r.feeNow === undefined;
+        const tradeDate = lot.tradeDate || r.buyDate || '';
+        const effDate = lot.effectiveDate || r.buyDate || tradeDate;
+        let cls = 'warn';
+        let feeTxt = '';
+        if (isFree) {
+          cls = 'ok';
+          feeTxt = '✓ 已满 7 天，卖出 / 转换免费';
+        } else if (pending) {
+          cls = 'pending';
+          feeTxt = `⏳ 待确认 · 持有 7 天（自 ${effDate} 起算）· ${freeDate} 起卖出 / 转换免费`;
+        } else {
+          const hold = typeof r.holdDays === 'number' ? `持有 ${r.holdDays} 天 · ` : '';
+          const days = (left !== null && left > 0) ? `（还差 ${left} 天）` : '';
+          feeTxt = `▲ 未满 7 天：${hold}${freeDate} 起卖出 / 转换免费${days}`;
+        }
+        const amountTxt = (lot.amount !== null && lot.amount !== undefined) ? `¥${money(lot.amount)}` : '';
+        const sharesTxt = (lot.shares !== null && lot.shares !== undefined) ? `${num(lot.shares)} 份` : '';
+        const parts = [amountTxt, sharesTxt].filter(Boolean).join(' · ');
+        return `<div class="lot">
+            <div class="lot-head"><b>${tradeDate} 买入${pending ? `（按 ${effDate} 净值确认）` : ''}</b><span>${parts}</span></div>
+            <div class="lot-fee ${cls}">${feeTxt}</div>
+          </div>`;
+      }).join('');
+      return `<div class="lots"><div class="lots-title">买入批次 // 每笔单独算 7 天</div>${items}</div>`;
+    }
+
     function feeStatus(f, today) {
       if (typeof f.shares !== 'number' || f.shares <= 0) return '';
+      const lots = Array.isArray(f.lots) ? f.lots : [];
+
+      if (lots.length) {
+        let free = 0;
+        let locked = 0;
+        const dates = [];
+        lots.forEach(lot => {
+          const sh = typeof lot.shares === 'number' ? lot.shares : 0;
+          if (lotIsFree(lot, today)) {
+            free += sh;
+          } else {
+            locked += sh;
+            const fd = (lot.redeem || {}).freeDate;
+            if (fd) dates.push(fd);
+          }
+        });
+        dates.sort();
+        const earliest = dates[0] || '';
+        const latest = dates[dates.length - 1] || '';
+        const leftE = daysUntil(earliest, today);
+        const whenE = earliest ? `${earliest}${leftE !== null && leftE > 0 ? `（差 ${leftE} 天）` : ''}` : '';
+        let summary;
+        if (locked <= 0.001) {
+          summary = `<div class="fee ok">✓ 全部卖出 / 转换免手续费</div>`;
+        } else if (free > 0) {
+          summary = `<div class="fee warn">▲ 可免费卖 ${num(free)} 份；剩余 ${num(locked)} 份 ${whenE} 起逐笔免费</div>`;
+        } else if (earliest && latest && earliest !== latest) {
+          summary = `<div class="fee warn">▲ 未满 7 天：最早 ${earliest} 起部分免费，最晚 ${latest} 起全部免费（每笔单独计算）</div>`;
+        } else {
+          summary = `<div class="fee warn">▲ 未满免费持有期：${whenE} 起卖出 / 转换免手续费</div>`;
+        }
+        return summary + lotStatus(f, today);
+      }
+
       const free = typeof f.freeShares === 'number' ? f.freeShares : 0;
       const locked = typeof f.lockedShares === 'number' ? f.lockedShares : Math.max(0, f.shares - free);
       const until = f.lockedFreeDate;
