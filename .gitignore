@@ -24,6 +24,5 @@ Thumbs.db
 *.log
 
 # 本地私密记录（不公开）
-docs/账户-中信证券.md
-docs/账户-方正证券.md
+docs/账户-*.md
 docs/蒸馏策略/
