@@ -171,21 +171,22 @@ def evaluate_redeem(rules, effective_date, today):
     except ValueError:
         return None
     days = (today - buy).days
-    if days < 0:
-        return {
-            "buyDate": effective_date,
-            "holdDays": days,
-            "feeNow": None,
-            "freeAtDays": None,
-            "freeInDays": None,
-            "freeDate": None,
-            "nextTier": None,
-        }
-    current = rate_for_days(rules, days)
     free_at = None
     for r in rules:
         if r["rate"] == 0:
             free_at = r["minDays"] if free_at is None else min(free_at, r["minDays"])
+    if days < 0:
+        # 15:00 后下单顺延到下一交易日：还没到生效日，但免费日期可以直接算出来
+        return {
+            "buyDate": effective_date,
+            "holdDays": days,
+            "feeNow": None,
+            "freeAtDays": free_at,
+            "freeInDays": (free_at - days) if free_at is not None else None,
+            "freeDate": (buy + timedelta(days=free_at)).isoformat() if free_at is not None else None,
+            "nextTier": None,
+        }
+    current = rate_for_days(rules, days)
     next_tier = None
     if current and free_at is not None and days < free_at:
         candidates = [
