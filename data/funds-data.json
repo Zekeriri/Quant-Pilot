@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23 03:57:59",
+  "updatedAt": "2026-12-23 14:20:38",
   "today": "2026-12-23",
   "source": "天天基金公开净值数据",
   "reminder": null,
@@ -858,10 +858,10 @@
       "sample": false,
       "cash": {
         "label": "账户余额",
-        "balance": 30000.0,
+        "balance": 25000.0,
         "pending": [],
         "pendingTotal": 0,
-        "note": "只按可用的 50,000 计入：12-18 买入 10,000 + 12-21 买入 5,000 + 12-22 买入 5,000 后剩余 30,000（另 50,000 不动用、不计入）"
+        "note": "只按可用的 50,000 计入：12-18 买入 10,000 + 12-21 买入 5,000 + 12-22 买入 5,000 + 12-23 买入 5,000 后剩余 25,000（另 50,000 不动用、不计入）"
       },
       "totalPending": 0,
       "totalAssets": 50041.23,
@@ -1013,12 +1013,12 @@
             }
           ],
           "salesServiceRate": 0.4,
-          "shares": 15240.48,
-          "cost": 1.3123,
-          "marketValue": 20041.23,
-          "costValue": 20000.0,
+          "shares": 19042.76,
+          "cost": 1.3128,
+          "marketValue": 25041.23,
+          "costValue": 25000.0,
           "profit": 41.23,
-          "profitPct": 0.21,
+          "profitPct": 0.17,
           "redeem": null,
           "lots": [
             {
@@ -1116,20 +1116,52 @@
                   "date": "2026-12-29"
                 }
               }
+            },
+            {
+              "platform": "citic",
+              "platformName": "中信证券 32007879",
+              "code": "007531",
+              "name": "华宝券商ETF联接C",
+              "shareClass": "C",
+              "tradeId": "buy-citic-20261223",
+              "tradeDate": "2026-12-23",
+              "tradeTime": "14:20",
+              "effectiveDate": "2026-12-23",
+              "confirmDate": "2026-12-24",
+              "amount": 5000.0,
+              "shares": 3802.28,
+              "nav": 1.315,
+              "navPending": true,
+              "sample": false,
+              "note": "中信证券买入 华宝券商ETF联接C（第四批，15:00 前下单，按 12-23 净值确认，12-30 起免费）",
+              "redeem": {
+                "buyDate": "2026-12-23",
+                "holdDays": 0,
+                "feeNow": 1.5,
+                "freeAtDays": 7,
+                "freeInDays": 7,
+                "freeDate": "2026-12-30",
+                "nextTier": {
+                  "days": 7,
+                  "rate": 0.0,
+                  "inDays": 7,
+                  "date": "2026-12-30"
+                }
+              }
             }
           ],
           "freeShares": 0,
-          "lockedShares": 15240.48,
+          "lockedShares": 19042.76,
           "lockedFreeDate": "2026-12-25",
           "freeValue": 0.0,
           "positionSource": "trades",
           "sample": false
         }
       ],
-      "totalValue": 20041.23,
-      "totalCost": 20000.0,
+      "totalValue": 25041.23,
+      "totalCost": 25000.0,
       "totalProfit": 41.23,
-      "profitPct": 0.21
+      "profitPct": 0.16
     }
   ],
   "lots": [
@@ -1388,15 +1420,47 @@
           "date": "2026-12-29"
         }
       }
+    },
+    {
+      "platform": "citic",
+      "platformName": "中信证券 32007879",
+      "code": "007531",
+      "name": "华宝券商ETF联接C",
+      "shareClass": "C",
+      "tradeId": "buy-citic-20261223",
+      "tradeDate": "2026-12-23",
+      "tradeTime": "14:20",
+      "effectiveDate": "2026-12-23",
+      "confirmDate": "2026-12-24",
+      "amount": 5000.0,
+      "shares": 3802.28,
+      "nav": 1.315,
+      "navPending": true,
+      "sample": false,
+      "note": "中信证券买入 华宝券商ETF联接C（第四批，15:00 前下单，按 12-23 净值确认，12-30 起免费）",
+      "redeem": {
+        "buyDate": "2026-12-23",
+        "holdDays": 0,
+        "feeNow": 1.5,
+        "freeAtDays": 7,
+        "freeInDays": 7,
+        "freeDate": "2026-12-30",
+        "nextTier": {
+          "days": 7,
+          "rate": 0.0,
+          "inDays": 7,
+          "date": "2026-12-30"
+        }
+      }
     }
   ],
   "totals": {
-    "totalValue": 63376.4,
-    "totalCash": 81801.06,
+    "totalValue": 68376.4,
+    "totalCash": 76801.06,
     "totalPending": 0,
     "totalAssets": 145177.46,
-    "totalCost": 62949.92,
+    "totalCost": 67949.92,
     "totalProfit": 426.48,
-    "profitPct": 0.68
+    "profitPct": 0.63
   }
 }
