@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-23 14:20:38",
-  "today": "2026-12-23",
+  "updatedAt": "2026-12-24 03:39:19",
+  "today": "2026-12-24",
   "source": "天天基金公开净值数据",
   "reminder": null,
   "platforms": [
@@ -16,7 +16,7 @@
         "note": ""
       },
       "totalPending": 0,
-      "totalAssets": 38869.09,
+      "totalAssets": 39030.82,
       "targetInvestPct": null,
       "suggestedInvest": null,
       "funds": [
@@ -24,17 +24,11 @@
           "code": "001595",
           "name": "天弘中证银行ETF联接C",
           "shareClass": "C",
-          "nav": 1.9122,
-          "accNav": 1.9122,
-          "navDate": "2026-12-22",
-          "changePct": 1.37,
+          "nav": 1.9369,
+          "accNav": 1.9369,
+          "navDate": "2026-12-23",
+          "changePct": 1.29,
           "history": [
-            {
-              "date": "2026-11-25",
-              "nav": 1.96,
-              "accNav": 1.96,
-              "changePct": 0.09
-            },
             {
               "date": "2026-11-26",
               "nav": 1.9737,
@@ -148,6 +142,12 @@
               "nav": 1.9122,
               "accNav": 1.9122,
               "changePct": 1.37
+            },
+            {
+              "date": "2026-12-23",
+              "nav": 1.9369,
+              "accNav": 1.9369,
+              "changePct": 1.29
             }
           ],
           "redeemRules": [
@@ -167,10 +167,10 @@
           "salesServiceRate": 0.2,
           "shares": 6773.2,
           "cost": 1.8931,
-          "marketValue": 12951.71,
+          "marketValue": 13119.01,
           "costValue": 12822.34,
-          "profit": 129.37,
-          "profitPct": 1.01,
+          "profit": 296.67,
+          "profitPct": 2.31,
           "redeem": null,
           "lots": [
             {
@@ -192,24 +192,19 @@
               "note": "由 007531 华宝券商ETF联接C 转换转入（转出 9,844.24 份 × 1.3129 = 12,924.50，差额 102.16 退回余额宝）",
               "redeem": {
                 "buyDate": "2026-12-17",
-                "holdDays": 6,
-                "feeNow": 1.5,
+                "holdDays": 7,
+                "feeNow": 0.0,
                 "freeAtDays": 7,
-                "freeInDays": 1,
+                "freeInDays": 0,
                 "freeDate": "2026-12-24",
-                "nextTier": {
-                  "days": 7,
-                  "rate": 0.0,
-                  "inDays": 1,
-                  "date": "2026-12-24"
-                }
+                "nextTier": null
               }
             }
           ],
-          "freeShares": 0,
-          "lockedShares": 6773.2,
-          "lockedFreeDate": "2026-12-24",
-          "freeValue": 0.0,
+          "freeShares": 6773.2,
+          "lockedShares": 0.0,
+          "lockedFreeDate": null,
+          "freeValue": 13119.01,
           "positionSource": "trades",
           "sample": false
         },
@@ -217,17 +212,11 @@
           "code": "007531",
           "name": "华宝券商ETF联接C",
           "shareClass": "C",
-          "nav": 1.315,
-          "accNav": 1.315,
-          "navDate": "2026-12-22",
-          "changePct": -0.37,
+          "nav": 1.3077,
+          "accNav": 1.3077,
+          "navDate": "2026-12-23",
+          "changePct": -0.56,
           "history": [
-            {
-              "date": "2026-11-25",
-              "nav": 1.3086,
-              "accNav": 1.3086,
-              "changePct": -1.51
-            },
             {
               "date": "2026-11-26",
               "nav": 1.2941,
@@ -341,6 +330,12 @@
               "nav": 1.315,
               "accNav": 1.315,
               "changePct": -0.37
+            },
+            {
+              "date": "2026-12-23",
+              "nav": 1.3077,
+              "accNav": 1.3077,
+              "changePct": -0.56
             }
           ],
           "redeemRules": [
@@ -360,10 +355,10 @@
           "salesServiceRate": 0.4,
           "shares": 763.59,
           "cost": 1.3096,
-          "marketValue": 1004.12,
+          "marketValue": 998.55,
           "costValue": 1000.0,
-          "profit": 4.12,
-          "profitPct": 0.41,
+          "profit": -1.45,
+          "profitPct": -0.15,
           "redeem": null,
           "lots": [
             {
@@ -385,15 +380,15 @@
               "note": "蚂蚁财富买入 华宝券商ETF联接C（从其他银行卡转入，不是余额宝扣款，余额宝不变）",
               "redeem": {
                 "buyDate": "2026-12-18",
-                "holdDays": 5,
+                "holdDays": 6,
                 "feeNow": 1.5,
                 "freeAtDays": 7,
-                "freeInDays": 2,
+                "freeInDays": 1,
                 "freeDate": "2026-12-25",
                 "nextTier": {
                   "days": 7,
                   "rate": 0.0,
-                  "inDays": 2,
+                  "inDays": 1,
                   "date": "2026-12-25"
                 }
               }
@@ -407,10 +402,10 @@
           "sample": false
         }
       ],
-      "totalValue": 13955.83,
+      "totalValue": 14117.56,
       "totalCost": 13822.34,
-      "totalProfit": 133.49,
-      "profitPct": 0.97
+      "totalProfit": 295.22,
+      "profitPct": 2.14
     },
     {
       "id": "tencent",
@@ -424,7 +419,7 @@
         "note": "估算：原有 1,685.38 + 取出易方达中证银行 29,887.80 - 买入华宝券商 1,685.38 - 12-21 买入易方达中证银行 3,000"
       },
       "totalPending": 0,
-      "totalAssets": 56267.14,
+      "totalAssets": 56612.78,
       "targetInvestPct": null,
       "suggestedInvest": null,
       "funds": [
@@ -432,17 +427,11 @@
           "code": "009860",
           "name": "易方达中证银行ETF联接(LOF)C",
           "shareClass": "C",
-          "nav": 1.7546,
-          "accNav": 1.7546,
-          "navDate": "2026-12-22",
-          "changePct": 1.37,
+          "nav": 1.7771,
+          "accNav": 1.7771,
+          "navDate": "2026-12-23",
+          "changePct": 1.28,
           "history": [
-            {
-              "date": "2026-11-25",
-              "nav": 1.804,
-              "accNav": 1.804,
-              "changePct": 0.09
-            },
             {
               "date": "2026-11-26",
               "nav": 1.8167,
@@ -556,6 +545,12 @@
               "nav": 1.7546,
               "accNav": 1.7546,
               "changePct": 1.37
+            },
+            {
+              "date": "2026-12-23",
+              "nav": 1.7771,
+              "accNav": 1.7771,
+              "changePct": 1.28
             }
           ],
           "redeemRules": [
@@ -575,10 +570,10 @@
           "salesServiceRate": 0.3,
           "shares": 15779.67,
           "cost": 1.7391,
-          "marketValue": 27687.01,
+          "marketValue": 28042.05,
           "costValue": 27442.2,
-          "profit": 244.81,
-          "profitPct": 0.89,
+          "profit": 599.85,
+          "profitPct": 2.19,
           "redeem": null,
           "lots": [
             {
@@ -600,17 +595,12 @@
               "note": "由 007531 华宝券商ETF联接C 转换转入（转出 19,900.65 份 ≈ 24,442.20）",
               "redeem": {
                 "buyDate": "2026-12-17",
-                "holdDays": 6,
-                "feeNow": 1.5,
+                "holdDays": 7,
+                "feeNow": 0.0,
                 "freeAtDays": 7,
-                "freeInDays": 1,
+                "freeInDays": 0,
                 "freeDate": "2026-12-24",
-                "nextTier": {
-                  "days": 7,
-                  "rate": 0.0,
-                  "inDays": 1,
-                  "date": "2026-12-24"
-                }
+                "nextTier": null
               }
             },
             {
@@ -632,24 +622,24 @@
               "note": "腾讯理财通买入 易方达中证银行ETF联接(LOF)C（15:00 后下单，按 12-22 净值确认）",
               "redeem": {
                 "buyDate": "2026-12-22",
-                "holdDays": 1,
+                "holdDays": 2,
                 "feeNow": 1.5,
                 "freeAtDays": 7,
-                "freeInDays": 6,
+                "freeInDays": 5,
                 "freeDate": "2026-12-29",
                 "nextTier": {
                   "days": 7,
                   "rate": 0.0,
-                  "inDays": 6,
+                  "inDays": 5,
                   "date": "2026-12-29"
                 }
               }
             }
           ],
-          "freeShares": 0,
-          "lockedShares": 15779.67,
-          "lockedFreeDate": "2026-12-24",
-          "freeValue": 0.0,
+          "freeShares": 14069.88,
+          "lockedShares": 1709.79,
+          "lockedFreeDate": "2026-12-29",
+          "freeValue": 25003.58,
           "positionSource": "trades",
           "sample": false
         },
@@ -657,17 +647,11 @@
           "code": "007531",
           "name": "华宝券商ETF联接C",
           "shareClass": "C",
-          "nav": 1.315,
-          "accNav": 1.315,
-          "navDate": "2026-12-22",
-          "changePct": -0.37,
+          "nav": 1.3077,
+          "accNav": 1.3077,
+          "navDate": "2026-12-23",
+          "changePct": -0.56,
           "history": [
-            {
-              "date": "2026-11-25",
-              "nav": 1.3086,
-              "accNav": 1.3086,
-              "changePct": -1.51
-            },
             {
               "date": "2026-11-26",
               "nav": 1.2941,
@@ -781,6 +765,12 @@
               "nav": 1.315,
               "accNav": 1.315,
               "changePct": -0.37
+            },
+            {
+              "date": "2026-12-23",
+              "nav": 1.3077,
+              "accNav": 1.3077,
+              "changePct": -0.56
             }
           ],
           "redeemRules": [
@@ -800,10 +790,10 @@
           "salesServiceRate": 0.4,
           "shares": 1286.94,
           "cost": 1.3096,
-          "marketValue": 1692.33,
+          "marketValue": 1682.93,
           "costValue": 1685.38,
-          "profit": 6.95,
-          "profitPct": 0.41,
+          "profit": -2.45,
+          "profitPct": -0.15,
           "redeem": null,
           "lots": [
             {
@@ -825,15 +815,15 @@
               "note": "腾讯理财通买入 华宝券商ETF联接C",
               "redeem": {
                 "buyDate": "2026-12-18",
-                "holdDays": 5,
+                "holdDays": 6,
                 "feeNow": 1.5,
                 "freeAtDays": 7,
-                "freeInDays": 2,
+                "freeInDays": 1,
                 "freeDate": "2026-12-25",
                 "nextTier": {
                   "days": 7,
                   "rate": 0.0,
-                  "inDays": 2,
+                  "inDays": 1,
                   "date": "2026-12-25"
                 }
               }
@@ -847,10 +837,10 @@
           "sample": false
         }
       ],
-      "totalValue": 29379.34,
+      "totalValue": 29724.98,
       "totalCost": 29127.58,
-      "totalProfit": 251.76,
-      "profitPct": 0.86
+      "totalProfit": 597.4,
+      "profitPct": 2.05
     },
     {
       "id": "citic",
@@ -864,7 +854,7 @@
         "note": "只按可用的 50,000 计入：12-18 买入 10,000 + 12-21 买入 5,000 + 12-22 买入 5,000 + 12-23 买入 5,000 后剩余 25,000（另 50,000 不动用、不计入）"
       },
       "totalPending": 0,
-      "totalAssets": 50041.23,
+      "totalAssets": 49929.98,
       "targetInvestPct": null,
       "suggestedInvest": null,
       "funds": [
@@ -872,17 +862,11 @@
           "code": "007531",
           "name": "华宝券商ETF联接C",
           "shareClass": "C",
-          "nav": 1.315,
-          "accNav": 1.315,
-          "navDate": "2026-12-22",
-          "changePct": -0.37,
+          "nav": 1.3077,
+          "accNav": 1.3077,
+          "navDate": "2026-12-23",
+          "changePct": -0.56,
           "history": [
-            {
-              "date": "2026-11-25",
-              "nav": 1.3086,
-              "accNav": 1.3086,
-              "changePct": -1.51
-            },
             {
               "date": "2026-11-26",
               "nav": 1.2941,
@@ -996,6 +980,12 @@
               "nav": 1.315,
               "accNav": 1.315,
               "changePct": -0.37
+            },
+            {
+              "date": "2026-12-23",
+              "nav": 1.3077,
+              "accNav": 1.3077,
+              "changePct": -0.56
             }
           ],
           "redeemRules": [
@@ -1013,12 +1003,12 @@
             }
           ],
           "salesServiceRate": 0.4,
-          "shares": 19042.76,
-          "cost": 1.3128,
-          "marketValue": 25041.23,
+          "shares": 19063.99,
+          "cost": 1.3114,
+          "marketValue": 24929.98,
           "costValue": 25000.0,
-          "profit": 41.23,
-          "profitPct": 0.17,
+          "profit": -70.02,
+          "profitPct": -0.28,
           "redeem": null,
           "lots": [
             {
@@ -1040,15 +1030,15 @@
               "note": "中信证券买入 华宝券商ETF联接C（第一批，计划总投入 5 万）",
               "redeem": {
                 "buyDate": "2026-12-18",
-                "holdDays": 5,
+                "holdDays": 6,
                 "feeNow": 1.5,
                 "freeAtDays": 7,
-                "freeInDays": 2,
+                "freeInDays": 1,
                 "freeDate": "2026-12-25",
                 "nextTier": {
                   "days": 7,
                   "rate": 0.0,
-                  "inDays": 2,
+                  "inDays": 1,
                   "date": "2026-12-25"
                 }
               }
@@ -1072,15 +1062,15 @@
               "note": "中信证券买入 华宝券商ETF联接C（第二批，15:00 后下单，按 12-22 净值确认）",
               "redeem": {
                 "buyDate": "2026-12-22",
-                "holdDays": 1,
+                "holdDays": 2,
                 "feeNow": 1.5,
                 "freeAtDays": 7,
-                "freeInDays": 6,
+                "freeInDays": 5,
                 "freeDate": "2026-12-29",
                 "nextTier": {
                   "days": 7,
                   "rate": 0.0,
-                  "inDays": 6,
+                  "inDays": 5,
                   "date": "2026-12-29"
                 }
               }
@@ -1104,15 +1094,15 @@
               "note": "中信证券买入 华宝券商ETF联接C（第三批，15:00 前下单，按 12-22 净值确认，12-29 起免费）",
               "redeem": {
                 "buyDate": "2026-12-22",
-                "holdDays": 1,
+                "holdDays": 2,
                 "feeNow": 1.5,
                 "freeAtDays": 7,
-                "freeInDays": 6,
+                "freeInDays": 5,
                 "freeDate": "2026-12-29",
                 "nextTier": {
                   "days": 7,
                   "rate": 0.0,
-                  "inDays": 6,
+                  "inDays": 5,
                   "date": "2026-12-29"
                 }
               }
@@ -1129,106 +1119,42 @@
               "effectiveDate": "2026-12-23",
               "confirmDate": "2026-12-24",
               "amount": 5000.0,
-              "shares": 3802.28,
-              "nav": 1.315,
-              "navPending": true,
+              "shares": 3823.51,
+              "nav": 1.3077,
+              "navPending": false,
               "sample": false,
               "note": "中信证券买入 华宝券商ETF联接C（第四批，15:00 前下单，按 12-23 净值确认，12-30 起免费）",
               "redeem": {
                 "buyDate": "2026-12-23",
-                "holdDays": 0,
+                "holdDays": 1,
                 "feeNow": 1.5,
                 "freeAtDays": 7,
-                "freeInDays": 7,
+                "freeInDays": 6,
                 "freeDate": "2026-12-30",
                 "nextTier": {
                   "days": 7,
                   "rate": 0.0,
-                  "inDays": 7,
+                  "inDays": 6,
                   "date": "2026-12-30"
                 }
               }
             }
           ],
           "freeShares": 0,
-          "lockedShares": 19042.76,
+          "lockedShares": 19063.99,
           "lockedFreeDate": "2026-12-25",
           "freeValue": 0.0,
           "positionSource": "trades",
           "sample": false
         }
       ],
-      "totalValue": 25041.23,
+      "totalValue": 24929.98,
       "totalCost": 25000.0,
-      "totalProfit": 41.23,
-      "profitPct": 0.16
+      "totalProfit": -70.02,
+      "profitPct": -0.28
     }
   ],
   "lots": [
-    {
-      "platform": "ant",
-      "platformName": "蚂蚁财富",
-      "code": "001595",
-      "name": "天弘中证银行ETF联接C",
-      "shareClass": "C",
-      "tradeId": "conv-ant-20261217",
-      "tradeDate": "2026-12-17",
-      "tradeTime": "14:36:33",
-      "effectiveDate": "2026-12-17",
-      "confirmDate": "2026-12-18",
-      "amount": 12822.34,
-      "shares": 6773.2,
-      "nav": 1.8931,
-      "navPending": false,
-      "sample": false,
-      "note": "由 007531 华宝券商ETF联接C 转换转入（转出 9,844.24 份 × 1.3129 = 12,924.50，差额 102.16 退回余额宝）",
-      "redeem": {
-        "buyDate": "2026-12-17",
-        "holdDays": 6,
-        "feeNow": 1.5,
-        "freeAtDays": 7,
-        "freeInDays": 1,
-        "freeDate": "2026-12-24",
-        "nextTier": {
-          "days": 7,
-          "rate": 0.0,
-          "inDays": 1,
-          "date": "2026-12-24"
-        }
-      }
-    },
-    {
-      "platform": "tencent",
-      "platformName": "腾讯理财通",
-      "code": "009860",
-      "name": "易方达中证银行ETF联接(LOF)C",
-      "shareClass": "C",
-      "tradeId": "conv-tencent-20261217",
-      "tradeDate": "2026-12-17",
-      "tradeTime": "14:53:08",
-      "effectiveDate": "2026-12-17",
-      "confirmDate": "2026-12-18",
-      "amount": 24442.2,
-      "shares": 14069.88,
-      "nav": 1.7372,
-      "navPending": false,
-      "sample": false,
-      "note": "由 007531 华宝券商ETF联接C 转换转入（转出 19,900.65 份 ≈ 24,442.20）",
-      "redeem": {
-        "buyDate": "2026-12-17",
-        "holdDays": 6,
-        "feeNow": 1.5,
-        "freeAtDays": 7,
-        "freeInDays": 1,
-        "freeDate": "2026-12-24",
-        "nextTier": {
-          "days": 7,
-          "rate": 0.0,
-          "inDays": 1,
-          "date": "2026-12-24"
-        }
-      }
-    },
     {
       "platform": "ant",
       "platformName": "蚂蚁财富",
@@ -1248,15 +1174,15 @@
       "note": "蚂蚁财富买入 华宝券商ETF联接C（从其他银行卡转入，不是余额宝扣款，余额宝不变）",
       "redeem": {
         "buyDate": "2026-12-18",
-        "holdDays": 5,
+        "holdDays": 6,
         "feeNow": 1.5,
         "freeAtDays": 7,
-        "freeInDays": 2,
+        "freeInDays": 1,
         "freeDate": "2026-12-25",
         "nextTier": {
           "days": 7,
           "rate": 0.0,
-          "inDays": 2,
+          "inDays": 1,
           "date": "2026-12-25"
         }
       }
@@ -1280,15 +1206,15 @@
       "note": "腾讯理财通买入 华宝券商ETF联接C",
       "redeem": {
         "buyDate": "2026-12-18",
-        "holdDays": 5,
+        "holdDays": 6,
         "feeNow": 1.5,
         "freeAtDays": 7,
-        "freeInDays": 2,
+        "freeInDays": 1,
         "freeDate": "2026-12-25",
         "nextTier": {
           "days": 7,
           "rate": 0.0,
-          "inDays": 2,
+          "inDays": 1,
           "date": "2026-12-25"
         }
       }
@@ -1312,15 +1238,15 @@
       "note": "中信证券买入 华宝券商ETF联接C（第一批，计划总投入 5 万）",
       "redeem": {
         "buyDate": "2026-12-18",
-        "holdDays": 5,
+        "holdDays": 6,
         "feeNow": 1.5,
         "freeAtDays": 7,
-        "freeInDays": 2,
+        "freeInDays": 1,
         "freeDate": "2026-12-25",
         "nextTier": {
           "days": 7,
           "rate": 0.0,
-          "inDays": 2,
+          "inDays": 1,
           "date": "2026-12-25"
         }
       }
@@ -1344,15 +1270,15 @@
       "note": "腾讯理财通买入 易方达中证银行ETF联接(LOF)C（15:00 后下单，按 12-22 净值确认）",
       "redeem": {
         "buyDate": "2026-12-22",
-        "holdDays": 1,
+        "holdDays": 2,
         "feeNow": 1.5,
         "freeAtDays": 7,
-        "freeInDays": 6,
+        "freeInDays": 5,
         "freeDate": "2026-12-29",
         "nextTier": {
           "days": 7,
           "rate": 0.0,
-          "inDays": 6,
+          "inDays": 5,
           "date": "2026-12-29"
         }
       }
@@ -1376,15 +1302,15 @@
       "note": "中信证券买入 华宝券商ETF联接C（第二批，15:00 后下单，按 12-22 净值确认）",
       "redeem": {
         "buyDate": "2026-12-22",
-        "holdDays": 1,
+        "holdDays": 2,
         "feeNow": 1.5,
         "freeAtDays": 7,
-        "freeInDays": 6,
+        "freeInDays": 5,
         "freeDate": "2026-12-29",
         "nextTier": {
           "days": 7,
           "rate": 0.0,
-          "inDays": 6,
+          "inDays": 5,
           "date": "2026-12-29"
         }
       }
@@ -1408,15 +1334,15 @@
       "note": "中信证券买入 华宝券商ETF联接C（第三批，15:00 前下单，按 12-22 净值确认，12-29 起免费）",
       "redeem": {
         "buyDate": "2026-12-22",
-        "holdDays": 1,
+        "holdDays": 2,
         "feeNow": 1.5,
         "freeAtDays": 7,
-        "freeInDays": 6,
+        "freeInDays": 5,
         "freeDate": "2026-12-29",
         "nextTier": {
           "days": 7,
           "rate": 0.0,
-          "inDays": 6,
+          "inDays": 5,
           "date": "2026-12-29"
         }
       }
@@ -1433,34 +1359,88 @@
       "effectiveDate": "2026-12-23",
       "confirmDate": "2026-12-24",
       "amount": 5000.0,
-      "shares": 3802.28,
-      "nav": 1.315,
-      "navPending": true,
+      "shares": 3823.51,
+      "nav": 1.3077,
+      "navPending": false,
       "sample": false,
       "note": "中信证券买入 华宝券商ETF联接C（第四批，15:00 前下单，按 12-23 净值确认，12-30 起免费）",
       "redeem": {
         "buyDate": "2026-12-23",
-        "holdDays": 0,
+        "holdDays": 1,
         "feeNow": 1.5,
         "freeAtDays": 7,
-        "freeInDays": 7,
+        "freeInDays": 6,
         "freeDate": "2026-12-30",
         "nextTier": {
           "days": 7,
           "rate": 0.0,
-          "inDays": 7,
+          "inDays": 6,
           "date": "2026-12-30"
         }
+      }
+    },
+    {
+      "platform": "ant",
+      "platformName": "蚂蚁财富",
+      "code": "001595",
+      "name": "天弘中证银行ETF联接C",
+      "shareClass": "C",
+      "tradeId": "conv-ant-20261217",
+      "tradeDate": "2026-12-17",
+      "tradeTime": "14:36:33",
+      "effectiveDate": "2026-12-17",
+      "confirmDate": "2026-12-18",
+      "amount": 12822.34,
+      "shares": 6773.2,
+      "nav": 1.8931,
+      "navPending": false,
+      "sample": false,
+      "note": "由 007531 华宝券商ETF联接C 转换转入（转出 9,844.24 份 × 1.3129 = 12,924.50，差额 102.16 退回余额宝）",
+      "redeem": {
+        "buyDate": "2026-12-17",
+        "holdDays": 7,
+        "feeNow": 0.0,
+        "freeAtDays": 7,
+        "freeInDays": 0,
+        "freeDate": "2026-12-24",
+        "nextTier": null
+      }
+    },
+    {
+      "platform": "tencent",
+      "platformName": "腾讯理财通",
+      "code": "009860",
+      "name": "易方达中证银行ETF联接(LOF)C",
+      "shareClass": "C",
+      "tradeId": "conv-tencent-20261217",
+      "tradeDate": "2026-12-17",
+      "tradeTime": "14:53:08",
+      "effectiveDate": "2026-12-17",
+      "confirmDate": "2026-12-18",
+      "amount": 24442.2,
+      "shares": 14069.88,
+      "nav": 1.7372,
+      "navPending": false,
+      "sample": false,
+      "note": "由 007531 华宝券商ETF联接C 转换转入（转出 19,900.65 份 ≈ 24,442.20）",
+      "redeem": {
+        "buyDate": "2026-12-17",
+        "holdDays": 7,
+        "feeNow": 0.0,
+        "freeAtDays": 7,
+        "freeInDays": 0,
+        "freeDate": "2026-12-24",
+        "nextTier": null
       }
     }
   ],
   "totals": {
-    "totalValue": 68376.4,
+    "totalValue": 68772.52,
     "totalCash": 76801.06,
     "totalPending": 0,
-    "totalAssets": 145177.46,
+    "totalAssets": 145573.58,
     "totalCost": 67949.92,
-    "totalProfit": 426.48,
-    "profitPct": 0.63
+    "totalProfit": 822.6,
+    "profitPct": 1.21
   }
 }
