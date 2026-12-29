@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29 07:27:19",
+  "updatedAt": "2026-12-29 15:30:10",
   "today": "2026-12-29",
   "source": "天天基金公开净值数据",
   "reminder": null,
@@ -833,13 +833,13 @@
       "sample": false,
       "cash": {
         "label": "账户余额",
-        "balance": 20000.0,
+        "balance": 15000.0,
         "pending": [],
         "pendingTotal": 0,
-        "note": "只按可用的 50,000 计入：12-18 买入 10,000 + 12-21 买入 5,000 + 12-22 买入 5,000 + 12-23 买入 5,000 + 12-28 买入 5,000 后剩余 20,000（另 50,000 不动用、不计入）"
+        "note": "只按可用的 50,000 计入：已买入 35,000（六批），剩余 15,000（另 50,000 不动用、不计入）"
       },
       "totalPending": 0,
-      "totalAssets": 50057.71,
+      "totalAssets": 50057.72,
       "targetInvestPct": null,
       "suggestedInvest": null,
       "funds": [
@@ -988,12 +988,12 @@
             }
           ],
           "salesServiceRate": 0.4,
-          "shares": 22868.01,
-          "cost": 1.3119,
-          "marketValue": 30057.71,
-          "costValue": 30000.0,
-          "profit": 57.71,
-          "profitPct": 0.19,
+          "shares": 26672.03,
+          "cost": 1.3122,
+          "marketValue": 35057.72,
+          "costValue": 35000.0,
+          "profit": 57.72,
+          "profitPct": 0.17,
           "redeem": null,
           "lots": [
             {
@@ -1140,20 +1140,52 @@
                   "date": "2027-01-04"
                 }
               }
+            },
+            {
+              "platform": "citic",
+              "platformName": "中信证券 32007879",
+              "code": "007531",
+              "name": "华宝券商ETF联接C",
+              "shareClass": "C",
+              "tradeId": "buy-citic-20261229",
+              "tradeDate": "2026-12-29",
+              "tradeTime": "14:30",
+              "effectiveDate": "2026-12-29",
+              "confirmDate": "2026-12-30",
+              "amount": 5000.0,
+              "shares": 3804.02,
+              "nav": 1.3144,
+              "navPending": true,
+              "sample": false,
+              "note": "中信证券买入 华宝券商ETF联接C（第六批，按 12-29 净值确认，12-30 确认份额，2027-01-05 起免费）",
+              "redeem": {
+                "buyDate": "2026-12-29",
+                "holdDays": 0,
+                "feeNow": 1.5,
+                "freeAtDays": 7,
+                "freeInDays": 7,
+                "freeDate": "2027-01-05",
+                "nextTier": {
+                  "days": 7,
+                  "rate": 0.0,
+                  "inDays": 7,
+                  "date": "2027-01-05"
+                }
+              }
             }
           ],
           "freeShares": 15240.48,
-          "lockedShares": 7627.53,
+          "lockedShares": 11431.55,
           "lockedFreeDate": "2026-12-30",
           "freeValue": 20032.09,
           "positionSource": "trades",
           "sample": false
         }
       ],
-      "totalValue": 30057.71,
-      "totalCost": 30000.0,
-      "totalProfit": 57.71,
-      "profitPct": 0.19
+      "totalValue": 35057.72,
+      "totalCost": 35000.0,
+      "totalProfit": 57.72,
+      "profitPct": 0.16
     }
   ],
   "lots": [
@@ -1218,6 +1250,38 @@
           "rate": 0.0,
           "inDays": 6,
           "date": "2027-01-04"
+        }
+      }
+    },
+    {
+      "platform": "citic",
+      "platformName": "中信证券 32007879",
+      "code": "007531",
+      "name": "华宝券商ETF联接C",
+      "shareClass": "C",
+      "tradeId": "buy-citic-20261229",
+      "tradeDate": "2026-12-29",
+      "tradeTime": "14:30",
+      "effectiveDate": "2026-12-29",
+      "confirmDate": "2026-12-30",
+      "amount": 5000.0,
+      "shares": 3804.02,
+      "nav": 1.3144,
+      "navPending": true,
+      "sample": false,
+      "note": "中信证券买入 华宝券商ETF联接C（第六批，按 12-29 净值确认，12-30 确认份额，2027-01-05 起免费）",
+      "redeem": {
+        "buyDate": "2026-12-29",
+        "holdDays": 0,
+        "feeNow": 1.5,
+        "freeAtDays": 7,
+        "freeInDays": 7,
+        "freeDate": "2027-01-05",
+        "nextTier": {
+          "days": 7,
+          "rate": 0.0,
+          "inDays": 7,
+          "date": "2027-01-05"
         }
       }
     },
@@ -1439,12 +1503,12 @@
     }
   ],
   "totals": {
-    "totalValue": 74176.28,
-    "totalCash": 71801.06,
+    "totalValue": 79176.29,
+    "totalCash": 66801.06,
     "totalPending": 0,
-    "totalAssets": 145977.34,
-    "totalCost": 72949.92,
-    "totalProfit": 1226.36,
-    "profitPct": 1.68
+    "totalAssets": 145977.35,
+    "totalCost": 77949.92,
+    "totalProfit": 1226.37,
+    "profitPct": 1.57
   }
 }
