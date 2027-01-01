@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2027-01-01 04:37:41",
-  "today": "2027-01-01",
+  "updatedAt": "2027-01-02 04:56:42",
+  "today": "2027-01-02",
   "source": "天天基金公开净值数据",
   "reminder": null,
   "platforms": [
@@ -164,7 +164,7 @@
               "maxDays": null
             }
           ],
-          "salesServiceRate": 0.2,
+          "salesServiceRate": null,
           "shares": 6773.2,
           "cost": 1.8931,
           "marketValue": 13289.7,
@@ -192,7 +192,7 @@
               "note": "由 007531 华宝券商ETF联接C 转换转入（转出 9,844.24 份 × 1.3129 = 12,924.50，差额 102.16 退回余额宝）",
               "redeem": {
                 "buyDate": "2026-12-17",
-                "holdDays": 15,
+                "holdDays": 16,
                 "feeNow": 0.0,
                 "freeAtDays": 7,
                 "freeInDays": 0,
@@ -380,7 +380,7 @@
               "note": "蚂蚁财富买入 华宝券商ETF联接C（从其他银行卡转入，不是余额宝扣款，余额宝不变）",
               "redeem": {
                 "buyDate": "2026-12-18",
-                "holdDays": 14,
+                "holdDays": 15,
                 "feeNow": 0.0,
                 "freeAtDays": 7,
                 "freeInDays": 0,
@@ -562,7 +562,7 @@
               "maxDays": null
             }
           ],
-          "salesServiceRate": 0.3,
+          "salesServiceRate": null,
           "shares": 15779.67,
           "cost": 1.7391,
           "marketValue": 28406.56,
@@ -590,7 +590,7 @@
               "note": "由 007531 华宝券商ETF联接C 转换转入（转出 19,900.65 份 ≈ 24,442.20）",
               "redeem": {
                 "buyDate": "2026-12-17",
-                "holdDays": 15,
+                "holdDays": 16,
                 "feeNow": 0.0,
                 "freeAtDays": 7,
                 "freeInDays": 0,
@@ -617,7 +617,7 @@
               "note": "腾讯理财通买入 易方达中证银行ETF联接(LOF)C（15:00 后下单，按 12-22 净值确认）",
               "redeem": {
                 "buyDate": "2026-12-22",
-                "holdDays": 10,
+                "holdDays": 11,
                 "feeNow": 0.0,
                 "freeAtDays": 7,
                 "freeInDays": 0,
@@ -805,7 +805,7 @@
               "note": "腾讯理财通买入 华宝券商ETF联接C",
               "redeem": {
                 "buyDate": "2026-12-18",
-                "holdDays": 14,
+                "holdDays": 15,
                 "feeNow": 0.0,
                 "freeAtDays": 7,
                 "freeInDays": 0,
@@ -1015,7 +1015,7 @@
               "note": "中信证券买入 华宝券商ETF联接C（第一批，计划总投入 5 万）",
               "redeem": {
                 "buyDate": "2026-12-18",
-                "holdDays": 14,
+                "holdDays": 15,
                 "feeNow": 0.0,
                 "freeAtDays": 7,
                 "freeInDays": 0,
@@ -1042,7 +1042,7 @@
               "note": "中信证券买入 华宝券商ETF联接C（第二批，15:00 后下单，按 12-22 净值确认）",
               "redeem": {
                 "buyDate": "2026-12-22",
-                "holdDays": 10,
+                "holdDays": 11,
                 "feeNow": 0.0,
                 "freeAtDays": 7,
                 "freeInDays": 0,
@@ -1069,7 +1069,7 @@
               "note": "中信证券买入 华宝券商ETF联接C（第三批，15:00 前下单，按 12-22 净值确认，12-29 起免费）",
               "redeem": {
                 "buyDate": "2026-12-22",
-                "holdDays": 10,
+                "holdDays": 11,
                 "feeNow": 0.0,
                 "freeAtDays": 7,
                 "freeInDays": 0,
@@ -1096,7 +1096,7 @@
               "note": "中信证券买入 华宝券商ETF联接C（第四批，15:00 前下单，按 12-23 净值确认，12-30 起免费）",
               "redeem": {
                 "buyDate": "2026-12-23",
-                "holdDays": 9,
+                "holdDays": 10,
                 "feeNow": 0.0,
                 "freeAtDays": 7,
                 "freeInDays": 0,
@@ -1123,15 +1123,15 @@
               "note": "中信证券买入 华宝券商ETF联接C（第五批，15:00 前下单，按 12-28 净值确认，12-31 起免费）",
               "redeem": {
                 "buyDate": "2026-12-28",
-                "holdDays": 4,
+                "holdDays": 5,
                 "feeNow": 1.5,
                 "freeAtDays": 7,
-                "freeInDays": 3,
+                "freeInDays": 2,
                 "freeDate": "2027-01-04",
                 "nextTier": {
                   "days": 7,
                   "rate": 0.0,
-                  "inDays": 3,
+                  "inDays": 2,
                   "date": "2027-01-04"
                 }
               }
@@ -1155,15 +1155,15 @@
               "note": "中信证券买入 华宝券商ETF联接C（第六批，按 12-29 净值确认，12-30 确认份额，2027-01-05 起免费）",
               "redeem": {
                 "buyDate": "2026-12-29",
-                "holdDays": 3,
+                "holdDays": 4,
                 "feeNow": 1.5,
                 "freeAtDays": 7,
-                "freeInDays": 4,
+                "freeInDays": 3,
                 "freeDate": "2027-01-05",
                 "nextTier": {
                   "days": 7,
                   "rate": 0.0,
-                  "inDays": 4,
+                  "inDays": 3,
                   "date": "2027-01-05"
                 }
               }
@@ -1203,15 +1203,15 @@
       "note": "中信证券买入 华宝券商ETF联接C（第五批，15:00 前下单，按 12-28 净值确认，12-31 起免费）",
       "redeem": {
         "buyDate": "2026-12-28",
-        "holdDays": 4,
+        "holdDays": 5,
         "feeNow": 1.5,
         "freeAtDays": 7,
-        "freeInDays": 3,
+        "freeInDays": 2,
         "freeDate": "2027-01-04",
         "nextTier": {
           "days": 7,
           "rate": 0.0,
-          "inDays": 3,
+          "inDays": 2,
           "date": "2027-01-04"
         }
       }
@@ -1235,15 +1235,15 @@
       "note": "中信证券买入 华宝券商ETF联接C（第六批，按 12-29 净值确认，12-30 确认份额，2027-01-05 起免费）",
       "redeem": {
         "buyDate": "2026-12-29",
-        "holdDays": 3,
+        "holdDays": 4,
         "feeNow": 1.5,
         "freeAtDays": 7,
-        "freeInDays": 4,
+        "freeInDays": 3,
         "freeDate": "2027-01-05",
         "nextTier": {
           "days": 7,
           "rate": 0.0,
-          "inDays": 4,
+          "inDays": 3,
           "date": "2027-01-05"
         }
       }
@@ -1267,7 +1267,7 @@
       "note": "由 007531 华宝券商ETF联接C 转换转入（转出 9,844.24 份 × 1.3129 = 12,924.50，差额 102.16 退回余额宝）",
       "redeem": {
         "buyDate": "2026-12-17",
-        "holdDays": 15,
+        "holdDays": 16,
         "feeNow": 0.0,
         "freeAtDays": 7,
         "freeInDays": 0,
@@ -1294,7 +1294,7 @@
       "note": "由 007531 华宝券商ETF联接C 转换转入（转出 19,900.65 份 ≈ 24,442.20）",
       "redeem": {
         "buyDate": "2026-12-17",
-        "holdDays": 15,
+        "holdDays": 16,
         "feeNow": 0.0,
         "freeAtDays": 7,
         "freeInDays": 0,
@@ -1321,7 +1321,7 @@
       "note": "蚂蚁财富买入 华宝券商ETF联接C（从其他银行卡转入，不是余额宝扣款，余额宝不变）",
       "redeem": {
         "buyDate": "2026-12-18",
-        "holdDays": 14,
+        "holdDays": 15,
         "feeNow": 0.0,
         "freeAtDays": 7,
         "freeInDays": 0,
@@ -1348,7 +1348,7 @@
       "note": "腾讯理财通买入 华宝券商ETF联接C",
       "redeem": {
         "buyDate": "2026-12-18",
-        "holdDays": 14,
+        "holdDays": 15,
         "feeNow": 0.0,
         "freeAtDays": 7,
         "freeInDays": 0,
@@ -1375,7 +1375,7 @@
       "note": "中信证券买入 华宝券商ETF联接C（第一批，计划总投入 5 万）",
       "redeem": {
         "buyDate": "2026-12-18",
-        "holdDays": 14,
+        "holdDays": 15,
         "feeNow": 0.0,
         "freeAtDays": 7,
         "freeInDays": 0,
@@ -1402,7 +1402,7 @@
       "note": "腾讯理财通买入 易方达中证银行ETF联接(LOF)C（15:00 后下单，按 12-22 净值确认）",
       "redeem": {
         "buyDate": "2026-12-22",
-        "holdDays": 10,
+        "holdDays": 11,
         "feeNow": 0.0,
         "freeAtDays": 7,
         "freeInDays": 0,
@@ -1429,7 +1429,7 @@
       "note": "中信证券买入 华宝券商ETF联接C（第二批，15:00 后下单，按 12-22 净值确认）",
       "redeem": {
         "buyDate": "2026-12-22",
-        "holdDays": 10,
+        "holdDays": 11,
         "feeNow": 0.0,
         "freeAtDays": 7,
         "freeInDays": 0,
@@ -1456,7 +1456,7 @@
       "note": "中信证券买入 华宝券商ETF联接C（第三批，15:00 前下单，按 12-22 净值确认，12-29 起免费）",
       "redeem": {
         "buyDate": "2026-12-22",
-        "holdDays": 10,
+        "holdDays": 11,
         "feeNow": 0.0,
         "freeAtDays": 7,
         "freeInDays": 0,
@@ -1483,7 +1483,7 @@
       "note": "中信证券买入 华宝券商ETF联接C（第四批，15:00 前下单，按 12-23 净值确认，12-30 起免费）",
       "redeem": {
         "buyDate": "2026-12-23",
-        "holdDays": 9,
+        "holdDays": 10,
         "feeNow": 0.0,
         "freeAtDays": 7,
         "freeInDays": 0,
